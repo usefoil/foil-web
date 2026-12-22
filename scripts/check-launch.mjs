@@ -13,9 +13,9 @@ const requiredEvents = [
   "blog_cta_click"
 ];
 const currentRelease = {
-  version: "1.13.13",
-  tag: "v1.13.13",
-  dmgSha256: "33f682b44b558f84f26622536fe7b162fece6053afb5fe4c38f01e58451d2e79"
+  version: "1.17.0",
+  tag: "v1.17.0",
+  dmgSha256: "8725deec14b6de332924c6b3e7c7257952ef310f742f48895ac8d3842be835f9"
 };
 
 const htmlFiles = [

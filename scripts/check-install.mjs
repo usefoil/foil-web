@@ -5,12 +5,12 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const failures = [];
 const release = {
-  version: "1.13.13",
-  tag: "v1.13.13",
-  published: "July 22, 2026",
-  dmgName: "Foil-1.13.13-macos.dmg",
-  dmgSize: "3425824",
-  sha256: "33f682b44b558f84f26622536fe7b162fece6053afb5fe4c38f01e58451d2e79",
+  version: "1.17.0",
+  tag: "v1.17.0",
+  published: "December 22, 2026",
+  dmgName: "Foil-1.17.0-macos.dmg",
+  dmgSize: "26351314",
+  sha256: "8725deec14b6de332924c6b3e7c7257952ef310f742f48895ac8d3842be835f9",
   tapRepo: "https://github.com/mean-weasel/homebrew-foil",
   tapCommand: "brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil",
   caskCommand: "brew install --cask foil",
@@ -45,7 +45,7 @@ for (const requiredText of [
   "mean-weasel/foil",
   "usefoil/foil",
   "HTTP 200",
-  "content-length: 3425824"
+  "content-length: 26351314"
 ]) {
   assert(allText.includes(requiredText), `install trust surface missing ${requiredText}`);
 }
@@ -59,6 +59,10 @@ assert(homepage.includes('data-analytics-event="dmg_click"'), "homepage must tra
 assert(privacy.includes("Foil downloads are hosted on GitHub Releases"), "privacy page must disclose GitHub Releases downloads");
 assert(privacy.includes("Homebrew cask points to the same release artifact"), "privacy page must disclose Homebrew cask");
 assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allText), "install trust surface must not imply bridge availability");
+
+assert(homepage.includes('id="iphone"') && homepage.includes("Private beta"), "label iPhone beta access");
+assert(homepage.includes("same Wi-Fi") && homepage.includes("Foil for Mac 1.17.0"), "explain iPhone requirements");
+assert(!homepage.includes("testflight.apple.com/join/"), "review public beta access before linking to TestFlight");
 
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
