@@ -589,6 +589,7 @@ button:focus-visible {
   margin: 20px 0;
   font-size: clamp(1.85rem, 3.5vw, 2.9rem);
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 .phone-content p {
