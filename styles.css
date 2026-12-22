@@ -554,6 +554,70 @@ button:focus-visible {
   color: #344043;
 }
 
+.phone-link {
+  display: inline-block;
+  color: var(--teal);
+  font-weight: 680;
+  margin-bottom: 12px;
+}
+
+.phone-link:hover {
+  text-decoration: underline;
+}
+
+.phone-band {
+  background: var(--teal-deep);
+  color: var(--paper);
+  padding: clamp(44px, 6vw, 80px) clamp(20px, 5vw, 72px);
+}
+
+.phone-band,
+.article-body h2[id] {
+  scroll-margin-top: 88px;
+}
+
+.phone-content {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 7vw, 90px);
+  max-width: var(--max);
+  margin: auto;
+}
+
+.phone-content h2 {
+  margin: 20px 0;
+  font-size: clamp(1.85rem, 3.5vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.phone-content p {
+  max-width: 50ch;
+  color: #d6e7e5;
+}
+
+.phone-content ol {
+  padding-left: 1.5em;
+  margin: 0;
+  font-weight: 620;
+  font-size: 1.1rem;
+}
+
+.phone-content li {
+  padding: 0.45em 0 0.45em 0.35em;
+}
+
+.phone-content li::marker,
+.phone-content .text-link {
+  color: var(--foil-soft);
+}
+
+@media (max-width: 760px) {
+  .phone-content {
+    grid-template-columns: 1fr;
+  }
+}
+
 .providers {
   background: var(--paper);
 }
