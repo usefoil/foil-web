@@ -65,7 +65,7 @@ assert(homepage.includes('id="iphone"') && homepage.includes("Public beta · Tes
 assert(homepage.includes("same Wi-Fi") && homepage.includes("Foil for Mac 1.17.0"), "explain iPhone requirements");
 const betaURL = "https://testflight.apple.com/join/uraQHmqj";
 assert(hero.includes(`href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(hero), "hero must link to the public beta");
-assert(homepage.includes('href="/docs/iphone/"'), "link to the illustrated iPhone setup guide");
+assert(homepage.includes('class="button phone-guide" href="/docs/iphone/"'), "link to the illustrated iPhone setup guide");
 assert(guide.includes(`href="${dmgUrl}"`), "the iPhone guide must download the current Mac release");
 assert(guide.includes(`href="${betaURL}"`), "the iPhone guide must use the public TestFlight invitation");
 const inviteLinks = [...homepage.matchAll(/href="(https:\/\/testflight\.apple\.com\/join\/[^"]+)"/g)];
