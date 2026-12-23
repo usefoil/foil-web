@@ -2,6 +2,8 @@
   const one = (selector) => document.querySelector(selector);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const motion = one(".motion");
+  const vocabulary = one(".vocabulary");
+  const replay = one(".replay");
   const paused = () => reduce.matches || document.body.classList.contains("paused");
 
   // Keep the illustration legible with scripting disabled or motion paused.
@@ -30,6 +32,7 @@
   function motionState() {
     updateTyping();
     motion.hidden = reduce.matches;
+    replay.hidden = paused();
     const label = paused() ? "Play animations" : "Pause animations";
     motion.title = label;
     motion.setAttribute("aria-label", label);
@@ -52,35 +55,12 @@
     }
   });
 
-  const examples = [
-    [one(".before p").textContent, one(".after p").textContent],
-    ["“hey sam thanks for the draft um can we go over it tomorrow morning”",
-      "Hi Sam, thanks for the draft. Can we go over it tomorrow morning?"],
-    ["“next steps test the new build then update the release notes”",
-      "Next steps\n• Test the new build\n• Update the release notes"]
-  ];
-  const choices = one(".choices");
-  const output = one(".after p");
-  function animateOutput() {
-    if (paused()) return;
-    const words = output.textContent.split(/(\s+)/);
-    output.replaceChildren(...words.map((word, index) => {
-      if (!word.trim()) return word;
-      const span = document.createElement("span");
-      span.textContent = word;
-      span.style.setProperty("--delay", (index * 45) + "ms");
-      return span;
-    }));
-  }
-  choices.hidden = false;
-  choices.querySelectorAll("button").forEach((choice, index) => {
-    choice.addEventListener("click", () => {
-      choices.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-      choice.setAttribute("aria-pressed", "true");
-      one(".before p").textContent = examples[index][0];
-      output.textContent = examples[index][1];
-      animateOutput();
-    });
+  replay.addEventListener("click", () => {
+    vocabulary.classList.add("arrive");
+    for (const animation of vocabulary.querySelector("tbody").getAnimations({subtree: true})) {
+      animation.currentTime = 0;
+      animation.play();
+    }
   });
 
   if ("IntersectionObserver" in window) {
@@ -99,9 +79,8 @@
         reveal.unobserve(target);
         if (paused()) return;
         target.classList.add("arrive");
-        if (target.contains(output)) animateOutput();
       });
-    }, {threshold: 0.16});
+    }, {threshold: 0.35});
     document.querySelectorAll("[data-reveal]").forEach((section) => reveal.observe(section));
   }
 
