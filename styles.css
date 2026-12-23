@@ -427,6 +427,11 @@ html:has(> .landing) {
   scroll-padding-top: var(--header-height);
 }
 
+/* Initial fragment navigation can stall during smooth scrolling in WebKit. */
+html:has(> .landing:not(.ready)) {
+  scroll-behavior: auto;
+}
+
 .landing {
   --paper: #fcfbf6;
   --ink: #132929;

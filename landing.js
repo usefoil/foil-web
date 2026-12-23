@@ -1,4 +1,8 @@
 (() => {
+  window.addEventListener("load", () => {
+    requestAnimationFrame(() => document.body.classList.add("ready"));
+  });
+
   const one = (selector) => document.querySelector(selector);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const motion = one(".motion");
