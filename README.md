@@ -1,6 +1,14 @@
 # Foil Web
 
-Static landing page and SEO content for Foil.
+Static landing page and SEO content for [Foil](https://foil.neonwatty.com/).
+
+**The good Whisper models are just too big for your iPhone.**
+
+So run them on your Mac and dictate seamlessly from your iPhone.
+
+**Private. Self-hosted. Free.**
+
+[Join the iPhone beta](https://testflight.apple.com/join/uraQHmqj) · [Read the pairing guide](https://github.com/usefoil/foil/blob/main/docs/iphone-wifi-dictation.md)
 
 This repo was split out of the macOS app repository so web hosting,
 analytics, SEO, and marketing iteration can move independently from app

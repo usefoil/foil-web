@@ -66,8 +66,9 @@ GitHub or Homebrew network issues do not make offline launch checks flaky.
 
 ## iPhone beta rollout
 
-Keep the iPhone section marked private. The Mac release and the iPhone
-invitation are separate. A Mac download alone does not grant beta access.
+The [public TestFlight invitation](https://testflight.apple.com/join/uraQHmqj)
+opens Foil Dictation in the Foil iPhone Beta group. Build 47 was approved
+for external testing. Keep a current approved build in that group.
 
 1. Verify the published DMG, checksum, update feed and Homebrew cask.
    Never substitute a QA artifact digest for the public release checksum.
@@ -76,5 +77,6 @@ invitation are separate. A Mac download alone does not grant beta access.
    `check-release-drift.mjs`.
 3. Run `npm run quality` and `npm run check:release`. Check the pairing guide
    and privacy links in the preview. Run `npm run check:deployed` after launch.
-4. Keep invitations private. Only add a join link and update its guard in
-   `check-install.mjs` if a public beta is approved and a working link exists.
+4. Check the invitation without signing in. Confirm that Apple shows Foil
+   Dictation and offers “View in TestFlight” on iPhone. If the link changes,
+   update the website, both check scripts and the GitHub READMEs together.
