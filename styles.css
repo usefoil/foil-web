@@ -602,7 +602,6 @@ html:has(> .landing:not(.ready)) {
 }
 
 .compatibility a,
-.connection a,
 .faq-list a,
 .copy-brew {
   text-decoration: underline;
@@ -1089,8 +1088,7 @@ dialog video {
 }
 
 .phone-band em,
-.eyebrow,
-.connection a {
+.eyebrow {
   color: #f8d187;
 }
 
@@ -1104,14 +1102,30 @@ dialog video {
   color: #deeeea;
 }
 
-.phone-join {
+.phone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 28px;
+}
+
+.phone-join {
   background: var(--foil-soft);
   color: var(--ink);
 }
 
 .phone-join:hover {
   background: var(--paper);
+}
+
+.phone-guide {
+  color: var(--foil-soft);
+  border-color: currentcolor;
+  background: transparent;
+}
+
+.phone-guide:hover {
+  background: rgb(245 210 143 / 12%);
 }
 
 .signal {
@@ -1330,7 +1344,8 @@ dialog video {
     --gutter: 4.5vw;
   }
 
-  .hero-copy .button {
+  .hero-copy .button,
+  .phone-actions .button {
     font-size: 0.92rem;
     padding-inline: 9px;
     gap: 6px;
@@ -1455,8 +1470,14 @@ dialog video {
     margin-bottom: 14px;
   }
 
-  .phone-join {
+  .phone-actions {
+    gap: 10px;
     margin-top: 18px;
+  }
+
+  .phone-actions .button {
+    flex-grow: 1;
+    min-height: 50px;
   }
 
   .signal svg {

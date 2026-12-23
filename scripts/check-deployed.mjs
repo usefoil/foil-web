@@ -37,7 +37,7 @@ for (const page of requiredPages) {
   const { url, body } = await fetchText(page.path);
   assert(body.includes(page.content), `${url.href} missing expected launch content`);
   if (page.path === "/") {
-    assert(body.includes('href="/docs/iphone/"'), "missing iPhone setup guide link");
+    assert(body.includes('class="button phone-guide" href="/docs/iphone/"'), "missing iPhone setup guide link");
     const hero = body.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
     assert(hero.includes('href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg"') && hero.includes("Download for Mac"), "missing hero Mac download");
     assert(hero.includes('href="https://testflight.apple.com/join/uraQHmqj"') && hero.includes("Join the iPhone beta"), "missing hero TestFlight link");

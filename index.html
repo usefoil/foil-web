@@ -27,7 +27,7 @@
     <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20260914-ai-first">
     <meta name="twitter:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <link rel="icon" href="assets/foil-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261223-vocabulary">
+    <link rel="stylesheet" href="styles.css?v=20261223-guide">
     <link rel="preload" href="/assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <script defer src="/landing.js?v=20261223-vocabulary"></script>
     <script defer src="/analytics-config.js"></script>
@@ -139,9 +139,15 @@
             <h2 id="iphone-title">The good Whisper models are just too big for <em>your iPhone.</em></h2>
             <p>So run them on your Mac and dictate seamlessly from your iPhone.</p>
             <p><strong>Private. Self-hosted. Free.</strong></p>
-            <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">
-              Join the iPhone beta
-            </a>
+            <div class="phone-actions">
+              <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">
+                Join the iPhone beta
+              </a>
+              <a class="button phone-guide" href="/docs/iphone/" aria-label="Setup guide for iPhone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+                Setup guide
+              </a>
+            </div>
           </div>
           <div class="connection" data-reveal>
             <div class="signal" aria-hidden="true">
@@ -155,7 +161,6 @@
               <li>Choose Foil Keyboard. Tap the mic to speak and tap again to finish.</li>
             </ol>
             <p>Use iOS 17 or later and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
-            <a href="/docs/iphone/">iPhone setup guide →</a>
           </div>
         </div>
       </section>
