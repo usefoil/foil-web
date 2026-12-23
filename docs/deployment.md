@@ -77,9 +77,15 @@ story. Copy the generated PNGs and `receipt.json` from the output directory into
 `index.html`. The receipt should report the capture source, color scheme where
 applicable, and source views.
 
-The homepage walkthrough video is generated from verified app assets with
+The hero illustrates Mac and iPhone dictation with local HTML, CSS, SVG and
+sample text in `landing.js`. It never requests microphone access. Check pause,
+reduced motion and the Agent, Email and Notes examples before publishing.
+The Newsreader and DM Sans Latin fonts are self-hosted from Fontsource. Their
+OFL licenses are in `assets/fonts/`.
+
+The on-demand walkthrough video is generated from verified app assets with
 Hyperframes. Source lives in `marketing/hero-animation/index.html`, and rendered
-hero outputs live in `assets/videos/`:
+video outputs live in `assets/videos/`:
 
 - `foil-dictation-brain.mp4`
 - `foil-dictation-brain.webm`

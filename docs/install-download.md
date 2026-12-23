@@ -18,8 +18,8 @@ Verified on December 22, 2026:
 - Checksum asset:
   `https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg.sha256`
 
-The landing page links users to GitHub Releases for manual downloads and shows
-the shortened SHA-256 fingerprint `8725deec...be835f9`.
+The hero downloads the verified DMG directly. The install FAQ links to GitHub
+Releases and shows the shortened SHA-256 fingerprint `8725deec...be835f9`.
 
 ## Homebrew Cask
 
@@ -46,9 +46,8 @@ and `content-length: 26351314`.
 
 ## Copy Guardrails
 
-- Keep Homebrew as the primary install path while the cask is current.
-- Keep the manual DMG path available for users who prefer direct GitHub
-  downloads.
+- Update the hero DMG link and its deployed check with each verified release.
+- Keep the Homebrew commands and latest release link in the install FAQ.
 - Keep bridge reliability work described only as future-facing.
 - Update this document and `scripts/check-install.mjs` before changing release
   version, checksum, tap URL, or install command copy.

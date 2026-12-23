@@ -59,8 +59,8 @@ June 11, 2026 activation recheck:
 
 | Event | Trigger | Key properties |
 | --- | --- | --- |
-| `install_click` | Hero install CTA and Homebrew copy button | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
-| `dmg_click` | GitHub Releases DMG links | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
+| `install_click` | Hero Homebrew link and copy button | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
+| `dmg_click` | Hero DMG download and latest GitHub Release links | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
 | `local_provider_guide_click` | Local whisper.cpp setup guide CTA | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
 | `bridge_interest_click` | Future-facing bridge reliability interest CTA | `product`, `site_url`, `location`, `destination`, `page_path`, `environment` |
 | `blog_cta_click` | Blog preview, blog index, and article callout CTAs | `product`, `site_url`, `location`, `label`, `destination`, `page_path`, `environment` |
