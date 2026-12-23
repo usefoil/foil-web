@@ -17,6 +17,7 @@ const requiredEvents = [
 ];
 const requiredPages = [
   { path: "/", content: "Private, open-source AI dictation for your Mac and iPhone." },
+  { path: "/docs/iphone/", content: "Connect your iPhone" },
   { path: "/privacy/", content: "Foil privacy notes" },
   { path: "/blog/", content: "Mac dictation notes" },
   { path: "/blog/superwhisper-alternative-for-mac/", content: "Superwhisper alternative" },
@@ -36,6 +37,7 @@ for (const page of requiredPages) {
   const { url, body } = await fetchText(page.path);
   assert(body.includes(page.content), `${url.href} missing expected launch content`);
   if (page.path === "/") {
+    assert(body.includes('href="/docs/iphone/"'), "missing iPhone setup guide link");
     const hero = body.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
     assert(hero.includes('href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg"') && hero.includes("Download for Mac"), "missing hero Mac download");
     assert(hero.includes('href="https://testflight.apple.com/join/uraQHmqj"') && hero.includes("Join the iPhone beta"), "missing hero TestFlight link");

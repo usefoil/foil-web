@@ -1,0 +1,359 @@
+.guide {
+  --paper: #fcfbf6;
+  --ink: #132929;
+  --line: #cedbd3;
+  --accent: #056961;
+  --page-edge: max(5.5vw, (100% - 1140px) / 2);
+
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.085rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.guide .site-header,
+.guide main,
+.guide footer {
+  padding-inline: var(--page-edge);
+}
+
+.guide .site-header {
+  background: rgb(252 251 246 / 95%);
+  border-color: var(--line);
+}
+
+.guide .brand {
+  font-size: 1.65rem;
+  letter-spacing: -0.05em;
+}
+
+.guide nav,
+.guide footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 32px);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.guide footer {
+  border-top: 1px solid var(--line);
+  padding-block: 32px;
+  flex-wrap: wrap;
+}
+
+.guide footer a:first-child {
+  margin-right: auto;
+}
+
+.guide main a,
+.guide a:hover,
+.guide summary:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide a:focus-visible,
+.guide summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.guide :is(section, .intro) {
+  scroll-margin-top: 74px;
+  padding-block: clamp(44px, 5.5vw, 74px);
+}
+
+.guide p {
+  margin: 16px 0 0;
+  color: #364e4a;
+  text-wrap: pretty;
+}
+
+.guide .label {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.guide h1,
+.guide h2 {
+  margin: 0;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 510;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.guide h1 {
+  font-size: clamp(2.9rem, 6.25vw, 5.25rem);
+}
+
+.guide h1 em {
+  display: block;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.guide h2 {
+  font-size: clamp(2.25rem, 3.6vw, 3.2rem);
+}
+
+.guide strong {
+  font-weight: 675;
+  color: var(--ink);
+}
+
+.intro h1 + p {
+  max-width: 60ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.32rem);
+  margin-top: 12px;
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 36px;
+  gap: 24px 7%;
+}
+
+.guide .downloads a {
+  font-weight: 720;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+.guide .downloads a:hover {
+  text-decoration: underline;
+}
+
+.guide .downloads p {
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.guide .wifi {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: #e5f1ea;
+  color: #114940;
+  padding: 17px 22px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 570;
+}
+
+.wifi svg {
+  flex: none;
+}
+
+.guide section {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 30px 7%;
+  align-items: center;
+}
+
+.guide figure {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  align-items: center;
+}
+
+.guide figure a {
+  display: block;
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #102f261f, 0 10px 28px #153d3412;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+.guide figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Highlight the matching control in each full Mac screenshot. */
+.guide :is(#model, #pair, #approval) figure a:first-child {
+  position: relative;
+}
+
+.guide :is(#model, #pair, #approval) figure a:first-child::after {
+  content: "";
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #b16c08;
+  pointer-events: none;
+}
+
+.guide #model figure a:first-child::after {
+  inset: 44.8% 6.5% 48.2% 81%;
+}
+
+.guide #pair figure a:first-child::after {
+  inset: 25% 55.5% 68% 30%;
+}
+
+.guide #approval figure a:first-child::after {
+  inset: 53% 48% 40% 36.6%;
+}
+
+.guide .paired {
+  grid-template-columns: 2fr 1fr;
+}
+
+.guide .phones {
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.guide .phone-shot img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top;
+}
+
+.guide .keys img {
+  aspect-ratio: 1 / 1;
+  object-position: bottom;
+}
+
+.guide .settings img {
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+.guide figcaption,
+.guide .hint {
+  color: #4d6460;
+  font-size: 0.95rem;
+}
+
+.guide figcaption {
+  text-align: center;
+}
+
+.guide details {
+  border-block: 1px solid var(--line);
+}
+
+.guide details + details {
+  border-top: 0;
+}
+
+.guide #access details {
+  margin-top: 22px;
+}
+
+.guide summary {
+  cursor: pointer;
+  padding-block: 18px;
+  font-weight: 650;
+}
+
+.guide details[open] {
+  padding-bottom: 20px;
+}
+
+.guide details p:first-of-type {
+  margin-top: 0;
+}
+
+.guide details a {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.guide #help {
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .guide section {
+    grid-template-columns: 1fr;
+  }
+
+  .guide main {
+    max-width: 770px;
+    margin-inline: auto;
+  }
+
+  .guide h1 {
+    font-size: clamp(2.35rem, 8.8vw, 4.2rem);
+  }
+
+  .guide .site-header {
+    position: sticky;
+    flex-direction: row;
+    align-items: center;
+    min-height: 66px;
+    padding-block: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .guide {
+    font-size: 1rem;
+  }
+
+  .guide .site-header {
+    gap: 8px;
+  }
+
+  .guide .brand {
+    gap: 6px;
+    font-size: 1.35rem;
+  }
+
+  .guide .brand img {
+    width: 29px;
+    height: 29px;
+  }
+
+  .guide nav,
+  .guide footer {
+    font-size: 0.855rem;
+  }
+
+  .guide .wifi {
+    align-items: start;
+    padding: 15px;
+  }
+
+  .downloads,
+  .guide .paired {
+    grid-template-columns: 1fr;
+  }
+
+  .guide .paired .phone-shot {
+    width: 80%;
+    margin-inline: auto;
+  }
+
+  .guide .paired img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .guide .paired .phone-shot img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .guide .phones {
+    grid-template-columns: 1fr;
+    padding-inline: 5%;
+  }
+}

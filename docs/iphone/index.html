@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connect your iPhone to your Mac | Foil setup guide</title>
+    <meta name="description" content="Pair Foil over Wi-Fi, enable Foil Keyboard and dictate into Notes using the local Whisper model on your Mac. Follow the steps with screenshots.">
+    <link rel="canonical" href="https://foil.neonwatty.com/docs/iphone/">
+    <meta property="og:title" content="Set up iPhone dictation with Foil">
+    <meta property="og:description" content="A visual guide to pairing your iPhone with your Mac and dictating from Foil Keyboard.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://foil.neonwatty.com/docs/iphone/">
+    <meta property="og:image" content="https://foil.neonwatty.com/assets/foil-social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/foil-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=20261223-vocabulary">
+    <link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="guide">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Foil home"><img src="/assets/foil-mark.svg" alt="" width="36" height="36">Foil</a>
+      <nav aria-label="Guide"><a href="#pair">Pair</a><a href="#keyboard">Keyboard</a><a href="#help">Help</a></nav>
+    </header>
+    <main>
+      <header class="intro" id="start">
+        <p class="label">iPhone dictation · Setup guide</p>
+        <h1>Connect your iPhone <em>to your Mac.</em></h1>
+        <p>Speak into your iPhone. Your Mac runs Whisper and sends the text back to the app you’re using.</p>
+        <div class="downloads">
+          <div>
+            <a href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg">Download for Mac ↓</a>
+            <p>Open the disk image, drag Foil to Applications and launch it. Use Foil 1.17.0 or later on macOS 14 or later.</p>
+          </div>
+          <div>
+            <a href="https://testflight.apple.com/join/uraQHmqj">Join the iPhone beta ↗</a>
+            <p>On your iPhone, install TestFlight, then accept the invitation and install Foil Dictation. Requires iOS 17 or later.</p>
+          </div>
+        </div>
+        <p class="wifi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20v-.2"/></svg>Connect both devices to the same private Wi-Fi network. Keep your Mac awake with Foil open.</p>
+      </header>
+      <section id="model">
+        <div>
+          <p class="label">01 · Mac</p>
+          <h2>Start a local model</h2>
+          <p>In Foil, open <strong>Transcription</strong> and choose <strong>On this Mac — managed</strong>.</p>
+          <p>Under <strong>Languages</strong>, pick the languages you speak. Install the recommended Whisper model and wait for it to start. If a local model is already running, continue to pairing.</p>
+          <p class="hint">Cloud transcription and custom endpoints won’t work for iPhone dictation.</p>
+        </div>
+        <figure>
+          <a href="/assets/iphone/model.png"><img src="/assets/iphone/model.png" width="1880" height="1280" alt="Transcription on Mac with On this Mac — managed selected and the Languages menu ready to open."></a>
+          <figcaption>Tap any screenshot to enlarge it.</figcaption>
+        </figure>
+      </section>
+      <section id="pair">
+        <div>
+          <p class="label">02 · Mac and iPhone</p>
+          <h2>Scan the QR code</h2>
+          <p><strong>On Mac,</strong> open <strong>iPhone Dictation</strong> and click <strong>Pair iPhone</strong>. This starts sharing and shows a private QR code.</p>
+          <p><strong>On iPhone,</strong> open Foil, give your phone a name and tap <strong>Scan QR code</strong>. Allow Camera and Local Network access when asked. Point the camera at your Mac.</p>
+          <p class="hint">Adding a second phone? Turn on <strong>Allow iPhone connections</strong> and click <strong>Pair another iPhone</strong>.</p>
+        </div>
+        <figure class="paired">
+          <a href="/assets/iphone/pair.png"><img loading="lazy" src="/assets/iphone/pair.png" width="1880" height="1280" alt="Foil’s iPhone Dictation panel on Mac showing a running model and the blue Pair iPhone button."></a>
+          <a class="phone-shot" href="/assets/iphone/ios-scan.png"><img loading="lazy" src="/assets/iphone/ios-scan.png" width="1206" height="2622" alt="Pair your Mac on iPhone, with Name shown on Mac and Scan QR code."></a>
+        </figure>
+      </section>
+      <section id="approval">
+        <div>
+          <p class="label">03 · Mac and iPhone</p>
+          <h2>Match the six digits</h2>
+          <p>Compare the numbers on your two screens. If you started the request and both numbers match, click <strong>Allow connection</strong> on your Mac.</p>
+          <p>If they differ or you didn’t request the connection, click <strong>Deny</strong>.</p>
+          <p class="hint">These screenshots use an example number. Compare the codes on your own devices.</p>
+        </div>
+        <figure class="paired">
+          <a href="/assets/iphone/confirm.png"><img loading="lazy" src="/assets/iphone/confirm.png" width="1880" height="1280" alt="Confirm pairing on the Mac, showing an example six-digit number and Deny and Allow connection buttons."></a>
+          <a class="phone-shot" href="/assets/iphone/ios-compare.png"><img loading="lazy" src="/assets/iphone/ios-compare.png" width="1206" height="2622" alt="Check the code on your Mac with the matching example number on iPhone."></a>
+        </figure>
+      </section>
+      <section id="keyboard">
+        <div>
+          <p class="label">04 · iPhone</p>
+          <h2>Enable dictation</h2>
+          <p>Look for your Mac’s name and model at the top of Foil. Tap <strong>Enable one-tap dictation</strong> and allow microphone access.</p>
+          <p>When you see <strong>Add Foil Keyboard</strong>, tap <strong>Open Foil Settings</strong>.</p>
+          <p class="hint">Already enabled? Go straight to <a href="#access">keyboard settings</a>.</p>
+        </div>
+        <figure class="phones">
+          <a class="phone-shot" href="/assets/iphone/ios-enable.png"><img loading="lazy" src="/assets/iphone/ios-enable.png" width="1206" height="2622" alt="Connected to a sample MacBook Air with the Enable one-tap dictation button."></a>
+          <a class="phone-shot" href="/assets/iphone/ios-keyboard.png"><img loading="lazy" src="/assets/iphone/ios-keyboard.png" width="1206" height="2622" alt="Add Foil Keyboard with Open Foil Settings and the practice field."></a>
+        </figure>
+      </section>
+      <section id="access">
+        <div>
+          <p class="label">05 · iPhone settings</p>
+          <h2>Allow keyboard access</h2>
+          <p>Tap <strong>Keyboards</strong>. Turn on <strong>Foil Keyboard</strong>, then <strong>Allow Full Access</strong>. Tap <strong>Allow</strong> to confirm.</p>
+          <p>Full Access lets the keyboard communicate with Foil and send your dictation to your paired Mac over Wi-Fi.</p>
+          <details>
+            <summary>Can’t find Keyboards?</summary>
+            <p>In Settings, open <strong>General → Keyboard → Keyboards → Add New Keyboard</strong>. Choose <strong>Foil iOS</strong> under Third-Party Keyboards. Tap the new Foil entry and turn on <strong>Allow Full Access</strong>.</p>
+            <a href="/assets/iphone/ios-add.png">See the Add New Keyboard screen</a>
+          </details>
+        </div>
+        <figure class="settings">
+          <a href="/assets/iphone/ios-access.png"><img loading="lazy" src="/assets/iphone/ios-access.png" width="1206" height="2622" alt="The Allow Full Access switch turned on in iPhone keyboard settings."></a>
+        </figure>
+      </section>
+      <section id="try">
+        <div>
+          <p class="label">06 · iPhone</p>
+          <h2>Try a sentence</h2>
+          <p>Return to Foil and tap <strong>Try dictation here</strong>. Hold the globe or smiley on the keyboard and choose <strong>Foil Keyboard</strong>.</p>
+          <p>Tap the mic, wait for <strong>Listening</strong> and say “The blue train arrives at seven.” Tap again to finish. Keep the field selected until your words appear.</p>
+          <p class="hint">Now open Notes, tap in a new note and use the same keyboard. You only need to pair once.</p>
+        </div>
+        <figure class="phones keys">
+          <a class="phone-shot" href="/assets/iphone/ios-globe.png"><img loading="lazy" src="/assets/iphone/ios-globe.png" width="1206" height="2622" alt="The keyboard menu that opens when you hold the globe, with Foil Keyboard listed."></a>
+          <a class="phone-shot" href="/assets/iphone/ios-mic.png"><img loading="lazy" src="/assets/iphone/ios-mic.png" width="1206" height="2622" alt="Foil Keyboard open in the practice field with the microphone ready to dictate."></a>
+        </figure>
+      </section>
+      <section id="help">
+        <div>
+          <p class="label">Everyday use</p>
+          <h2>Need a hand?</h2>
+          <p>For more details, see the <a href="https://github.com/usefoil/foil/blob/main/docs/iphone-wifi-dictation.md">Mac connection guide ↗</a>.</p>
+        </div>
+        <div>
+          <details>
+            <summary>The QR code expired or won’t scan</summary>
+            <p>Invitations expire after two minutes. Generate a new one on the Mac. To skip the camera, open <strong>Enter invitation manually</strong> on Mac and <strong>Pairing options</strong> on iPhone. Enter the private invitation and tap <strong>Request connection</strong>. Still compare both numbers.</p>
+          </details>
+          <details>
+            <summary>My iPhone can’t find my Mac</summary>
+            <p>Check that Foil is open, a local model is running and <strong>Allow iPhone connections</strong> is on. In the iPhone’s Settings, check that Foil has Local Network access. Guest Wi-Fi may block connections between devices. Return to Foil and tap <strong>Try again</strong>.</p>
+          </details>
+          <details>
+            <summary>Do I have to turn sharing on every time?</summary>
+            <p>After pairing, you can turn on <strong>Resume sharing when Foil opens</strong> in iPhone Dictation on your Mac. Turning off <strong>Allow iPhone connections</strong> turns off automatic resume but keeps your pairing. Choose <strong>Revoke</strong> to remove a phone.</p>
+          </details>
+          <details>
+            <summary>Foil asks me to start a five-minute session</summary>
+            <p>In Foil on iPhone, open <strong>Setup &amp; tools</strong> and check <strong>Dictate in place</strong> and microphone permission. For a five-minute session, tap <strong>Use app</strong> on the keyboard and switch to Foil within 20 seconds. When you see <strong>Mic ready</strong>, return to your text field. The mic stays active during the session. Tap <strong>Turn off mic</strong> in Foil to end it early.</p>
+          </details>
+          <details>
+            <summary>I finished speaking but no text appeared</summary>
+            <p>Manual is the default. Tap again to finish and keep the text field active. In one-tap mode, clips end automatically at 60 seconds. If you see <strong>Insert latest</strong>, tap it in the intended field. For automatic stopping, choose <strong>Setup &amp; tools → Stop after pause</strong>.</p>
+            <p>Try Foil’s practice field if an app blocks custom keyboards. Password fields use Apple’s keyboard.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer><a href="/#iphone">← Foil for iPhone</a><a href="/privacy/">Privacy</a><a href="#start">Back to top ↑</a></footer>
+  </body>
+</html>
