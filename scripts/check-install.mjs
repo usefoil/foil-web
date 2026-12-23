@@ -39,9 +39,7 @@ for (const requiredText of [
   release.tapRepo,
   "GitHub Releases",
   "Homebrew",
-  "signed, notarized, Sparkle update-signed macOS DMG",
-  "primary install path",
-  "manual DMG",
+  "Signed and notarized",
   "mean-weasel/foil",
   "usefoil/foil",
   "HTTP 200",
@@ -53,7 +51,9 @@ for (const requiredText of [
 assert(homepage.includes(`href="${release.releaseRepo}/releases/latest"`), "homepage must link manual DMG CTA to latest release");
 assert(homepage.includes(`href="${release.releaseRepo}/releases"`), "homepage must link all releases");
 assert(homepage.includes(`href="${checksumUrl}"`), "homepage must link checksum asset");
-assert(!homepage.includes(`href="${dmgUrl}"`), "homepage should keep manual CTA on latest release rather than pinning the DMG button");
+const hero = homepage.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
+assert(hero.includes(`href="${dmgUrl}"`) && /Download for Mac\s*<\/a>/.test(hero), "hero must download the verified release DMG");
+assert(hero.includes("Private, open-source AI dictation for your Mac and iPhone."), "hero must describe both platforms");
 assert(homepage.includes('data-analytics-event="install_click"'), "homepage must track Homebrew install intent");
 assert(homepage.includes('data-analytics-event="dmg_click"'), "homepage must track DMG intent");
 assert(privacy.includes("Foil downloads are hosted on GitHub Releases"), "privacy page must disclose GitHub Releases downloads");
@@ -63,6 +63,7 @@ assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.tes
 assert(homepage.includes('id="iphone"') && homepage.includes("Public beta · TestFlight"), "label iPhone beta access");
 assert(homepage.includes("same Wi-Fi") && homepage.includes("Foil for Mac 1.17.0"), "explain iPhone requirements");
 const betaURL = "https://testflight.apple.com/join/uraQHmqj";
+assert(hero.includes(`href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(hero), "hero must link to the public beta");
 const inviteLinks = [...homepage.matchAll(/href="(https:\/\/testflight\.apple\.com\/join\/[^"]+)"/g)];
 assert(inviteLinks.length > 0 && inviteLinks.every(([, url]) => url === betaURL), "use the approved TestFlight invitation");
 assert(homepage.includes(`class="button phone-join" href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(homepage), "show the iPhone join button");

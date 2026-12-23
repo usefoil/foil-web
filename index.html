@@ -6,13 +6,13 @@
     <title>Foil – Mac dictation and the iPhone beta</title>
     <meta
       name="description"
-      content="Dictate prompts and polished messages on your Mac. Join the iPhone beta on TestFlight and use your Mac’s local Whisper model over Wi-Fi."
+      content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device."
     >
     <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#0f4046">
     <link rel="canonical" href="https://foil.neonwatty.com/">
     <meta property="og:title" content="Foil - Talk to agents at the speed of thought">
-    <meta property="og:description" content="Dictate prompts and polished messages on your Mac. Join the iPhone beta on TestFlight and use your Mac’s local Whisper model over Wi-Fi.">
+    <meta property="og:description" content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Foil">
     <meta property="og:locale" content="en_US">
@@ -23,323 +23,175 @@
     <meta property="og:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Foil - Talk to agents at the speed of thought">
-    <meta name="twitter:description" content="Dictate prompts and polished messages on your Mac. Join the iPhone beta on TestFlight and use your Mac’s local Whisper model over Wi-Fi.">
+    <meta name="twitter:description" content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.">
     <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20260914-ai-first">
     <meta name="twitter:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <link rel="icon" href="assets/foil-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261223-testflight">
+    <link rel="stylesheet" href="styles.css?v=20261223-landing">
+    <link rel="preload" href="/assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <script defer src="/landing.js"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
   </head>
-  <body>
+  <body class="landing">
     <header class="site-header">
       <a class="brand" href="#" aria-label="Foil home">
-        <img src="assets/foil-mark.svg" alt="" width="34" height="34">
-        <span>Foil</span>
+        <img src="assets/foil-mark.svg" alt="" width="36" height="36">
+        Foil
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#features">Features</a>
+        <a href="#features">How it works</a>
         <a href="#iphone">iPhone</a>
-        <a href="#providers">Providers</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/usefoil/foil">GitHub</a>
+        <a class="repo" href="https://github.com/usefoil/foil">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Talk to agents at the speed of thought.</h1>
-          <p class="hero-lede">Dictate prompts and polished messages on your Mac. Run Whisper locally or connect a transcription API.</p>
-          <a class="phone-link" href="#iphone">Explore the iPhone beta <span aria-hidden="true">↓</span></a>
-          <div class="hero-actions" role="group" aria-label="Install actions">
-            <a
-              class="button primary"
-              href="#install"
-              data-analytics-event="install_click"
-              data-analytics-location="hero"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/>
-              </svg>
-              Install with Homebrew
+          <h1 id="hero-title">Talk to agents <br>at the <em>speed <br>of thought.</em></h1>
+          <p>Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg" data-analytics-event="dmg_click" data-analytics-location="hero">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              Download for Mac
             </a>
-            <a class="button secondary" href="https://github.com/usefoil/foil">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 19c-4 1.2-4-2-5-2.5m10 5v-3.2c0-.9.1-1.4-.4-2 2.8-.3 5.7-1.4 5.7-6A4.7 4.7 0 0 0 18 6.8c.1-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.6 1.3a12.5 12.5 0 0 0-6.5 0C5.2 2.8 4.1 3.2 4.1 3.2c-.8 1.8-.3 3.2-.2 3.6A4.7 4.7 0 0 0 2.6 10c0 4.6 2.9 5.7 5.7 6-.5.5-.7 1.1-.7 2v3.5"/>
-              </svg>
-              View on GitHub
-            </a>
-          </div>
-          <p class="compatibility">macOS 14+ · Apple Silicon and Intel</p>
-        </div>
-
-        <div class="hero-visual">
-          <figure class="hero-walkthrough">
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              poster="assets/videos/foil-dictation-brain-poster.png"
-              width="1600"
-              height="900"
-              aria-describedby="hero-walkthrough-caption"
-            >
-              <source src="assets/videos/foil-dictation-brain.webm" type="video/webm">
-              <source src="assets/videos/foil-dictation-brain.mp4" type="video/mp4">
-            </video>
-            <figcaption id="hero-walkthrough-caption">Foil capture, providers, app-specific style, history, and usage insight in a 27-second walkthrough.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="features section-band" id="features" aria-labelledby="features-title">
-        <div class="section-heading">
-          <h2 id="features-title">Built for AI-first work</h2>
-          <p>Capture intent at the speed you think, then use Cleanup Groups to decide how much polish each app needs.</p>
-        </div>
-        <div class="feature-showcase">
-          <article class="feature-lead">
-            <span class="feature-icon keycap">⌘</span>
-            <p class="detail-kicker">Core loop</p>
-            <h3>Speak without slowing down.</h3>
-            <p>Hold a key, speak, release. Foil puts fast, direct transcripts into the app where you were working.</p>
-            <div class="feature-tags" role="group" aria-label="Capture options">
-              <span>Hold-to-record</span>
-              <span>Toggle mode</span>
-              <span>Custom hotkeys</span>
-              <span>Language hints</span>
-              <span>M4A, WAV, FLAC</span>
-            </div>
-          </article>
-          <div class="feature-module-grid">
-            <article>
-              <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 9-13h-6l0-7Z"/></svg>
-              </span>
-              <h3>Provider choice</h3>
-              <p>Local whisper.cpp, Groq, OpenAI Whisper, or custom OpenAI-compatible transcription.</p>
-            </article>
-            <article>
-              <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg>
-              </span>
-              <h3>Direct for agents. Polished for humans.</h3>
-              <p>Assign agent apps to raw transcription. Give messaging, email, and document apps their own cleanup, tone, and vocabulary.</p>
-            </article>
-            <article>
-              <span class="feature-icon paste" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M8 4h8l1 2h3v14H4V6h3l1-2Z"/>
-                  <path d="M9 11h6M9 15h4"/>
-                </svg>
-              </span>
-              <h3>Paste recovery</h3>
-              <p>Auto-paste, clipboard fallback, Paste Last, retry, copy, edit, export, and delete.</p>
-            </article>
-            <article>
-              <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7"/></svg>
-              </span>
-              <h3>Usage Insights</h3>
-              <p>Local words, sessions, time saved, daily trends, and top apps without transcript analytics.</p>
-            </article>
-            <article>
-              <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10M4 12h16"/></svg>
-              </span>
-              <h3>Recording control</h3>
-              <p>Visible recording, transcription, cleanup, and paste states while focus stays in your app.</p>
-            </article>
-            <article>
-              <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3 7 8 8 5-1 8-4 8-8V7l-8-4ZM9 12l2 2 4-5"/></svg>
-              </span>
-              <h3>Trust controls</h3>
-              <p>Keychain keys, local history controls, redacted diagnostics, and explicit provider routes.</p>
-            </article>
-          </div>
-        </div>
-        <aside class="reliability-note" aria-label="Paste reliability note">
-          <strong>Honest about paste automation.</strong>
-          <span>
-            macOS permissions and target apps can affect synthetic paste. Foil keeps History and clipboard fallback available so transcripts are not lost.
-            <a
-              class="text-link"
-              href="https://github.com/usefoil/foil/issues?q=is%3Aissue+bridge"
-              data-analytics-event="bridge_interest_click"
-              data-analytics-location="reliability_note"
-            >Follow bridge reliability work</a>
-          </span>
-        </aside>
-      </section>
-
-      <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
-        <div class="phone-content">
-          <div>
-            <span class="detail-kicker">Public beta · TestFlight</span>
-            <h2 id="iphone-title">The good Whisper models are just too big for your iPhone.</h2>
-            <p>So run them on your Mac and dictate seamlessly from your iPhone.</p>
-            <p><strong>Private. Self-hosted. Free.</strong></p>
-            <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="3"/>
-                <path d="M11 18h2"/>
-              </svg>
+            <a class="button secondary" href="https://testflight.apple.com/join/uraQHmqj">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>
               Join the iPhone beta
             </a>
           </div>
-          <div>
+          <div class="compatibility">macOS 14+ <span>·</span> iOS 17+ via TestFlight <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
+        </div>
+        <div class="illustration">
+          <div class="devices" role="img" aria-label="Example of Foil dictating a coding prompt on Mac and a note on iPhone">
+            <div class="laptop" aria-hidden="true">
+              <div class="screen">
+                <div class="wallpaper"></div>
+                <div class="mac-bar"><b>Foil</b> &nbsp; File &nbsp; Edit &nbsp; View <span>9:41 AM</span></div>
+                <div class="composer">
+                  <div class="chrome"><i></i>Agent</div>
+                  <div class="prompt"><span>›</span><div><span class="dictated">Build a search bar with live results and keyboard shortcuts.</span><i></i></div></div>
+                  <div class="toolbar">＋ &nbsp; <span>Auto</span> <b>↑</b></div>
+                </div>
+                <div class="recorder"><i></i><div class="bars"></div><span>0:06</span></div>
+              </div>
+            </div>
+            <div class="phone" aria-hidden="true">
+              <div class="status">9:41 <span><svg viewBox="0 0 36 10"><path d="M1 8V7m3 1V5m3 3V3m3 5V1m4 2q4-3 8 0m-6 2q2-1.5 4 0m-2 2v.1M35 5v1"/><rect x="25" y="2" width="8" height="6" rx="1"/></svg></span></div>
+              <div class="notes">‹ Notes <span>•••</span></div>
+              <strong>Launch day</strong>
+              <p><span class="dictated">Invite the first testers and share the new build.</span><i></i></p>
+              <div class="keyboard">
+                <div><img src="assets/foil-mark.svg" alt="" width="15" height="15"> Foil</div>
+                <div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg></div>
+                <div class="keyboard-bottom"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>⌫</span></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="features" class="examples" aria-labelledby="features-title">
+        <div class="wrap spread">
+          <div class="copy">
+            <h2 id="features-title">Just say it.<br><em>Foil types it.</em></h2>
+            <p>Hold a shortcut, speak, then release. Foil puts your words where you’re typing. Keep prompts direct or turn on cleanup for emails and notes.</p>
+            <a class="watch" href="assets/videos/foil-dictation-brain.mp4">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+              Watch the demo <span>27s</span>
+            </a>
+          </div>
+          <div class="sample" data-reveal>
+            <div class="choices" role="group" aria-label="Choose a dictation example" hidden>
+              <button type="button" aria-pressed="true">Agent</button>
+              <button type="button" aria-pressed="false">Email</button>
+              <button type="button" aria-pressed="false">Notes</button>
+            </div>
+            <div class="comparison" aria-live="polite" aria-atomic="true">
+              <div class="before"><small>You say</small><p>“find the slowest query and suggest a fix”</p></div>
+              <div class="after"><small>Foil types</small><p>Find the slowest query and suggest a fix.</p></div>
+            </div>
+          </div>
+        </div>
+        <dialog aria-label="Foil walkthrough">
+          <button type="button" aria-label="Close demo">Close ×</button>
+          <video controls muted playsinline preload="none" poster="assets/videos/foil-dictation-brain-poster.png" width="1600" height="900" aria-label="Silent walkthrough of dictation, settings and history">
+            <source src="assets/videos/foil-dictation-brain.webm" type="video/webm">
+            <source src="assets/videos/foil-dictation-brain.mp4" type="video/mp4">
+          </video>
+        </dialog>
+      </section>
+
+      <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
+        <div class="wrap spread">
+          <div class="copy">
+            <span class="eyebrow">Public beta · TestFlight</span>
+            <h2 id="iphone-title">The good Whisper models are just too big for <em>your iPhone.</em></h2>
+            <p>So run them on your Mac and dictate seamlessly from your iPhone.</p>
+            <p><strong>Private. Self-hosted. Free.</strong></p>
+            <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">
+              Join the iPhone beta
+            </a>
+          </div>
+          <div class="connection" data-reveal>
+            <div class="signal" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="5"/><path d="M21 40h6"/></svg>
+              <div class="bars"></div>
+              <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="28" rx="3"/><path d="M2 40h44M18 22h1m4-6v12m5-9v6"/></svg>
+            </div>
             <ol>
-              <li>Install Foil Dictation through TestFlight on your iPhone.</li>
-              <li>Open iPhone Dictation on your Mac. Scan the QR code with Foil and approve the matching numbers.</li>
+              <li>Install Foil Dictation through TestFlight.</li>
+              <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>
               <li>Choose Foil Keyboard. Tap the mic to speak and tap again to finish.</li>
             </ol>
-            <p>Requires iOS 17 or later and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
-            <a class="text-link" href="https://github.com/usefoil/foil/blob/main/docs/iphone-wifi-dictation.md">Read the pairing guide <span aria-hidden="true">↗</span></a>
+            <p>Use iOS 17 or later and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
+            <a href="https://github.com/usefoil/foil/blob/main/docs/iphone-wifi-dictation.md">Read the pairing guide ↗</a>
           </div>
         </div>
       </section>
 
-      <section class="providers" id="providers" aria-labelledby="providers-title">
-        <div class="section-heading">
-          <h2 id="providers-title">Run local models or connect an API</h2>
-          <p>Choose where audio and cleanup run, with separate routes for each.</p>
-        </div>
-        <div class="provider-grid">
-          <article>
-            <span class="provider-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M10 16v4M14 16v4"/></svg>
-            </span>
-            <h3>Local whisper.cpp</h3>
-            <p>Transcribe through a localhost OpenAI-compatible server.</p>
-            <ul>
-              <li>No hosted transcription required</li>
-              <li>Uses localhost by default</li>
-              <li>Copyable setup commands</li>
-            </ul>
-            <a
-              class="text-link provider-link"
-              href="https://github.com/usefoil/foil/blob/main/docs/local-openai-compatible-transcription-e2e.md"
-              data-analytics-event="local_provider_guide_click"
-              data-analytics-location="providers"
-            >Read the local setup guide</a>
-          </article>
-          <article>
-            <span class="provider-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 9-13h-6l0-7Z"/></svg>
-            </span>
-            <h3>Groq Whisper</h3>
-            <p>Fast hosted transcription with your Groq API key.</p>
-            <ul>
-              <li>Quick setup</li>
-              <li>Good fit for daily dictation</li>
-              <li>Can also be selected for cleanup groups</li>
-            </ul>
-          </article>
-          <article>
-            <span class="provider-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 1 8.5 12M12 3a9 9 0 0 0-8.5 12M12 3v18M4 15h16M7 21h10"/></svg>
-            </span>
-            <h3>OpenAI Whisper</h3>
-            <p>Use OpenAI Whisper with your OpenAI API key.</p>
-            <ul>
-              <li>Uses the whisper-1 transcription model</li>
-              <li>Separate OpenAI key setup</li>
-              <li>Cleanup groups can separately use OpenAI chat models</li>
-            </ul>
-          </article>
-          <article>
-            <span class="provider-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3c2.4 2.4 3.4 5.4 3.4 9s-1 6.6-3.4 9M12 3C9.6 5.4 8.6 8.4 8.6 12s1 6.6 3.4 9"/></svg>
-            </span>
-            <h3>Custom OpenAI-compatible</h3>
-            <p>Point Foil at your own compatible endpoint and model.</p>
-            <ul>
-              <li>Bring your own transcription endpoint</li>
-              <li>Optional API keys when your server allows it</li>
-              <li>Separate custom chat routing for cleanup groups</li>
-            </ul>
-          </article>
-        </div>
-        <p class="provider-note">
-          Set agent apps to stay raw and direct. Route human-facing apps through the cleanup provider you choose.
-        </p>
-        <figure class="provider-proof">
-          <img
-            src="assets/screenshots/foil-app-transcription-provider.png?v=20260707-appshell"
-            alt="Foil Transcription settings showing provider, credentials, Whisper model, and speech language"
-            width="1880"
-            height="1336"
-          >
-          <figcaption>Transcription settings keep provider, credentials, model, and language visible.</figcaption>
-        </figure>
-      </section>
-
-      <section class="faq section-band" id="faq" aria-labelledby="faq-title">
-        <div class="section-heading">
-          <h2 id="faq-title">Questions before installing</h2>
-          <p>Short answers to the setup, provider, and reliability questions that usually matter before trying Foil.</p>
-        </div>
-        <div class="faq-list">
-          <details id="install" open>
-            <summary>How do I install Foil?</summary>
-            <p>Homebrew is the primary install path. Run <code>brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil</code>, then <code>brew install --cask foil</code>. The cask installs Foil 1.17.0 from the signed, notarized, Sparkle update-signed macOS DMG published on GitHub Releases.</p>
-            <p>
-              Prefer a manual DMG? Use the
-              <a
-                class="text-link"
-                href="https://github.com/usefoil/foil/releases/latest"
-                data-analytics-event="dmg_click"
-                data-analytics-location="faq_install"
-              >latest GitHub Release</a>,
-              or <a
-                class="text-link"
-                href="https://github.com/usefoil/foil/releases"
-                data-analytics-event="dmg_click"
-                data-analytics-location="faq_all_releases"
-              >view all releases</a>.
-              SHA-256: <a class="text-link" href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg.sha256">8725deec...be835f9</a>.
-            </p>
+      <section id="faq" class="wrap spread questions" aria-labelledby="faq-title">
+        <div class="copy"><h2 id="faq-title">Good to <em>know.</em></h2></div>
+        <div class="faq-list" data-reveal>
+          <details id="install">
+            <summary>How do I install Foil on my Mac?</summary>
+            <p>Download the <a href="https://github.com/usefoil/foil/releases/latest" data-analytics-event="dmg_click" data-analytics-location="faq_install">latest Mac release</a> and drag Foil to Applications. Or use Homebrew.</p>
+            <pre><code>brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil
+brew install --cask foil</code></pre>
+            <button type="button" class="copy-brew" aria-live="polite" hidden data-analytics-event="install_click" data-analytics-location="faq_install" data-analytics-destination="homebrew">Copy commands</button>
+            <p>Foil 1.17.0 · Signed and notarized · <a href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg.sha256">SHA-256 8725deec...be835f9</a> · <a href="https://github.com/usefoil/foil/releases">All releases</a></p>
+          </details>
+          <details id="providers">
+            <summary>Can I use Foil without an API key?</summary>
+            <p>Yes. Choose a local Whisper model in Transcription settings. For cloud transcription on Mac, connect Groq, OpenAI or a compatible service with your own credentials.</p>
+            <img loading="lazy" src="assets/screenshots/foil-app-transcription-provider.png?v=20260707-appshell" alt="Foil’s Mac transcription settings" width="1880" height="1336">
+            <p><a href="https://github.com/usefoil/foil/blob/main/docs/local-openai-compatible-transcription-e2e.md" data-analytics-event="local_provider_guide_click" data-analytics-location="providers">Set up a local server</a></p>
           </details>
           <details>
-            <summary>Can I use Foil on my iPhone?</summary>
-            <p>Yes. <a class="text-link" href="https://testflight.apple.com/join/uraQHmqj">Join the iPhone beta on TestFlight</a>. Keep Foil open on your Mac with a local Whisper model running. Connect both devices to the same Wi-Fi network. Some apps and secure fields restrict third-party keyboards.</p>
-            <p>Foil Keyboard needs microphone permission and Allow Full Access for dictation. You can still type and switch keyboards without Full Access. <a class="text-link" href="privacy/#iphone">How iPhone dictation handles audio</a></p>
+            <summary>Does my audio stay private?</summary>
+            <p>With local Whisper, audio stays on your devices. Optional cloud transcription sends audio to the provider you select. If you enable AI cleanup, your chosen cleanup provider receives the text.</p>
+            <p>You can limit or disable local history. Foil deletes successful Mac recordings and can keep failed clips for retry. <a href="privacy/">Read the privacy notes</a>.</p>
           </details>
           <details>
-            <summary>Can Foil run transcription locally?</summary>
-            <p>Yes. Start with a local whisper.cpp server on localhost, then select Local whisper.cpp in Transcription settings. Foil also supports custom OpenAI-compatible transcription endpoints.</p>
+            <summary>Where does the iPhone keyboard work?</summary>
+            <p>Foil Keyboard needs microphone permission and Allow Full Access for dictation. Some apps and secure fields block custom keyboards. Keep your paired Mac awake with Foil running. <a href="privacy/#iphone">More about iPhone privacy</a>.</p>
           </details>
           <details>
-            <summary>Do I need a Groq or OpenAI key?</summary>
-            <p>Not for the local whisper.cpp route. Groq Whisper and OpenAI Whisper require their own API keys, and custom endpoints only need a key when your server requires one.</p>
+            <summary>Can I change how Foil writes in different apps?</summary>
+            <p>Yes. Assign apps to Cleanup Groups to adjust formatting, vocabulary and tone. For example, keep your words as spoken in a coding agent and polish them in Mail.</p>
           </details>
           <details>
-            <summary>Where does cleanup text go?</summary>
-            <p>Cleanup is optional and group-based. It can use Groq, OpenAI, or a custom OpenAI-compatible chat endpoint, and transcript text goes only to the cleanup provider selected for the matching group.</p>
-          </details>
-          <details>
-            <summary>What are Cleanup Groups?</summary>
-            <p>Cleanup Groups let you assign different transcript behavior by app. Keep agent apps fast and direct with raw transcription, then use cleanup, tone, vocabulary corrections, and preferred terms for human-facing apps.</p>
-          </details>
-          <details>
-            <summary>What happens to history and audio?</summary>
-            <p>Transcription history stays on this Mac and can be limited or turned off. Successful audio files are deleted after transcription; failed audio may be retained locally only for retryable failures.</p>
-          </details>
-          <details>
-            <summary>Are Usage Insights transcript analytics?</summary>
-            <p>No. Insights is local usage metadata for words, sessions, trends, and top apps. It is separate from transcript text and can be deleted from the app.</p>
-          </details>
-          <details>
-            <summary>What if paste does not land in the target app?</summary>
-            <p>Paste automation depends on Accessibility permission and target-app behavior. Foil keeps History and clipboard fallback paths available so you can recover the transcript.</p>
+            <summary>What if my text doesn’t appear?</summary>
+            <p>Check Accessibility permissions on Mac. If an app blocks automatic paste, use History or paste from your clipboard. <a href="https://github.com/usefoil/foil/issues?q=is%3Aissue+bridge" data-analytics-event="bridge_interest_click" data-analytics-location="reliability_note">Follow paste reliability work</a>.</p>
           </details>
         </div>
       </section>
-
     </main>
 
     <footer class="site-footer">
@@ -351,32 +203,18 @@
         <p>Talk to agents at the speed of thought.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#features">Features</a>
+        <a href="#features">How it works</a>
         <a href="#iphone">iPhone</a>
-        <a href="#providers">Providers</a>
+        <a href="#providers">Models</a>
         <a href="#faq">FAQ</a>
         <a href="blog/">Blog</a>
         <a href="privacy/">Privacy</a>
         <a href="https://github.com/usefoil/foil">GitHub</a>
         <a href="https://neonwatty.com/posts/how-i-built-foil-mac-app-with-codex/">Build story</a>
-
       </nav>
-    <div role="navigation" aria-label="More from Jeremy Watt" class="footer-more"><a href="https://neonwatty.com/projects/" class="footer-more-link">All projects</a><a href="https://neonwatty.com/posts/" class="footer-more-link">Blog</a></div>
-</footer>
+      <div role="navigation" aria-label="More from Jeremy Watt" class="footer-more"><a href="https://neonwatty.com/projects/" class="footer-more-link">All projects</a><a href="https://neonwatty.com/posts/" class="footer-more-link">Blog</a></div>
+    </footer>
 
-    <script>
-      document.querySelectorAll("[data-copy]").forEach((button) => {
-        button.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(button.dataset.copy);
-            button.classList.add("copied");
-            setTimeout(() => button.classList.remove("copied"), 1200);
-          } catch {
-            button.classList.remove("copied");
-          }
-        });
-      });
-    </script>
     <script src="/feedback-config.js" defer></script>
     <script src="/feedback.js" defer></script>
   </body>
