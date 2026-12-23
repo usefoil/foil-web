@@ -14,7 +14,7 @@ const supportingDocs = await Promise.all([
 const publicText = normalizeText(privacy);
 
 for (const requiredText of [
-  "Last updated December 22, 2026",
+  "Last updated December 23, 2026",
   "iPhone dictation beta",
   "encrypted Wi-Fi",
   "optional Groq route",

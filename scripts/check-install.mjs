@@ -60,9 +60,12 @@ assert(privacy.includes("Foil downloads are hosted on GitHub Releases"), "privac
 assert(privacy.includes("Homebrew cask points to the same release artifact"), "privacy page must disclose Homebrew cask");
 assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allText), "install trust surface must not imply bridge availability");
 
-assert(homepage.includes('id="iphone"') && homepage.includes("Private beta"), "label iPhone beta access");
+assert(homepage.includes('id="iphone"') && homepage.includes("Public beta · TestFlight"), "label iPhone beta access");
 assert(homepage.includes("same Wi-Fi") && homepage.includes("Foil for Mac 1.17.0"), "explain iPhone requirements");
-assert(!homepage.includes("testflight.apple.com/join/"), "review public beta access before linking to TestFlight");
+const betaURL = "https://testflight.apple.com/join/uraQHmqj";
+const inviteLinks = [...homepage.matchAll(/href="(https:\/\/testflight\.apple\.com\/join\/[^"]+)"/g)];
+assert(inviteLinks.length > 0 && inviteLinks.every(([, url]) => url === betaURL), "use the approved TestFlight invitation");
+assert(homepage.includes(`class="button phone-join" href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(homepage), "show the iPhone join button");
 
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));

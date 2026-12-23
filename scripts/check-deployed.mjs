@@ -35,6 +35,9 @@ const pageBodies = [];
 for (const page of requiredPages) {
   const { url, body } = await fetchText(page.path);
   assert(body.includes(page.content), `${url.href} missing expected launch content`);
+  if (page.path === "/") {
+    assert(body.includes('class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj"') && /Join the iPhone beta\s*<\/a>/.test(body), "missing public TestFlight button");
+  }
   checkPageMetadata(page.path, body, url.href);
   collectAnalyticsEvents(body);
   await checkLocalReferences(page.path, body);
