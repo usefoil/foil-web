@@ -8,6 +8,7 @@ const capture = await readText("docs/capture.md");
 const privacy = await readText("privacy/index.html");
 const productFilePaths = [
   "index.html",
+  "docs/iphone/index.html",
   "privacy/index.html",
   ...await findHtmlPages(join(root, "blog")),
   "analytics.js",

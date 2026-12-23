@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const pages = [
   "index.html",
+  "docs/iphone/index.html",
   "privacy/index.html",
   "blog/index.html",
   "blog/superwhisper-alternative-for-mac/index.html",

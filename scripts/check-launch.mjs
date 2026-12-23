@@ -20,6 +20,7 @@ const currentRelease = {
 
 const htmlFiles = [
   "index.html",
+  "docs/iphone/index.html",
   "privacy/index.html",
   "blog/index.html",
   "blog/superwhisper-alternative-for-mac/index.html",

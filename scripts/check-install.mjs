@@ -17,6 +17,7 @@ const release = {
   releaseRepo: "https://github.com/usefoil/foil"
 };
 const homepage = await readText("index.html");
+const guide = await readText("docs/iphone/index.html");
 const privacy = await readText("privacy/index.html");
 const installDoc = await readText("docs/install-download.md");
 const launchCheck = await readText("scripts/check-launch.mjs");
@@ -64,6 +65,9 @@ assert(homepage.includes('id="iphone"') && homepage.includes("Public beta · Tes
 assert(homepage.includes("same Wi-Fi") && homepage.includes("Foil for Mac 1.17.0"), "explain iPhone requirements");
 const betaURL = "https://testflight.apple.com/join/uraQHmqj";
 assert(hero.includes(`href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(hero), "hero must link to the public beta");
+assert(homepage.includes('href="/docs/iphone/"'), "link to the illustrated iPhone setup guide");
+assert(guide.includes(`href="${dmgUrl}"`), "the iPhone guide must download the current Mac release");
+assert(guide.includes(`href="${betaURL}"`), "the iPhone guide must use the public TestFlight invitation");
 const inviteLinks = [...homepage.matchAll(/href="(https:\/\/testflight\.apple\.com\/join\/[^"]+)"/g)];
 assert(inviteLinks.length > 0 && inviteLinks.every(([, url]) => url === betaURL), "use the approved TestFlight invitation");
 assert(homepage.includes(`class="button phone-join" href="${betaURL}"`) && /Join the iPhone beta\s*<\/a>/.test(homepage), "show the iPhone join button");
