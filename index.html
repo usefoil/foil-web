@@ -27,9 +27,9 @@
     <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20260914-ai-first">
     <meta name="twitter:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <link rel="icon" href="assets/foil-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261223-sections">
+    <link rel="stylesheet" href="styles.css?v=20261223-vocabulary">
     <link rel="preload" href="/assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <script defer src="/landing.js"></script>
+    <script defer src="/landing.js?v=20261223-vocabulary"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
@@ -41,7 +41,7 @@
         Foil
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#features">How it works</a>
+        <a href="#features">For agents</a>
         <a href="#iphone">iPhone</a>
         <a href="#faq">FAQ</a>
         <a class="repo" href="https://github.com/usefoil/foil">GitHub <span aria-hidden="true">↗</span></a>
@@ -100,23 +100,27 @@
       <section id="features" class="examples" aria-labelledby="features-title">
         <div class="wrap spread">
           <div class="copy">
-            <h2 id="features-title">Just say it.<br><em>Foil types it.</em></h2>
-            <p>Hold a shortcut, speak, then release. Foil puts your words where you’re typing. Keep prompts direct or turn on cleanup for emails and notes.</p>
+            <h2 id="features-title">Your agent knows your codebase. <em>Now Foil can, too.</em></h2>
+            <p>Let your coding agent teach Foil your project’s vocabulary. Dictate naturally and get the technical names right.</p>
             <a class="watch" href="assets/videos/foil-dictation-brain.mp4">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
               Watch the demo <span>27s</span>
             </a>
           </div>
-          <div class="sample" data-reveal>
-            <div class="choices" role="group" aria-label="Choose a dictation example" hidden>
-              <button type="button" aria-pressed="true">Agent</button>
-              <button type="button" aria-pressed="false">Email</button>
-              <button type="button" aria-pressed="false">Notes</button>
-            </div>
-            <div class="comparison" aria-live="polite" aria-atomic="true">
-              <div class="before"><small>You say</small><p>“find the slowest query and suggest a fix”</p></div>
-              <div class="after"><small>Foil types</small><p>Find the slowest query and suggest a fix.</p></div>
-            </div>
+          <div class="vocabulary" data-reveal>
+            <table aria-label="Examples of configured vocabulary corrections">
+              <thead>
+                <tr><th scope="col">You say</th><th scope="col">Foil types</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>“super base”</td><td><strong>Supabase</strong></td></tr>
+                <tr><td>“codecs”</td><td><strong>Codex</strong></td></tr>
+                <tr><td>“post hog”</td><td><strong>PostHog</strong></td></tr>
+              </tbody>
+            </table>
+            <button class="replay" type="button" aria-label="Replay corrections" title="Replay corrections" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></svg>
+            </button>
           </div>
         </div>
         <dialog aria-label="Foil walkthrough">
@@ -203,7 +207,7 @@ brew install --cask foil</code></pre>
         <p>Talk to agents at the speed of thought.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#features">How it works</a>
+        <a href="#features">For agents</a>
         <a href="#iphone">iPhone</a>
         <a href="#providers">Models</a>
         <a href="#faq">FAQ</a>

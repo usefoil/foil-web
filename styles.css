@@ -427,6 +427,11 @@ html:has(> .landing) {
   scroll-padding-top: var(--header-height);
 }
 
+/* Initial fragment navigation can stall during smooth scrolling in WebKit. */
+html:has(> .landing:not(.ready)) {
+  scroll-behavior: auto;
+}
+
 .landing {
   --paper: #fcfbf6;
   --ink: #132929;
@@ -956,58 +961,88 @@ html:has(> .landing) {
   color: var(--teal);
 }
 
-.sample {
-  border-block: 1px solid #b5c9c1;
+.examples .copy h2 {
+  font-size: clamp(2.5rem, 4.35vw, 4rem);
 }
 
-.choices {
-  display: flex;
-  gap: 1.8rem;
+.examples em {
+  display: block;
 }
 
-.choices button {
-  border: 0;
-  background: transparent;
-  color: #526865;
-  padding: 17px 0 14px;
-  font-weight: 650;
-  border-bottom: 3px solid transparent;
+.vocabulary {
+  position: relative;
+  container-type: inline-size;
 }
 
-.choices button[aria-pressed="true"] {
+.vocabulary table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  color: #45615d;
+}
+
+.vocabulary th {
+  height: 52px;
+  padding: 0;
+}
+
+.vocabulary th:first-child {
+  width: 56%;
+}
+
+.vocabulary td {
+  position: relative;
+  padding: 5.5cqw 0;
+  border-block: 1px solid #b5cbc2;
+  font-size: clamp(1.1rem, 6.3cqw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.vocabulary td:first-child {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.vocabulary td:first-child::after {
+  content: "→";
+  position: absolute;
+  right: 13%;
   color: var(--teal);
-  border-color: currentcolor;
+  font-family: "DM Sans", sans-serif;
+  font-style: normal;
 }
 
-.comparison > div {
-  border-top: 1px solid #c5d6ce;
-  padding-block: 24px;
+.vocabulary strong {
+  display: inline-block;
+  color: var(--teal-deep);
+  font-weight: 650;
 }
 
-.comparison p {
-  margin: 8px 0 0;
-  min-height: 2.7em;
-  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
-  line-height: 1.35;
-  text-wrap: pretty;
-  letter-spacing: -0.02em;
+.replay {
+  position: absolute;
+  top: 4px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
 }
 
-.before {
-  color: #526561;
+.replay:hover {
+  background: #d7e9df;
 }
 
-.after p {
-  white-space: pre-line;
-  min-height: 4.05em;
+.replay svg {
+  width: 20px;
 }
 
-.after {
-  color: #0a5957;
-  font-weight: 580;
-}
-
-.comparison small,
+.vocabulary th,
 .eyebrow {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1216,6 +1251,18 @@ dialog video {
   }
 }
 
+@keyframes point {
+  from {
+    opacity: 0%;
+    transform: translateX(-0.6em);
+  }
+}
+
+@keyframes spell {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Keep expanded answers and their deep links freely scrollable. */
   html:has(> .landing):not(:has(.faq-list details[open])) {
@@ -1227,10 +1274,24 @@ dialog video {
     animation: arrive 650ms cubic-bezier(0.19, 1, 0.22, 1);
   }
 
-  .landing:not(.paused) .after p span {
-    animation: arrive 300ms ease-out both;
-    animation-delay: var(--delay);
-    display: inline-block;
+  .vocabulary tbody tr {
+    --start: 450ms;
+  }
+
+  .vocabulary tbody tr:nth-child(2) {
+    --start: 1450ms;
+  }
+
+  .vocabulary tbody tr:nth-child(3) {
+    --start: 2450ms;
+  }
+
+  .landing:not(.paused) .vocabulary.arrive td:first-child::after {
+    animation: point 350ms ease-out var(--start) both;
+  }
+
+  .landing:not(.paused) .vocabulary.arrive strong {
+    animation: spell 600ms steps(8) calc(var(--start) + 240ms) both;
   }
 
   .landing:not(.paused) .arrive li {
@@ -1378,8 +1439,12 @@ dialog video {
     gap: 20px;
   }
 
-  .comparison > div {
-    padding-block: 16px;
+  .examples .copy h2 {
+    font-size: clamp(2rem, 9.5vw, 2.7rem);
+  }
+
+  .vocabulary th {
+    font-size: 0.7rem;
   }
 
   .phone-band .copy h2 {
