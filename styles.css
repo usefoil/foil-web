@@ -421,6 +421,12 @@ button:focus-visible {
   font-display: swap;
 }
 
+html:has(> .landing) {
+  --header-height: 74px;
+
+  scroll-padding-top: var(--header-height);
+}
+
 .landing {
   --paper: #fcfbf6;
   --ink: #132929;
@@ -443,6 +449,7 @@ button:focus-visible {
 }
 
 .landing .site-header {
+  min-height: var(--header-height);
   background: rgb(252 251 246 / 94%);
   border-color: var(--line);
 }
@@ -464,8 +471,16 @@ button:focus-visible {
   padding: 8px 15px;
 }
 
-.landing :is(section, details) {
-  scroll-margin-top: 85px;
+.landing main > section {
+  scroll-snap-align: start;
+}
+
+.landing .site-footer {
+  scroll-snap-align: end;
+}
+
+.landing details {
+  scroll-margin-top: 12px;
 }
 
 .landing :focus-visible {
@@ -495,14 +510,11 @@ button:focus-visible {
 .spread {
   display: grid;
   align-items: center;
+  align-content: center;
+  min-height: calc(100dvh - var(--header-height));
   grid-template-columns: 46% minmax(0, 1fr);
   gap: 3%;
-  padding-block: clamp(72px, 8vw, 115px);
-}
-
-.hero {
-  min-height: clamp(580px, 77svh, 780px);
-  padding-block: clamp(66px, 7vw, 110px);
+  padding-block: clamp(32px, 5svh, 80px);
 }
 
 .hero h1,
@@ -922,7 +934,7 @@ button:focus-visible {
 
 .examples {
   background: #eaf2ed;
-  border-top: 1px solid var(--line);
+  box-shadow: inset 0 1px var(--line);
 }
 
 .watch {
@@ -1205,6 +1217,11 @@ dialog video {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep expanded answers and their deep links freely scrollable. */
+  html:has(> .landing):not(:has(.faq-list details[open])) {
+    scroll-snap-type: y proximity;
+  }
+
   .landing:not(.paused) .devices,
   .landing:not(.paused) .arrive {
     animation: arrive 650ms cubic-bezier(0.19, 1, 0.22, 1);
@@ -1263,8 +1280,8 @@ dialog video {
   .hero,
   .spread {
     grid-template-columns: minmax(0, 1fr);
-    gap: 50px;
-    padding-block: 64px;
+    gap: 28px;
+    padding-block: 24px;
     margin-inline: auto;
     width: min(88%, 610px);
   }
@@ -1274,7 +1291,7 @@ dialog video {
   }
 
   .hero h1 {
-    font-size: clamp(3.5rem, 10vw, 5rem);
+    font-size: clamp(3.5rem, 9vw, 4.25rem);
   }
 
   .hero-copy p {
@@ -1295,11 +1312,15 @@ dialog video {
 }
 
 @media (max-width: 720px) {
+  html:has(> .landing) {
+    --header-height: 66px;
+  }
+
   .landing .site-header {
+    position: sticky;
     flex-direction: row;
     align-items: center;
     gap: 18px;
-    min-height: 66px;
     padding-block: 12px;
   }
 
@@ -1319,17 +1340,13 @@ dialog video {
     height: 30px;
   }
 
-  .landing :is(section, details) {
-    scroll-margin-top: 12px;
-  }
-
   .landing .repo {
     display: none;
   }
 
   .hero {
-    padding-block: 44px 30px;
-    gap: 36px;
+    padding-block: 20px;
+    gap: 24px;
   }
 
   .hero h1 {
@@ -1337,11 +1354,12 @@ dialog video {
   }
 
   .hero-copy p {
-    margin-top: 16px;
+    margin-top: 14px;
+    font-size: 1rem;
   }
 
   .hero-actions {
-    margin-top: 24px;
+    margin-top: 18px;
     gap: 10px;
   }
 
@@ -1351,11 +1369,51 @@ dialog video {
   }
 
   .compatibility {
+    margin-top: 12px;
     font-size: 0.8rem;
   }
 
-  .spread {
-    padding-block: 54px;
+  .phone-band .spread {
+    padding-block: 20px;
+    gap: 20px;
+  }
+
+  .comparison > div {
+    padding-block: 16px;
+  }
+
+  .phone-band .copy h2 {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .phone-join {
+    margin-top: 18px;
+  }
+
+  .signal svg {
+    width: 44px;
+  }
+
+  .signal .bars {
+    height: 44px;
+  }
+
+  .connection ol {
+    margin: 12px 0;
+    font-size: 1rem;
+  }
+
+  .connection li {
+    gap: 12px;
+    padding-block: 10px;
+  }
+
+  .faq-list summary {
+    padding-block: 14px;
   }
 
   .landing .site-footer {
