@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asset": "assets/foil-social-card.png",
   "generator": "HTML/CSS composition rendered with headless Chrome",
-  "created": "2026-09-14",
+  "created": "2026-12-24",
   "pixelWidth": 1280,
   "pixelHeight": 640,
   "sourceComposition": "marketing/social-card/index.html",
@@ -13,7 +13,7 @@
   ],
   "text": [
     "Foil",
-    "Talk to agents at the speed of thought.",
+    "Talk to your agents at the speed of thought.",
     "macOS dictation for AI-first work"
   ],
   "notes": "The social card uses verified product screenshots rather than generated interface imagery.",

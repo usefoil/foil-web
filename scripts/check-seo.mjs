@@ -113,7 +113,7 @@ const receipt = JSON.parse(
 );
 assert(
   receipt.text.includes(
-    "Talk to agents at the speed of thought.",
+    "Talk to your agents at the speed of thought.",
   ),
   "social card receipt must preserve the approved headline",
 );
