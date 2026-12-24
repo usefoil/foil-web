@@ -27,9 +27,9 @@
     <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20260914-ai-first">
     <meta name="twitter:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <link rel="icon" href="assets/foil-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261223-guide">
+    <link rel="stylesheet" href="styles.css?v=20261224-iphone">
     <link rel="preload" href="/assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <script defer src="/landing.js?v=20261223-vocabulary"></script>
+    <script defer src="/landing.js?v=20261224-iphone"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
@@ -150,11 +150,10 @@
             </div>
           </div>
           <div class="connection" data-reveal>
-            <div class="signal" aria-hidden="true">
-              <svg viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="5"/><path d="M21 40h6"/></svg>
-              <div class="bars"></div>
-              <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="28" rx="3"/><path d="M2 40h44M18 22h1m4-6v12m5-9v6"/></svg>
-            </div>
+            <picture class="signal">
+              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/iphone/foil-signals-still.svg">
+              <img src="/assets/iphone/foil-signals.svg" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
+            </picture>
             <ol>
               <li>Install Foil Dictation through TestFlight.</li>
               <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>

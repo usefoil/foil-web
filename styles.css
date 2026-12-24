@@ -1128,30 +1128,17 @@ dialog video {
   background: rgb(245 210 143 / 12%);
 }
 
-.signal {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: #a5e3cf;
-}
-
-.signal svg {
-  width: 60px;
-  stroke-width: 2.1;
-}
-
-.signal .bars {
-  height: 62px;
-}
-
-.signal .bars i:nth-child(4n) {
-  background: #f8d187;
+.signal,
+.signal img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .connection ol {
   list-style: none;
   counter-reset: action;
-  margin: 32px 0 24px;
+  margin: 16px 0 20px;
   padding: 0;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
 }
@@ -1450,8 +1437,8 @@ dialog video {
   }
 
   .phone-band .spread {
-    padding-block: 20px;
-    gap: 20px;
+    padding-block: 16px;
+    gap: 12px;
   }
 
   .examples .copy h2 {
@@ -1480,22 +1467,15 @@ dialog video {
     min-height: 50px;
   }
 
-  .signal svg {
-    width: 44px;
-  }
-
-  .signal .bars {
-    height: 44px;
-  }
-
   .connection ol {
-    margin: 12px 0;
+    margin: 8px 0;
     font-size: 1rem;
+    line-height: 1.35;
   }
 
   .connection li {
     gap: 12px;
-    padding-block: 10px;
+    padding-block: 8px;
   }
 
   .faq-list summary {
@@ -1519,9 +1499,5 @@ dialog video {
 
   .landing .nav {
     gap: 12px;
-  }
-
-  .signal {
-    gap: 10px;
   }
 }

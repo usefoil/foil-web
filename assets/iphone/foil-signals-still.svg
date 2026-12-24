@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" style="max-width:100%;height:auto" role="img" aria-labelledby="title description">
+  <title id="title">iPhone dictation with Foil</title>
+  <desc id="description">Your iPhone sends audio over Wi-Fi to your Mac, where large Whisper models can transcribe it locally. The Mac returns the text to your iPhone.</desc>
+  <style>
+    text {font: 26px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-anchor:middle;fill:#fcfbf6}
+    .device {font-weight:600}
+    .label {fill:#deeeea}
+    .lines,.audio-line,.text-line {display:none}
+  </style>
+  <g fill="none" stroke="#fcfbf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="59" y="46" width="106" height="190" rx="19"/>
+    <path d="M101 58h22M98 224h28" stroke-width="3"/>
+    <g stroke="#a5e3cf">
+      <g class="mic">
+        <rect x="101" y="110" width="22" height="40" rx="11"/>
+        <path d="M91 138a21 21 0 0 0 42 0m-21 21v13m-11 0h22"/>
+      </g>
+      <path class="lines" d="M85 122h54m-54 17h54m-54 17h33"/>
+    </g>
+    <rect x="572" y="70" width="216" height="138" rx="9"/>
+    <path d="M550 208h260l-7 9q-4 5-11 5H568q-7 0-11-5Z"/>
+  </g>
+  <defs>
+    <clipPath id="track"><rect x="208" y="85" width="318" height="112"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#9ec3ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M515 97l11 10-11 10M219 165l-11 10 11 10"/>
+    <g clip-path="url(#track)">
+      <g class="out">
+        <path d="M80 107H329m76 0H654"/>
+        <path d="M330 107h74" class="audio-line"/>
+        <path class="audio-icon" d="M343 104v6m8-10v14m8-20v26m8-21v16m8-24v32m8-24v16m8-11v6" stroke="#f8d187" stroke-width="4.5"/>
+      </g>
+      <g class="in">
+        <path d="M80 175H335m64 0H654"/>
+        <path d="M335 175h64" class="text-line"/>
+        <text class="text-icon" x="367" y="184" stroke="none" style="fill:#a5e3cf;font-size:30px;font-weight:600">Aa</text>
+      </g>
+    </g>
+  </g>
+  <text class="device" x="112" y="289">iPhone</text>
+  <text class="device" x="680" y="289">Mac</text>
+  <text x="680" y="131" style="fill:#a5e3cf;font-weight:500;font-size:24px"><tspan x="680">Large Whisper</tspan><tspan x="680" dy="32">models</tspan></text>
+  <text class="label" x="367" y="77">Audio over Wi-Fi</text>
+  <text class="label" x="367" y="224">Transcribed text</text>
+</svg>
