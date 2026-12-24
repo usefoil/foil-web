@@ -8,6 +8,7 @@
   const motion = one(".motion");
   const vocabulary = one(".vocabulary");
   const replay = one(".replay");
+  const diagramStill = one(".signal source");
   const paused = () => reduce.matches || document.body.classList.contains("paused");
 
   // Keep the illustration legible with scripting disabled or motion paused.
@@ -37,6 +38,8 @@
     updateTyping();
     motion.hidden = reduce.matches;
     replay.hidden = paused();
+    // CSS animation-play-state cannot reach inside an SVG loaded as an image.
+    diagramStill.media = paused() ? "all" : "(prefers-reduced-motion: reduce)";
     const label = paused() ? "Play animations" : "Pause animations";
     motion.title = label;
     motion.setAttribute("aria-label", label);
@@ -75,7 +78,6 @@
       });
     });
     visibility.observe(devices);
-    visibility.observe(one(".signal"));
 
     const reveal = new IntersectionObserver((entries) => {
       entries.forEach(({target, isIntersecting}) => {
