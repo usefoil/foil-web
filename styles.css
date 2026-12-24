@@ -535,6 +535,10 @@ html:has(> .landing:not(.ready)) {
   font-weight: 480;
 }
 
+.hero h1 {
+  font-size: clamp(3.75rem, 6.2vw, 5.625rem);
+}
+
 .hero-copy p,
 .copy p {
   max-width: 44ch;
