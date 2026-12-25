@@ -15,6 +15,7 @@ const requiredEvents = [
   "bridge_interest_click",
   "blog_cta_click"
 ];
+const macDownload = "https://github.com/usefoil/foil/releases/download/v1.17.1/Foil-1.17.1-macos.dmg";
 const requiredPages = [
   { path: "/", content: "Private, open-source AI dictation for your Mac and iPhone." },
   { path: "/docs/iphone/", content: "Connect your iPhone" },
@@ -42,9 +43,12 @@ for (const page of requiredPages) {
     assert(iphone.includes('src="/assets/iphone/foil-signals.svg"'), "missing iPhone dictation diagram");
     assert(iphone.includes('srcset="/assets/iphone/foil-signals-still.svg"'), "missing reduced-motion diagram");
     const hero = body.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
-    assert(hero.includes('href="https://github.com/usefoil/foil/releases/download/v1.17.0/Foil-1.17.0-macos.dmg"') && hero.includes("Download for Mac"), "missing hero Mac download");
+    assert(hero.includes(`href="${macDownload}"`) && hero.includes("Download for Mac"), "missing hero Mac download");
     assert(hero.includes('href="https://testflight.apple.com/join/uraQHmqj"') && hero.includes("Join the iPhone beta"), "missing hero TestFlight link");
     assert(body.includes('class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj"') && /Join the iPhone beta\s*<\/a>/.test(body), "missing public TestFlight button");
+    assert(body.includes(`href="${macDownload}.sha256"`), "missing current Mac checksum");
+  } else if (page.path === "/docs/iphone/") {
+    assert(body.includes(`href="${macDownload}"`), "iPhone setup guide must link to the current Mac download");
   }
   checkPageMetadata(page.path, body, url.href);
   collectAnalyticsEvents(body);
@@ -167,7 +171,7 @@ async function checkLocalReferences(pagePath, body) {
 function checkLaunchSurface(allHtml) {
   assert(!/mean-weasel\.github\.io\/foil|usefoil\.github\.io\/foil/i.test(allHtml), "deployed HTML contains a stale GitHub Pages canonical URL");
   assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allHtml), "deployed HTML contains possible unsupported bridge availability claim");
-  assert(allHtml.includes("Foil 1.17.0"), "deployed install trust copy must mention current release Foil 1.17.0");
+  assert(allHtml.includes("Foil 1.17.1"), "deployed install trust copy must mention current release Foil 1.17.1");
   assert(allHtml.includes("assets/screenshots/foil-app-transcription-provider.png"), "deployed home page must include current Transcription provider app shell screenshot");
   assert(allHtml.includes("assets/videos/foil-dictation-brain.mp4"), "deployed home page must include the Foil hero walkthrough MP4");
   assert(allHtml.includes("assets/videos/foil-dictation-brain.webm"), "deployed home page must include the Foil hero walkthrough WebM");
