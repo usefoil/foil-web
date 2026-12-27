@@ -1,65 +1,97 @@
 {
   "schemaVersion": 2,
-  "captureType": "installed-app-ui-test-window-crop",
+  "captureType": "offscreen-swiftui-render",
   "sourceApp": {
-    "path": "/Applications/Foil.app",
-    "bundleIdentifier": "com.neonwatty.Foil",
-    "version": "1.13.11",
-    "build": "46"
+    "repository": "usefoil/foil",
+    "tag": "v1.18.1",
+    "commit": "ed968798dbdcb72fd65901eb86c021f403d17d5f",
+    "version": "1.18.1",
+    "build": "61"
   },
   "sourceState": {
-    "arguments": [
-      "--ui-testing",
-      "--reset-defaults",
-      "--seed-history",
-      "--seed-usage-events",
-      "--show-app-shell"
-    ],
-    "notes": "Window captures were seeded UI-test states from the installed production app, then cropped to the Foil app window at 1880x1336. The Cleanup Profile capture was launched with cleanup formatting enabled and navigated to the Cleanup app-shell section before capture."
+    "notes": "The release views ran in an isolated Debug build with a temporary snapshot harness. An NSHostingView rendered each view at 2× without window chrome. Example transcripts, app names, usage events and setup state are synthetic. The menu and Recording use hold-to-record with Globe/Fn. Transcription shows managed local setup before model selection. Cleanup shows raw and cleanup profile modes."
   },
   "artifacts": [
     {
+      "name": "foil-app-studio",
+      "file": "assets/screenshots/foil-app-studio.png",
+      "sha256": "fc9ba741e77e62322ad6b8d430b2ab48030971a42f41115b3f1c00003ffcdba8",
+      "pixelWidth": 704,
+      "pixelHeight": 548,
+      "sourceView": "MenuBarView",
+      "colorScheme": "light"
+    },
+    {
+      "name": "foil-app-studio-dark",
+      "file": "assets/screenshots/foil-app-studio-dark.png",
+      "sha256": "da697695374d5edb563ce8e9c6d4170a012034a07704bbda568a7d4f802fd751",
+      "pixelWidth": 704,
+      "pixelHeight": 548,
+      "sourceView": "MenuBarView",
+      "colorScheme": "dark"
+    },
+    {
       "name": "foil-app-home",
       "file": "assets/screenshots/foil-app-home.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8",
-      "sourceView": "FoilAppShellView.Home"
+      "sha256": "759def2193300d594fd4b6546b8cb3b78127fdbdba6dbc5b6a0cbd8919a627fa",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.Home",
+      "colorScheme": "light"
     },
     {
-      "name": "foil-app-insights",
-      "file": "assets/screenshots/foil-app-insights.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "9a6807df5b68479cafc259c2ce138a1803586775240ed5767fc946703be64980",
-      "sourceView": "FoilAppShellView.Insights"
-    },
-    {
-      "name": "foil-app-cleanup-groups",
-      "file": "assets/screenshots/foil-app-cleanup-groups.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "02c17d04531ea142bee278cbebeb4c7fc2002485eae1a8f31419ee016be4e1bc",
-      "sourceView": "FoilAppShellView.Cleanup"
+      "name": "foil-app-recording",
+      "file": "assets/screenshots/foil-app-recording.png",
+      "sha256": "d2cf010b17f749591da8b089be7875a25f4bf7068121a50c9990081c2b527b4c",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.Recording",
+      "colorScheme": "light"
     },
     {
       "name": "foil-app-transcription-provider",
       "file": "assets/screenshots/foil-app-transcription-provider.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "e4f3ae87628b12ac6ce303cdd54805d19259aa9ff95fa407348daaee4c3380e2",
-      "sourceView": "FoilAppShellView.Transcription"
+      "sha256": "a7f9725ed34f3749b060543a1eb0eb5537de81792999bba8bff71ad53bcc4891",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.Transcription",
+      "colorScheme": "light"
+    },
+    {
+      "name": "foil-app-cleanup-groups",
+      "file": "assets/screenshots/foil-app-cleanup-groups.png",
+      "sha256": "a8fbd3494b769c2b1507a9841f0876080b3f46f762fcaa7d0087a78e35f65bec",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.Cleanup",
+      "colorScheme": "light"
     },
     {
       "name": "foil-app-cleanup-profile",
       "file": "assets/screenshots/foil-app-cleanup-profile.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "b05ac7d042530b8f56a52fd43bde769a94bfe4541f6e1d030f34682a777d2122",
+      "sha256": "be3e984ebea49153b02efc5690385e6de2013e4b50e57378692d66515f19ef65",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
       "sourceView": "FoilAppShellView.Cleanup",
-      "additionalArguments": [
-        "--seed-cleanup-formatting-enabled"
-      ]
+      "colorScheme": "light"
+    },
+    {
+      "name": "foil-app-history",
+      "file": "assets/screenshots/foil-app-history.png",
+      "sha256": "e92a65a34998d7ba372bb0c15210a56fbea2f7849e5a642c873dedc26a3ef1ba",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.History",
+      "colorScheme": "light"
+    },
+    {
+      "name": "foil-app-insights",
+      "file": "assets/screenshots/foil-app-insights.png",
+      "sha256": "4ccdb98224ba0ae72157a0d2714bff8eb1cc5f42c42179325f818bdbc315dd8a",
+      "pixelWidth": 1920,
+      "pixelHeight": 1340,
+      "sourceView": "FoilAppShellView.Insights",
+      "colorScheme": "light"
     }
   ]
 }

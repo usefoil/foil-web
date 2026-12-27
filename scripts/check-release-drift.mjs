@@ -6,13 +6,13 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const timeoutMs = Number(process.env.RELEASE_DRIFT_TIMEOUT_MS || 10000);
 const failures = [];
 const release = {
-  version: "1.17.1",
-  tag: "v1.17.1",
-  name: "Foil 1.17.1",
-  publishedDate: "2026-12-25",
-  dmgName: "Foil-1.17.1-macos.dmg",
-  dmgSize: 26351456,
-  sha256: "8961e1c66f208a279acf473a1dd49b773fb34ad325cd64dfd763e710ba596d92",
+  version: "1.18.1",
+  tag: "v1.18.1",
+  name: "Foil 1.18.1",
+  publishedDate: "2026-12-27",
+  dmgName: "Foil-1.18.1-macos.dmg",
+  dmgSize: 26438076,
+  sha256: "cbcaf3803932f15eebfc72fcd05319b0a4de353c2535e12056082df14d085feb",
   releaseRepo: "https://github.com/usefoil/foil"
 };
 

@@ -15,7 +15,7 @@ const requiredEvents = [
   "bridge_interest_click",
   "blog_cta_click"
 ];
-const macDownload = "https://github.com/usefoil/foil/releases/download/v1.17.1/Foil-1.17.1-macos.dmg";
+const macDownload = "https://github.com/usefoil/foil/releases/download/v1.18.1/Foil-1.18.1-macos.dmg";
 const requiredPages = [
   { path: "/", content: "Private, open-source AI dictation for your Mac and iPhone." },
   { path: "/docs/iphone/", content: "Connect your iPhone" },
@@ -60,6 +60,7 @@ await checkRobots();
 await checkSitemap();
 await checkRequiredAssets([
   "/assets/videos/foil-dictation-brain-receipt.json",
+  "/assets/screenshots/foil-app-studio-dark.png",
   "/assets/iphone/foil-signals-still.svg"
 ]);
 checkLaunchSurface(pageBodies.join("\n"));
@@ -171,7 +172,9 @@ async function checkLocalReferences(pagePath, body) {
 function checkLaunchSurface(allHtml) {
   assert(!/mean-weasel\.github\.io\/foil|usefoil\.github\.io\/foil/i.test(allHtml), "deployed HTML contains a stale GitHub Pages canonical URL");
   assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allHtml), "deployed HTML contains possible unsupported bridge availability claim");
-  assert(allHtml.includes("Foil 1.17.1"), "deployed install trust copy must mention current release Foil 1.17.1");
+  assert(allHtml.includes("Foil 1.18.1"), "deployed install trust copy must mention current release Foil 1.18.1");
+  assert(allHtml.includes("assets/screenshots/foil-app-studio.png"), "home page must include the studio menu capture");
+  assert(allHtml.includes("assets/screenshots/foil-app-studio-dark.png"), "home page must include the studio-dark menu capture");
   assert(allHtml.includes("assets/screenshots/foil-app-transcription-provider.png"), "deployed home page must include current Transcription provider app shell screenshot");
   assert(allHtml.includes("assets/videos/foil-dictation-brain.mp4"), "deployed home page must include the Foil hero walkthrough MP4");
   assert(allHtml.includes("assets/videos/foil-dictation-brain.webm"), "deployed home page must include the Foil hero walkthrough WebM");

@@ -2,20 +2,19 @@
   "schemaVersion": 1,
   "asset": "assets/foil-social-card.png",
   "generator": "HTML/CSS composition rendered with headless Chrome",
-  "created": "2026-12-24",
+  "created": "2026-12-27",
   "pixelWidth": 1280,
   "pixelHeight": 640,
+  "sha256": "e19f62e3f7fbd38b8304f694edc16762a24a47405ac9b1531308f08adbe250dd",
   "sourceComposition": "marketing/social-card/index.html",
   "references": [
-    "assets/screenshots/foil-app-home.png",
-    "assets/audio-ux/recording-floating-status.png",
-    "assets/foil-mark.svg"
+    "assets/screenshots/foil-app-studio.png",
+    "assets/foil-mark.svg",
+    "assets/foil-tide.svg"
   ],
   "text": [
     "Foil",
     "Talk to your agents at the speed of thought.",
-    "macOS dictation for AI-first work"
-  ],
-  "notes": "The social card uses verified product screenshots rather than generated interface imagery.",
-  "promptSummary": "Landscape social card with the AI-first headline at left, the real Foil Home workspace and recording status at right, a warm off-white background, and deep teal branding."
+    "Private dictation for Mac and iPhone"
+  ]
 }

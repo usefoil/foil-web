@@ -18,6 +18,7 @@
   const devices = one(".devices");
   let typing;
   function showPhrase(index = 0, word = 3) {
+    devices.classList.toggle("dictating", index === 0);
     const {element, text} = phrases[index];
     const words = text.split(" ");
     element.textContent = words.slice(0, word).join(" ");
@@ -27,9 +28,10 @@
   }
   function updateTyping() {
     clearTimeout(typing);
+    devices.classList.remove("dictating");
     phrases.forEach(({element, text}) => { element.textContent = text; });
     if (!paused() && !document.hidden && !devices.classList.contains("offscreen")) {
-      typing = setTimeout(showPhrase, 1900);
+      typing = setTimeout(showPhrase, 3600);
     }
   }
   document.addEventListener("visibilitychange", updateTyping);

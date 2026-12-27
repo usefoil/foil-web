@@ -678,9 +678,47 @@ html:has(> .landing:not(.ready)) {
 .mac-bar {
   position: relative;
   display: flex;
-  padding: 0.42cqw 2cqw;
+  padding: 0 2cqw;
+  height: 3.4cqw;
+  align-items: center;
   font-size: 1.37cqw;
   background: #e4fffa63;
+}
+
+.mac-bar img {
+  position: absolute;
+  left: 61%;
+  width: 4cqw;
+  height: 100%;
+  background: #104549;
+  border-radius: 0.65cqw;
+}
+
+.studio {
+  position: absolute;
+  width: 66%;
+  top: 8%;
+  left: 5%;
+  box-shadow: 0 2cqw 5cqw #0a2c314d, 0 0 0 1px #08282826;
+  border-radius: 2.2cqw;
+  overflow: hidden;
+}
+
+.studio img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.composer,
+.recorder,
+.dictating .studio {
+  opacity: 0%;
+}
+
+.dictating .composer,
+.dictating .recorder {
+  opacity: 100%;
 }
 
 .mac-bar span,
@@ -1269,6 +1307,12 @@ dialog video {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .studio,
+  .composer,
+  .recorder {
+    transition: opacity 240ms ease;
+  }
+
   /* Keep expanded answers and their deep links freely scrollable. */
   html:has(> .landing):not(:has(.faq-list details[open])) {
     scroll-snap-type: y proximity;

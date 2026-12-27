@@ -5,12 +5,12 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const failures = [];
 const release = {
-  version: "1.17.1",
-  tag: "v1.17.1",
-  published: "December 25, 2026",
-  dmgName: "Foil-1.17.1-macos.dmg",
-  dmgSize: "26351456",
-  sha256: "8961e1c66f208a279acf473a1dd49b773fb34ad325cd64dfd763e710ba596d92",
+  version: "1.18.1",
+  tag: "v1.18.1",
+  published: "December 27, 2026",
+  dmgName: "Foil-1.18.1-macos.dmg",
+  dmgSize: "26438076",
+  sha256: "cbcaf3803932f15eebfc72fcd05319b0a4de353c2535e12056082df14d085feb",
   tapRepo: "https://github.com/mean-weasel/homebrew-foil",
   tapCommand: "brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil",
   caskCommand: "brew install --cask foil",
@@ -44,7 +44,7 @@ for (const requiredText of [
   "mean-weasel/foil",
   "usefoil/foil",
   "HTTP 200",
-  "content-length: 26351456"
+  "content-length: 26438076"
 ]) {
   assert(allText.includes(requiredText), `install trust surface missing ${requiredText}`);
 }
