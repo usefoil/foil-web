@@ -38,7 +38,7 @@
     },
     {
       "file": "assets/screenshots/foil-app-studio.png",
-      "sha256": "fc9ba741e77e62322ad6b8d430b2ab48030971a42f41115b3f1c00003ffcdba8"
+      "sha256": "e564d0710f28c4b9400f2d4735b590dfbec3c9d8865c2893386e3643cd2c1862"
     },
     {
       "file": "assets/screenshots/foil-app-recording.png",
@@ -46,7 +46,7 @@
     },
     {
       "file": "assets/screenshots/foil-app-transcription-provider.png",
-      "sha256": "a7f9725ed34f3749b060543a1eb0eb5537de81792999bba8bff71ad53bcc4891"
+      "sha256": "50732900a9b9328c48b2fee147c813f8ff341bd3c2169cdbd52605e901913cd7"
     },
     {
       "file": "assets/screenshots/foil-app-cleanup-profile.png",
@@ -58,7 +58,7 @@
     },
     {
       "file": "assets/screenshots/foil-app-insights.png",
-      "sha256": "4ccdb98224ba0ae72157a0d2714bff8eb1cc5f42c42179325f818bdbc315dd8a"
+      "sha256": "930a001fa6a42e525423a4ff080978cf8163f75f0e555d2f5cd17ce73e211c71"
     }
   ],
   "concept": {
@@ -70,8 +70,8 @@
       "file": "assets/videos/foil-dictation-brain-poster.png",
       "pixelWidth": 1600,
       "pixelHeight": 900,
-      "byteCount": 347815,
-      "sha256": "5fe3a775c1f97e2b6a950b480f6e690588a2350ad9a39240e97798408b5c9deb"
+      "byteCount": 349504,
+      "sha256": "a493960ff9e506731c4c95b5f34f240514eba0ecfad6bb1985865274292185d9"
     },
     {
       "file": "assets/videos/foil-dictation-brain.mp4",
@@ -80,8 +80,8 @@
       "pixelHeight": 900,
       "codec": "h264",
       "frameRate": "30/1",
-      "byteCount": 4817849,
-      "sha256": "f9fa0b1ab900cd5b9e3c1141c8156fb781fe349a53de1df6365efaa4fa906282"
+      "byteCount": 4816447,
+      "sha256": "1d96c76931c5e219b9a37ad8aaef41de8cc47b095ac020d57029c5aaa28bb4a3"
     },
     {
       "file": "assets/videos/foil-dictation-brain.webm",
@@ -90,8 +90,8 @@
       "pixelHeight": 900,
       "codec": "vp9",
       "frameRate": "30/1",
-      "byteCount": 3799287,
-      "sha256": "a9e0a870b0b9be14bdf62791f53cefbca4cfb87e04799012cc3dc716b64ae9d5"
+      "byteCount": 3815660,
+      "sha256": "1b1822dc317d91b10ea7d72318719b60b0071f3f9af0c9c9e603707bf806705e"
     }
   ]
 }

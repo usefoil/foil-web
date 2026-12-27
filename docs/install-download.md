@@ -9,17 +9,17 @@ path on the canonical subdomain.
 Verified on December 27, 2026.
 
 - Release repo: `usefoil/foil`
-- Latest release: `v1.18.1`
-- Release name: `Foil 1.18.1`
+- Latest release: `v1.18.2`
+- Release name: `Foil 1.18.2`
 - Published: December 27, 2026 UTC
-- DMG asset: `Foil-1.18.1-macos.dmg`
-- DMG size from GitHub API: `26438076` bytes
-- DMG SHA-256: `cbcaf3803932f15eebfc72fcd05319b0a4de353c2535e12056082df14d085feb`
+- DMG asset: `Foil-1.18.2-macos.dmg`
+- DMG size from GitHub API: `26449748` bytes
+- DMG SHA-256: `05dbe431d749d29d0df087e950a71c633e30461d11c9d948e3fcb6dbcca9b555`
 - Checksum asset:
-  `https://github.com/usefoil/foil/releases/download/v1.18.1/Foil-1.18.1-macos.dmg.sha256`
+  `https://github.com/usefoil/foil/releases/download/v1.18.2/Foil-1.18.2-macos.dmg.sha256`
 
 The hero downloads the verified DMG directly. The install FAQ links to GitHub
-Releases and shows the shortened SHA-256 fingerprint `cbcaf380...d085feb`.
+Releases and shows the shortened SHA-256 fingerprint `05dbe431...ca9b555`.
 
 ## Homebrew Cask
 
@@ -34,15 +34,15 @@ brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil
 brew install --cask foil
 ```
 
-- Cask version: `1.18.1`
+- Cask version: `1.18.2`
 - Cask SHA-256:
-  `cbcaf3803932f15eebfc72fcd05319b0a4de353c2535e12056082df14d085feb`
+  `05dbe431d749d29d0df087e950a71c633e30461d11c9d948e3fcb6dbcca9b555`
 - Cask URL:
-  `https://github.com/usefoil/foil/releases/download/v1.18.1/Foil-1.18.1-macos.dmg`.
+  `https://github.com/usefoil/foil/releases/download/v1.18.2/Foil-1.18.2-macos.dmg`.
 
 The download was verified with `curl -ILs` and the final response returned
-HTTP 200 with `content-disposition: attachment; filename=Foil-1.18.1-macos.dmg`
-and `content-length: 26438076`.
+HTTP 200 with `content-disposition: attachment; filename=Foil-1.18.2-macos.dmg`
+and `content-length: 26449748`.
 
 ## Copy Guardrails
 

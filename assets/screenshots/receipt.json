@@ -3,10 +3,10 @@
   "captureType": "offscreen-swiftui-render",
   "sourceApp": {
     "repository": "usefoil/foil",
-    "tag": "v1.18.1",
-    "commit": "ed968798dbdcb72fd65901eb86c021f403d17d5f",
-    "version": "1.18.1",
-    "build": "61"
+    "tag": "v1.18.2",
+    "commit": "1d48a01d066b07d4460b89c768beea8dea714148",
+    "version": "1.18.2",
+    "build": "62"
   },
   "sourceState": {
     "notes": "The release views ran in an isolated Debug build with a temporary snapshot harness. An NSHostingView rendered each view at 2× without window chrome. Example transcripts, app names, usage events and setup state are synthetic. The menu and Recording use hold-to-record with Globe/Fn. Transcription shows managed local setup before model selection. Cleanup shows raw and cleanup profile modes."
@@ -15,7 +15,7 @@
     {
       "name": "foil-app-studio",
       "file": "assets/screenshots/foil-app-studio.png",
-      "sha256": "fc9ba741e77e62322ad6b8d430b2ab48030971a42f41115b3f1c00003ffcdba8",
+      "sha256": "e564d0710f28c4b9400f2d4735b590dfbec3c9d8865c2893386e3643cd2c1862",
       "pixelWidth": 704,
       "pixelHeight": 548,
       "sourceView": "MenuBarView",
@@ -24,7 +24,7 @@
     {
       "name": "foil-app-studio-dark",
       "file": "assets/screenshots/foil-app-studio-dark.png",
-      "sha256": "da697695374d5edb563ce8e9c6d4170a012034a07704bbda568a7d4f802fd751",
+      "sha256": "2d85a15011189341260479cd621d086746f32b10b8c166f4bfb8168bc7221554",
       "pixelWidth": 704,
       "pixelHeight": 548,
       "sourceView": "MenuBarView",
@@ -51,7 +51,7 @@
     {
       "name": "foil-app-transcription-provider",
       "file": "assets/screenshots/foil-app-transcription-provider.png",
-      "sha256": "a7f9725ed34f3749b060543a1eb0eb5537de81792999bba8bff71ad53bcc4891",
+      "sha256": "50732900a9b9328c48b2fee147c813f8ff341bd3c2169cdbd52605e901913cd7",
       "pixelWidth": 1920,
       "pixelHeight": 1340,
       "sourceView": "FoilAppShellView.Transcription",
@@ -87,7 +87,7 @@
     {
       "name": "foil-app-insights",
       "file": "assets/screenshots/foil-app-insights.png",
-      "sha256": "4ccdb98224ba0ae72157a0d2714bff8eb1cc5f42c42179325f818bdbc315dd8a",
+      "sha256": "930a001fa6a42e525423a4ff080978cf8163f75f0e555d2f5cd17ce73e211c71",
       "pixelWidth": 1920,
       "pixelHeight": 1340,
       "sourceView": "FoilAppShellView.Insights",
