@@ -54,6 +54,9 @@ background, transcript text, API keys, or live credentials.
 
 Current public assets live in `assets/screenshots/`:
 
+- `foil-app-studio.png` and `foil-app-studio-dark.png`
+- `foil-app-recording.png`
+- `foil-app-history.png`
 - `foil-app-home.png`
 - `foil-app-insights.png`
 - `foil-app-cleanup-groups.png`
@@ -78,8 +81,11 @@ story. Copy the generated PNGs and `receipt.json` from the output directory into
 applicable, and source views.
 
 The hero illustrates Mac and iPhone dictation with local HTML, CSS, SVG and
-sample text in `landing.js`. It never requests microphone access. Check pause,
-reduced motion and the Agent, Email and Notes examples before publishing.
+sample text in `landing.js`. It never requests microphone access.
+Check that Studio matches the system appearance, switches to the Agent example
+while dictating and returns when paused. Test reduced motion and Notes on iPhone.
+Render `marketing/social-card/index.html` in Chrome at 1280×640 with a 1× device
+scale after the fonts load. Save the PNG and refresh its receipt in `assets/`.
 The Newsreader and DM Sans Latin fonts are self-hosted from Fontsource. Their
 OFL licenses are in `assets/fonts/`.
 
@@ -96,9 +102,10 @@ After changing the walkthrough storyboard or source appshots, run:
 
 ```sh
 npx --yes hyperframes@0.7.40 validate marketing/hero-animation
-npx --yes hyperframes@0.7.40 snapshot marketing/hero-animation --at 0.5,3.6,6.6,9.8 --no-end --output /tmp/foil-hyperframes-snapshots
-npx --yes hyperframes@0.7.40 render marketing/hero-animation --output assets/videos/foil-dictation-brain.mp4 --fps 30 --quality standard --crf 24 --workers 1
-npx --yes hyperframes@0.7.40 render marketing/hero-animation --output assets/videos/foil-dictation-brain.webm --format webm --fps 30 --quality standard --crf 35 --workers 1
+npx --yes hyperframes@0.7.40 snapshot marketing/hero-animation --at 0.5,6,11,15,20,25 --no-end --output /tmp/foil-hyperframes-snapshots
+npx --yes hyperframes@0.7.40 render marketing/hero-animation --output assets/videos/foil-dictation-brain.mp4 --fps 30 --quality standard --crf 18 --workers 1
+cp /tmp/foil-hyperframes-snapshots/frame-00-at-0.5s.png assets/videos/foil-dictation-brain-poster.png
+ffmpeg -i assets/videos/foil-dictation-brain.mp4 -an -c:v libvpx-vp9 -crf 24 -b:v 0 -row-mt 1 -threads 4 -speed 4 -pix_fmt yuv420p assets/videos/foil-dictation-brain.webm
 ```
 
 Update `assets/videos/foil-dictation-brain-receipt.json` with the new duration,

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { access, readFile, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,9 +14,9 @@ const requiredEvents = [
   "blog_cta_click"
 ];
 const currentRelease = {
-  version: "1.17.1",
-  tag: "v1.17.1",
-  dmgSha256: "8961e1c66f208a279acf473a1dd49b773fb34ad325cd64dfd763e710ba596d92"
+  version: "1.18.2",
+  tag: "v1.18.2",
+  dmgSha256: "05dbe431d749d29d0df087e950a71c633e30461d11c9d948e3fcb6dbcca9b555"
 };
 
 const htmlFiles = [
@@ -79,11 +80,21 @@ assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.tes
 assert(allText.includes(`Foil ${currentRelease.version}`), `install trust copy must mention current release ${currentRelease.version}`);
 assert(allText.includes(`/releases/download/${currentRelease.tag}/Foil-${currentRelease.version}-macos.dmg.sha256`), "install trust copy must link the current DMG checksum");
 assert(allText.includes(`${currentRelease.dmgSha256.slice(0, 8)}...${currentRelease.dmgSha256.slice(-7)}`), "install trust copy must show the current DMG checksum fingerprint");
+assert(allText.includes("assets/screenshots/foil-app-studio.png"), "home page must include the studio menu capture");
+assert(allText.includes("assets/screenshots/foil-app-studio-dark.png"), "home page must include the studio-dark menu capture");
 assert(allText.includes("assets/screenshots/foil-app-transcription-provider.png"), "home page must include current Transcription provider app shell screenshot");
 assert(allText.includes("assets/videos/foil-dictation-brain.mp4"), "home page must include the Foil hero walkthrough MP4");
 assert(allText.includes("assets/videos/foil-dictation-brain.webm"), "home page must include the Foil hero walkthrough WebM");
 assert(allText.includes("assets/videos/foil-dictation-brain-poster.png"), "home page must include the Foil hero walkthrough poster");
-await assertFileExists(join(dist, "assets/videos/foil-dictation-brain-receipt.json"), "Foil hero walkthrough receipt");
+// The browser selects the dark menu through srcset, outside the src/href scan.
+await assertFileExists(join(dist, "assets/screenshots/foil-app-studio-dark.png"), "dark Studio menu");
+for (const receipt of ["assets/screenshots/receipt.json", "assets/videos/foil-dictation-brain-receipt.json"]) {
+  const { artifacts } = JSON.parse(await readFile(join(dist, receipt), "utf8"));
+  for (const { file, sha256 } of artifacts) {
+    const bytes = await readFile(join(dist, file));
+    assert(createHash("sha256").update(bytes).digest("hex") === sha256, file + " differs from " + receipt);
+  }
+}
 assert(htmlFiles.includes("privacy/index.html"), "privacy page must be part of launch checks");
 assert(allText.includes('href="privacy/"'), "home page must link the privacy page");
 for (const serviceName of ["Vercel", "PostHog", "GitHub", "Sentry", "Supabase"]) {

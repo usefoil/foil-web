@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "captureType": "hyperframes-generated-hero-animation-from-verified-appshots",
   "sourceReceipts": [
-    "assets/screenshots/receipt.json",
-    "assets/audio-ux/receipt.json"
+    "assets/screenshots/receipt.json"
   ],
   "generator": {
     "tools": [
@@ -16,7 +15,10 @@
       "width": 1600,
       "height": 900,
       "quality": "standard",
-      "workers": 1
+      "workers": 1,
+      "mp4CRF": 18,
+      "webmCRF": 24,
+      "webmSource": "MP4 via ffmpeg libvpx-vp9"
     }
   },
   "asset": "foil-dictation-brain",
@@ -24,52 +26,52 @@
   "sourceAssets": [
     {
       "file": "marketing/hero-animation/index.html",
-      "sha256": "e0c00e3365a116c928b28d2773906e02258fa1bf95d18d8aea4312641918fff9"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-home.png",
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-home-recovery.png",
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-cleanup-groups.png",
-      "sha256": "02c17d04531ea142bee278cbebeb4c7fc2002485eae1a8f31419ee016be4e1bc"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-cleanup-profile.png",
-      "sha256": "b05ac7d042530b8f56a52fd43bde769a94bfe4541f6e1d030f34682a777d2122"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-insights.png",
-      "sha256": "9a6807df5b68479cafc259c2ce138a1803586775240ed5767fc946703be64980"
-    },
-    {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-transcription-provider.png",
-      "sha256": "e4f3ae87628b12ac6ce303cdd54805d19259aa9ff95fa407348daaee4c3380e2"
-    },
-    {
-      "file": "marketing/hero-animation/assets/audio-ux/recording-floating-status.png",
-      "sha256": "8d08635d889ae6ec9c7110653a84c6fc36791f322b4f0117b0333c4e0fd4a217"
+      "sha256": "536dc73a691a7fa5cf539a176bcc466ee5f64a9b7cdb1383fc7e1c18b0018dbd"
     },
     {
       "file": "marketing/hero-animation/assets/brand/foil-mark.svg",
       "sha256": "57caaf50ff6f151bab142fa78a2727dc125159d62d0ad59d2ee1c6f5ed19ee5d"
+    },
+    {
+      "file": "assets/foil-tide.svg",
+      "sha256": "72e6de1891505839d3113b059002fe0f65524314be55d6c75a7576ce3eea5d16"
+    },
+    {
+      "file": "assets/screenshots/foil-app-studio.png",
+      "sha256": "e564d0710f28c4b9400f2d4735b590dfbec3c9d8865c2893386e3643cd2c1862"
+    },
+    {
+      "file": "assets/screenshots/foil-app-recording.png",
+      "sha256": "d2cf010b17f749591da8b089be7875a25f4bf7068121a50c9990081c2b527b4c"
+    },
+    {
+      "file": "assets/screenshots/foil-app-transcription-provider.png",
+      "sha256": "50732900a9b9328c48b2fee147c813f8ff341bd3c2169cdbd52605e901913cd7"
+    },
+    {
+      "file": "assets/screenshots/foil-app-cleanup-profile.png",
+      "sha256": "be3e984ebea49153b02efc5690385e6de2013e4b50e57378692d66515f19ef65"
+    },
+    {
+      "file": "assets/screenshots/foil-app-history.png",
+      "sha256": "e92a65a34998d7ba372bb0c15210a56fbea2f7849e5a642c873dedc26a3ef1ba"
+    },
+    {
+      "file": "assets/screenshots/foil-app-insights.png",
+      "sha256": "930a001fa6a42e525423a4ff080978cf8163f75f0e555d2f5cd17ce73e211c71"
     }
   ],
   "concept": {
     "title": "Foil hero product walkthrough",
-    "notes": "A 27-second hero animation showing immediate recording, provider routing, app-specific style, recoverable history, and usage visibility."
+    "notes": "Six scenes show the menu, recording shortcut, managed local transcription, cleanup, history and local usage metrics."
   },
   "artifacts": [
     {
       "file": "assets/videos/foil-dictation-brain-poster.png",
       "pixelWidth": 1600,
       "pixelHeight": 900,
-      "byteCount": 221657,
-      "sha256": "73be1e02f1a273932028d41048e376f2b056f7ef678870f4afb57c8ffddd2282"
+      "byteCount": 349504,
+      "sha256": "a493960ff9e506731c4c95b5f34f240514eba0ecfad6bb1985865274292185d9"
     },
     {
       "file": "assets/videos/foil-dictation-brain.mp4",
@@ -78,8 +80,8 @@
       "pixelHeight": 900,
       "codec": "h264",
       "frameRate": "30/1",
-      "byteCount": 1155413,
-      "sha256": "da15c769241043d58f78727ef31aa4247a25d5da85bb844c5aa64385066de14e"
+      "byteCount": 4816447,
+      "sha256": "1d96c76931c5e219b9a37ad8aaef41de8cc47b095ac020d57029c5aaa28bb4a3"
     },
     {
       "file": "assets/videos/foil-dictation-brain.webm",
@@ -88,8 +90,8 @@
       "pixelHeight": 900,
       "codec": "vp9",
       "frameRate": "30/1",
-      "byteCount": 1505203,
-      "sha256": "b2087e406b5754f96f96470c31f3b6eb618dcf58ccc84e5f1de0b21969cef9f9"
+      "byteCount": 3815660,
+      "sha256": "1b1822dc317d91b10ea7d72318719b60b0071f3f9af0c9c9e603707bf806705e"
     }
   ]
 }
