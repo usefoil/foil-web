@@ -9,7 +9,9 @@
       content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device."
     >
     <meta name="robots" content="max-image-preview:large">
-    <meta name="theme-color" content="#0f4046">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">
     <link rel="canonical" href="https://foil.neonwatty.com/">
     <meta property="og:title" content="Foil - Talk to your agents at the speed of thought">
     <meta property="og:description" content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.">
@@ -27,20 +29,37 @@
     <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20261224-your-agents">
     <meta name="twitter:image:alt" content="Foil AI-first dictation headline beside the Foil app recording and home workspace">
     <link rel="icon" href="assets/foil-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261224-agents">
-    <link rel="preload" href="/assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <script defer src="/landing.js?v=20261224-iphone"></script>
+    <link rel="stylesheet" href="styles.css?v=20261230-ink">
+    <script defer src="/landing.js?v=20261230-ink"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
   </head>
   <body class="landing">
+    <svg class="symbols" width="0" height="0" aria-hidden="true">
+      <symbol id="foil-mark" viewBox="0 0 82 66">
+        <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M5 2H72C83 2 83 64 72 64H5Q13 33 5 2Z M19 27a1.8 1.8 0 0 1 3.6 0v12a1.8 1.8 0 0 1 -3.6 0Z M23.9 24a1.8 1.8 0 0 1 3.6 0v18a1.8 1.8 0 0 1 -3.6 0Z M28.8 21.5a1.8 1.8 0 0 1 3.6 0v23a1.8 1.8 0 0 1 -3.6 0Z M33.7 17.5a1.8 1.8 0 0 1 3.6 0v31a1.8 1.8 0 0 1 -3.6 0Z M38.6 21a1.8 1.8 0 0 1 3.6 0v24a1.8 1.8 0 0 1 -3.6 0Z M43.5 14a1.8 1.8 0 0 1 3.6 0v38a1.8 1.8 0 0 1 -3.6 0Z M48.4 11.5a1.8 1.8 0 0 1 3.6 0v43a1.8 1.8 0 0 1 -3.6 0Z M53.3 17a1.8 1.8 0 0 1 3.6 0v32a1.8 1.8 0 0 1 -3.6 0Z M58.2 21.5a1.8 1.8 0 0 1 3.6 0v23a1.8 1.8 0 0 1 -3.6 0Z M63.1 25.5a1.8 1.8 0 0 1 3.6 0v15a1.8 1.8 0 0 1 -3.6 0Z M68 28a1.8 1.8 0 0 1 3.6 0v10a1.8 1.8 0 0 1 -3.6 0Z"/>
+        <ellipse cx="5" cy="33" rx="3.6" ry="30" stroke-width="2"/>
+      </symbol>
+      <symbol id="recents" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l4 2"/>
+      </symbol>
+      <symbol id="microphone" viewBox="0 0 24 24">
+        <rect x="8" y="2" width="8" height="13" rx="4" fill="currentColor" stroke="none"/>
+        <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="14" rx="2.5"/>
+        <path d="M15 5v-.5A2.5 2.5 0 0 0 12.5 2h-7A2.5 2.5 0 0 0 3 4.5v9A2.5 2.5 0 0 0 5.5 16"/>
+      </symbol>
+    </svg>
     <header class="site-header">
       <a class="brand" href="#" aria-label="Foil home">
-        <img src="assets/foil-mark.svg" alt="" width="36" height="36">
+        <svg width="32" height="26" aria-hidden="true"><use href="#foil-mark"/></svg>
         Foil
       </a>
       <nav class="nav" aria-label="Primary">
+        <a href="#themes">Themes</a>
         <a href="#features">For agents</a>
         <a href="#iphone">iPhone</a>
         <a href="#faq">FAQ</a>
@@ -51,11 +70,12 @@
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Talk to your agents at the <em>speed of thought.</em></h1>
-          <p>Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.</p>
+          <h1 id="hero-title">Upgrade your iPhone’s speech-to-text using the power of your Mac.</h1>
+          <p>Connect your iPhone or iPad to powerful Whisper models running locally on your Mac.</p>
+          <strong>Private. Self-hosted. Free forever.</strong>
           <div class="hero-actions">
             <a class="button primary" href="https://github.com/usefoil/foil/releases/download/v1.17.1/Foil-1.17.1-macos.dmg" data-analytics-event="dmg_click" data-analytics-location="hero">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M4 16h16l2 4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/></svg>
               Download for Mac
             </a>
             <a class="button secondary" href="https://testflight.apple.com/join/uraQHmqj">
@@ -65,35 +85,46 @@
           </div>
           <div class="compatibility">macOS 14+ <span>·</span> iOS 17+ via TestFlight <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
         </div>
-        <div class="illustration">
-          <div class="devices" role="img" aria-label="Example of Foil dictating a coding prompt on Mac and a note on iPhone">
-            <div class="laptop" aria-hidden="true">
-              <div class="screen">
-                <div class="wallpaper"></div>
-                <div class="mac-bar"><b>Foil</b> &nbsp; File &nbsp; Edit &nbsp; View <span>9:41 AM</span></div>
-                <div class="composer">
-                  <div class="chrome"><i></i>Agent</div>
-                  <div class="prompt"><span>›</span><div><span class="dictated">Build a search bar with live results and keyboard shortcuts.</span><i></i></div></div>
-                  <div class="toolbar">＋ &nbsp; <span>Auto</span> <b>↑</b></div>
-                </div>
-                <div class="recorder"><i></i><div class="bars"></div><span>0:06</span></div>
-              </div>
+        <img class="illustration" src="assets/preview/ink-dictation.svg" width="486" height="262" alt="An iPhone sends audio to Whisper on a Mac. Foil returns the text “My thumbs just filed for early retirement.”">
+      </section>
+
+      <section id="themes" class="wrap themes" aria-labelledby="themes-title">
+        <h2 id="themes-title">Make Foil yours.</h2>
+        <p>Choose a theme in Settings on your Mac or iPhone. Each one adapts to light and dark mode.</p>
+        <!-- Local design examples pending approved native captures. -->
+        <div class="finishes">
+          <figure>
+            <div class="finish" data-finish="ink" role="img" aria-label="An inverted microphone between outlined history and copy icons on a plain background.">
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#recents" x="9" y="9" width="24" height="24"/></svg>
+              <svg class="mic" viewBox="0 0 46 46" aria-hidden="true"><use href="#microphone" x="11" y="11" width="24" height="24"/></svg>
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#copy" x="9" y="9" width="24" height="24"/></svg>
             </div>
-            <div class="phone" aria-hidden="true">
-              <div class="status">9:41 <span><svg viewBox="0 0 36 10"><path d="M1 8V7m3 1V5m3 3V3m3 5V1m4 2q4-3 8 0m-6 2q2-1.5 4 0m-2 2v.1M35 5v1"/><rect x="25" y="2" width="8" height="6" rx="1"/></svg></span></div>
-              <div class="notes">‹ Notes <span>•••</span></div>
-              <strong>Launch day</strong>
-              <p><span class="dictated">Invite the first testers and share the new build.</span><i></i></p>
-              <div class="keyboard">
-                <div><img src="assets/foil-mark.svg" alt="" width="15" height="15"> Foil</div>
-                <div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg></div>
-                <div class="keyboard-bottom"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>⌫</span></div>
-              </div>
+            <figcaption>Ink</figcaption>
+          </figure>
+          <figure>
+            <div class="finish" data-finish="brushed" role="img" aria-label="A dark microphone with a silver rim on brushed metal.">
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#recents" x="9" y="9" width="24" height="24"/></svg>
+              <svg class="mic" viewBox="0 0 46 46" aria-hidden="true"><use href="#microphone" x="11" y="11" width="24" height="24"/></svg>
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#copy" x="9" y="9" width="24" height="24"/></svg>
             </div>
-          </div>
-          <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
-          </button>
+            <figcaption>Brushed Aluminum</figcaption>
+          </figure>
+          <figure>
+            <div class="finish" data-finish="folded" role="img" aria-label="A silver-edged black microphone over angular folds of foil.">
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#recents" x="9" y="9" width="24" height="24"/></svg>
+              <svg class="mic" viewBox="0 0 46 46" aria-hidden="true"><use href="#microphone" x="11" y="11" width="24" height="24"/></svg>
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#copy" x="9" y="9" width="24" height="24"/></svg>
+            </div>
+            <figcaption>Folded Foil</figcaption>
+          </figure>
+          <figure>
+            <div class="finish" data-finish="chrome" role="img" aria-label="A machined silver microphone on a polished black surface.">
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#recents" x="9" y="9" width="24" height="24"/></svg>
+              <svg class="mic" viewBox="0 0 46 46" aria-hidden="true"><use href="#microphone" x="11" y="11" width="24" height="24"/></svg>
+              <svg viewBox="0 0 42 42" aria-hidden="true"><use href="#copy" x="9" y="9" width="24" height="24"/></svg>
+            </div>
+            <figcaption>Black Chrome</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -151,9 +182,12 @@
           </div>
           <div class="connection" data-reveal>
             <picture class="signal">
-              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/iphone/foil-signals-still.svg">
+              <source media="all" srcset="/assets/iphone/foil-signals-still.svg">
               <img src="/assets/iphone/foil-signals.svg" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
             </picture>
+            <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
+            </button>
             <ol>
               <li>Install Foil Dictation through TestFlight.</li>
               <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>
@@ -205,12 +239,13 @@ brew install --cask foil</code></pre>
     <footer class="site-footer">
       <div>
         <a class="brand footer-brand" href="#">
-          <img src="assets/foil-mark.svg" alt="" width="32" height="32">
+          <svg width="32" height="26" aria-hidden="true"><use href="#foil-mark"/></svg>
           <span>Foil</span>
         </a>
         <p>Talk to your agents at the speed of thought.</p>
       </div>
       <nav aria-label="Footer">
+        <a href="#themes">Themes</a>
         <a href="#features">For agents</a>
         <a href="#iphone">iPhone</a>
         <a href="/docs/iphone/">iPhone setup</a>

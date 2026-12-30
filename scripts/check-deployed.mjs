@@ -17,7 +17,7 @@ const requiredEvents = [
 ];
 const macDownload = "https://github.com/usefoil/foil/releases/download/v1.17.1/Foil-1.17.1-macos.dmg";
 const requiredPages = [
-  { path: "/", content: "Private, open-source AI dictation for your Mac and iPhone." },
+  { path: "/", content: "Upgrade your iPhone’s speech-to-text using the power of your Mac." },
   { path: "/docs/iphone/", content: "Connect your iPhone" },
   { path: "/privacy/", content: "Foil privacy notes" },
   { path: "/blog/", content: "Mac dictation notes" },

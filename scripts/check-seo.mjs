@@ -89,6 +89,10 @@ for (const page of pages) {
 
 const homepage = await readFile(join(root, "index.html"), "utf8");
 assert(
+  /<h1\b[^>]*>\s*Upgrade your iPhone’s speech-to-text using the power of your Mac\.\s*<\/h1>/.test(homepage),
+  "homepage h1 must use the approved iPhone and Mac headline",
+);
+assert(
   homepage.includes('<meta name="robots" content="max-image-preview:large">'),
   "homepage must allow large image previews",
 );

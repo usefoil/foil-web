@@ -11,31 +11,7 @@
   const diagramStill = one(".signal source");
   const paused = () => reduce.matches || document.body.classList.contains("paused");
 
-  // Keep the illustration legible with scripting disabled or motion paused.
-  const phrases = Array.from(document.querySelectorAll(".dictated"), (element) => ({
-    element, text: element.textContent
-  }));
-  const devices = one(".devices");
-  let typing;
-  function showPhrase(index = 0, word = 3) {
-    const {element, text} = phrases[index];
-    const words = text.split(" ");
-    element.textContent = words.slice(0, word).join(" ");
-    typing = word < words.length
-      ? setTimeout(() => showPhrase(index, word + 1), 255)
-      : setTimeout(() => showPhrase(1 - index), 3600);
-  }
-  function updateTyping() {
-    clearTimeout(typing);
-    phrases.forEach(({element, text}) => { element.textContent = text; });
-    if (!paused() && !document.hidden && !devices.classList.contains("offscreen")) {
-      typing = setTimeout(showPhrase, 1900);
-    }
-  }
-  document.addEventListener("visibilitychange", updateTyping);
-
   function motionState() {
-    updateTyping();
     motion.hidden = reduce.matches;
     replay.hidden = paused();
     // CSS animation-play-state cannot reach inside an SVG loaded as an image.
@@ -51,17 +27,6 @@
   reduce.addEventListener("change", motionState);
   motionState();
 
-  document.querySelectorAll(".bars").forEach((wave) => {
-    for (let i = 0; i < 37; i++) {
-      const bar = document.createElement("i");
-      const amp = Math.abs(Math.sin(i * 0.43) * Math.cos(i * 0.16));
-      bar.style.setProperty("--amp", (22 + 78 * amp) + "%");
-      bar.style.setProperty("--period", (320 + (i * 97) % 365) + "ms");
-      bar.style.setProperty("--delay", (-i * 120) + "ms");
-      wave.append(bar);
-    }
-  });
-
   replay.addEventListener("click", () => {
     vocabulary.classList.add("arrive");
     for (const animation of vocabulary.querySelector("tbody").getAnimations({subtree: true})) {
@@ -71,14 +36,6 @@
   });
 
   if ("IntersectionObserver" in window) {
-    const visibility = new IntersectionObserver((entries) => {
-      entries.forEach(({target, isIntersecting}) => {
-        target.classList.toggle("offscreen", !isIntersecting);
-        if (target === devices) updateTyping();
-      });
-    });
-    visibility.observe(devices);
-
     const reveal = new IntersectionObserver((entries) => {
       entries.forEach(({target, isIntersecting}) => {
         if (!isIntersecting) return;
