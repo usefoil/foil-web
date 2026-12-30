@@ -1,7 +1,7 @@
 import { access, readFile, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { JSDOM } from "jsdom";
+import { checkThemeGallery } from "./check-theme-gallery.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
@@ -68,7 +68,7 @@ for (const relativePath of htmlFiles) {
     seenEvents.add(eventName);
   }
 
-  if (relativePath === "index.html") checkThemeExamples(html);
+  if (relativePath === "index.html") checkThemeGallery(html, assert);
   await checkLocalReferences(relativePath, html);
 }
 
@@ -116,23 +116,6 @@ if (failures.length) {
 }
 
 console.log(`Launch check passed for ${htmlFiles.length} pages and ${requiredEvents.length} conversion events.`);
-
-function checkThemeExamples(html) {
-  const gallery = JSDOM.fragment(html).querySelector("#themes");
-  assert(gallery, "home page must include the static theme gallery");
-  if (!gallery) return;
-
-  const names = ["Ink", "Brushed Aluminum", "Folded Foil", "Black Chrome"];
-  const examples = gallery.querySelectorAll("figure");
-  assert(examples.length === names.length, "show exactly four theme examples");
-  assert(!gallery.querySelector("a, button, input, select, textarea, [tabindex], [role=button], [role=radio]"), "theme examples must be non-interactive");
-  names.forEach((name, index) => {
-    const figure = examples[index];
-    assert(figure?.querySelector("figcaption")?.textContent.trim() === name, `missing or misplaced ${name} caption`);
-    const image = figure?.querySelector("img, [role=img]");
-    assert(image?.getAttribute("alt")?.trim() || image?.getAttribute("aria-label")?.trim(), `${name} example needs a text alternative`);
-  });
-}
 
 async function checkLocalReferences(relativePath, html) {
   const baseDir = dirname(join(dist, relativePath));

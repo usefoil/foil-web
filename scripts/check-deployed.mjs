@@ -1,3 +1,5 @@
+import { checkThemeGallery } from "./check-theme-gallery.mjs";
+
 const smokeUrl = normalizeBaseUrl(process.env.SMOKE_URL || process.env.VERCEL_URL || "");
 const expectedCanonical = normalizeBaseUrl(process.env.SITE_URL || "https://foil.neonwatty.com");
 const expectPostHog = process.env.EXPECT_POSTHOG === "1";
@@ -38,6 +40,7 @@ for (const page of requiredPages) {
   const { url, body } = await fetchText(page.path);
   assert(body.includes(page.content), `${url.href} missing expected launch content`);
   if (page.path === "/") {
+    checkThemeGallery(body, assert);
     assert(body.includes('class="button phone-guide" href="/docs/iphone/"'), "missing iPhone setup guide link");
     const iphone = body.match(/<section id="iphone"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
     assert(iphone.includes('src="/assets/iphone/foil-signals.svg"'), "missing iPhone dictation diagram");
