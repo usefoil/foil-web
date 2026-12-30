@@ -920,6 +920,11 @@ html:has(> .landing:not(.ready)) {
   padding: 12px 20px;
 }
 
+.landing dialog button:focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -5px;
+}
+
 .landing dialog video {
   display: block;
   width: 100%;
@@ -1108,7 +1113,7 @@ html:has(> .landing:not(.ready)) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(> .landing) {
+  html {
     scroll-behavior: auto;
   }
 
