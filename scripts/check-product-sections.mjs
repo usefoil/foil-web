@@ -19,7 +19,12 @@ export function checkProductSections(html, assert, stylesheet) {
   const recorder = devices?.querySelector(".laptop img.recorder");
   assert(recorder?.getAttribute("src") === "assets/appearance/ink-dark-recording-panel.png" && recorder.getAttribute("alt") === "",
     "show the native recording panel inside the Mac illustration");
-  checkPair(devices?.querySelector(".phone picture.keyboard"), "ink", { decorative: true });
+  const keyboard = devices?.querySelector(".phone picture.keyboard");
+  const light = keyboard?.querySelector("img");
+  const dark = keyboard?.querySelector('source[media="(prefers-color-scheme: dark)"]');
+  assert(light?.getAttribute("src") === "assets/appearance/ink-light.png", "missing Ink light capture");
+  assert(dark?.getAttribute("srcset") === "assets/appearance/ink-dark.png", "missing Ink dark capture");
+  assert(light?.getAttribute("alt") === "", "use the hero illustration’s shared text alternative for the keyboard");
   assert(page.querySelector(".hero button.motion[aria-label]"), "provide a pause button for the hero animation");
   assert(copy(".footer-brand + p") === headline, "repeat the headline in the footer");
   assert(copy("#features .copy p") === "Let your coding agent teach Foil your project’s vocabulary. Dictate naturally and get the technical names right.",
@@ -27,7 +32,7 @@ export function checkProductSections(html, assert, stylesheet) {
 
   const sections = [...page.querySelectorAll("main > section")];
   const order = sections.map((section) => section.matches(".hero") ? "hero" : section.id);
-  assert(order.join(",") === "hero,iphone,features,mac,faq", "show the intro, iOS, Agent Access, Mac and FAQ in order");
+  assert(order.join(",") === "hero,iphone,features,faq", "show the intro, iOS, Agent Access and FAQ in order");
   assert(page.querySelector('.hero a[href="#iphone"][aria-label]'), "link the opening screen to the iOS example");
 
   // Catch missing or mismatched section styles in the built site. Verify scroll behavior in a browser.
@@ -43,8 +48,7 @@ export function checkProductSections(html, assert, stylesheet) {
   }
   assert(!page.querySelector('#themes, a[href="#themes"], .finish'), "omit the theme gallery and its links");
   assert(page.querySelector("#features .agent-guide"), "include the Agent Access guide");
-  assert(page.querySelector("#mac h2")?.textContent.includes("Mac"), "label Mac dictation separately");
-  checkPair(page.querySelector("#mac picture.menu-preview"), "menu");
+  assert(!page.querySelector('#mac, a[href="#mac"], .menu-preview'), "omit the standalone Mac section and its links");
 
   const phone = page.querySelector("#iphone");
   assert(copy("#iphone h2") === "Upgrade your iPhone’s speech-to-text using the power of your Mac.",
@@ -52,7 +56,6 @@ export function checkProductSections(html, assert, stylesheet) {
   assert(copy("#iphone .copy p") === "Connect your iPhone or iPad to powerful Whisper models running locally on your Mac."
     && copy("#iphone .copy strong") === "Private. Self-hosted. Free forever.", "include the iOS subtitle and privacy message");
   assert(phone?.querySelector('a[href="https://testflight.apple.com/join/uraQHmqj"]'), "include the beta invitation in the iOS section");
-  assert(!phone?.querySelector(".menu-preview"), "keep the Mac menu in the Mac section");
   assert(!phone?.querySelector('.dictation-example, .watch, dialog, video, a[href*=".mp4"], a[href*=".webm"]'),
     "keep the iOS section free of a separate keyboard preview or demo");
   assert(phone?.querySelectorAll("img").length === 1 && phone.querySelectorAll(".setup-steps li").length === 3,
@@ -82,17 +85,5 @@ export function checkProductSections(html, assert, stylesheet) {
     const fallback = video?.querySelector('source[type="video/mp4"]');
     assert(demo?.textContent.includes(`${seconds}s`) && demo.getAttribute("href") === fallback?.getAttribute("src"),
       `link the ${seconds}-second ${name} demo and its MP4 fallback`);
-  }
-
-  function checkPair(picture, id, { decorative = false } = {}) {
-    const light = picture?.querySelector("img");
-    const dark = picture?.querySelector('source[media="(prefers-color-scheme: dark)"]');
-    assert(light?.getAttribute("src") === `assets/appearance/${id}-light.png`, `missing ${id} light capture`);
-    assert(dark?.getAttribute("srcset") === `assets/appearance/${id}-dark.png`, `missing ${id} dark capture`);
-    if (decorative) {
-      assert(light?.getAttribute("alt") === "", "use the hero illustration’s shared text alternative for the keyboard");
-    } else {
-      assert(light?.alt.trim() && !light.closest("[hidden], [aria-hidden=true]"), `${id} example needs a visible image and text alternative`);
-    }
   }
 }

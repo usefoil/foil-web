@@ -710,17 +710,6 @@ html:has(> .landing.paused) {
   text-underline-offset: 0.2em;
 }
 
-.landing .menu-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.landing .menu-preview {
-  width: min(100%, 352px);
-  justify-self: center;
-}
-
 /* Both devices scale as one illustration. */
 .landing .illustration {
   container-type: inline-size;
@@ -1035,7 +1024,6 @@ html:has(> .landing.paused) {
   grid-template-columns: 44% minmax(0, 1fr);
 }
 
-.landing .mac,
 .landing .phone-band {
   background: var(--surface);
   border-block: 1px solid var(--line);
