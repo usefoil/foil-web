@@ -1,65 +1,69 @@
 {
-  "schemaVersion": 2,
-  "captureType": "installed-app-ui-test-window-crop",
-  "sourceApp": {
-    "path": "/Applications/Foil.app",
-    "bundleIdentifier": "com.neonwatty.Foil",
-    "version": "1.13.11",
-    "build": "46"
-  },
-  "sourceState": {
-    "arguments": [
-      "--ui-testing",
-      "--reset-defaults",
-      "--seed-history",
-      "--seed-usage-events",
-      "--show-app-shell"
-    ],
-    "notes": "Window captures were seeded UI-test states from the installed production app, then cropped to the Foil app window at 1880x1336. The Cleanup Profile capture was launched with cleanup formatting enabled and navigated to the Cleanup app-shell section before capture."
-  },
+  "schemaVersion": 3,
+  "repository": "usefoil/foil",
+  "tag": "v1.19.0",
+  "commit": "6da6b7c073ba30007a73afb473b13e7124e705f0",
+  "version": "1.19.0",
+  "build": "63",
+  "theme": "Ink",
+  "scale": 2,
+  "source": "Offscreen SwiftUI views from the release tree in Debug. Isolated settings, empty device list and synthetic sample transcripts. A temporary test fixture provided an offline model and a fictional incoming request. The view sources were unchanged. No live invitation or device data.",
   "artifacts": [
     {
-      "name": "foil-app-home",
       "file": "assets/screenshots/foil-app-home.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8",
-      "sourceView": "FoilAppShellView.Home"
+      "source": "FoilHomeView",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "light",
+      "sha256": "533490fd6d256952ca9ec9279d5f5765472f41e721c74e4b82050fe340144c4e"
     },
     {
-      "name": "foil-app-insights",
-      "file": "assets/screenshots/foil-app-insights.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "9a6807df5b68479cafc259c2ce138a1803586775240ed5767fc946703be64980",
-      "sourceView": "FoilAppShellView.Insights"
-    },
-    {
-      "name": "foil-app-cleanup-groups",
-      "file": "assets/screenshots/foil-app-cleanup-groups.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "02c17d04531ea142bee278cbebeb4c7fc2002485eae1a8f31419ee016be4e1bc",
-      "sourceView": "FoilAppShellView.Cleanup"
-    },
-    {
-      "name": "foil-app-transcription-provider",
       "file": "assets/screenshots/foil-app-transcription-provider.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "e4f3ae87628b12ac6ce303cdd54805d19259aa9ff95fa407348daaee4c3380e2",
-      "sourceView": "FoilAppShellView.Transcription"
+      "source": "SettingsView.Transcription",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "light",
+      "sha256": "9614e3de35aa6171d439261de551bcec0888d1087125afb8430ce655d06e993a"
     },
     {
-      "name": "foil-app-cleanup-profile",
-      "file": "assets/screenshots/foil-app-cleanup-profile.png",
-      "pixelWidth": 1880,
-      "pixelHeight": 1336,
-      "sha256": "b05ac7d042530b8f56a52fd43bde769a94bfe4541f6e1d030f34682a777d2122",
-      "sourceView": "FoilAppShellView.Cleanup",
-      "additionalArguments": [
-        "--seed-cleanup-formatting-enabled"
-      ]
+      "file": "assets/screenshots/foil-app-transcription-provider-dark.png",
+      "source": "SettingsView.Transcription",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "dark",
+      "sha256": "5bf77813cb33543b659b286a9c8f7e573c3ea6b97deb17df5212ecbee445e2b5"
+    },
+    {
+      "file": "assets/iphone/pair.png",
+      "source": "WiFiDictationSettings",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "light",
+      "sha256": "9400188ee478015d19768a18cdfcd9a46896e7537a529645fb4740d6784cbd5e"
+    },
+    {
+      "file": "assets/iphone/pair-dark.png",
+      "source": "WiFiDictationSettings",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "dark",
+      "sha256": "cc24c17152f7af674609114b5c93b26caa24ae2e2dc1c49f181f8e5b774d528c"
+    },
+    {
+      "file": "assets/iphone/confirm.png",
+      "source": "WiFiDictationSettings",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "light",
+      "sha256": "0c114f4ac0a945f8c390335a28a16f0af46462bd1e85db097eb5fdae897c7c7b"
+    },
+    {
+      "file": "assets/iphone/confirm-dark.png",
+      "source": "WiFiDictationSettings",
+      "width": 1880,
+      "height": 1280,
+      "appearance": "dark",
+      "sha256": "a51d271fc437cfd82a9d069a63130798041f3097eb70c77ed8869ee5dac7ad47"
     }
   ]
 }

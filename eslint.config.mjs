@@ -13,7 +13,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["*.js"],
+    files: ["*.js", "docs/iphone/*.js"],
     languageOptions: {
       globals: globals.browser,
     },

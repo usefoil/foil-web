@@ -141,6 +141,28 @@ for (const file of appearanceAssets) {
   assert(entry, `no capture receipt for ${file}`);
   if (entry) await checkPng(file, entry.sha256, entry.width, entry.height);
 }
+// Every published setup and settings capture should agree with its approved source.
+const guide = await readFile(join(root, "docs/iphone/index.html"), "utf8");
+const imageRefs = new Set(
+  [...(guide + homepage).matchAll(/(?:src|srcset)="\/?(assets\/(?:iphone|screenshots)\/[^"?]+\.png)/g)].map((m) => m[1]),
+);
+for (const directory of ["screenshots", "iphone"]) {
+  const shots = JSON.parse(await readFile(join(root, "assets", directory, "receipt.json"), "utf8"));
+  for (const shot of shots.artifacts) {
+    await checkPng(shot.file, shot.sha256, shot.width, shot.height);
+    imageRefs.delete(shot.file);
+  }
+}
+assert(!imageRefs.size, `missing native image receipts for ${[...imageRefs].join(", ")}`);
+
+const film = JSON.parse(await readFile(join(root, "assets/videos/foil-dictation-brain-receipt.json"), "utf8"));
+for (const { file, sha256 } of [...film.sourceAssets, ...film.artifacts]) {
+  const content = await readFile(join(root, file));
+  assert(createHash("sha256").update(content).digest("hex") === sha256, `walkthrough mismatch for ${file}`);
+}
+for (const { file } of film.artifacts) {
+  assert(homepage.includes(file), `walkthrough file missing from homepage: ${file}`);
+}
 assert(receipt.asset === "assets/foil-social-card.png", "receipt must describe the shared social image");
 await checkPng(receipt.asset, receipt.sha256, receipt.pixelWidth, receipt.pixelHeight);
 

@@ -1,6 +1,6 @@
 # Foil Hero Animation Storyboard
 
-Working storyboard for the landing-page hero animation. Timing, transitions, and motion language are intentionally undecided; this records the slide content we agreed to before visual design.
+Historical design reference for the previous walkthrough. For the current Ink video, use the [source and rendering instructions](hero-animation/README.md). The old asset names below describe the previous release.
 
 ## Goals
 

@@ -1,11 +1,15 @@
 .guide {
-  --paper: #fcfbf6;
-  --ink: #132929;
-  --line: #cedbd3;
-  --accent: #056961;
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #0a0a0b;
+  --muted: #535358;
+  --surface: #f6f6f7;
+  --line: #d3d3d5;
+  --accent: var(--ink);
   --page-edge: max(5.5vw, (100% - 1140px) / 2);
 
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.015em;
   font-size: 1.085rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -18,7 +22,7 @@
 }
 
 .guide .site-header {
-  background: rgb(252 251 246 / 95%);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
   border-color: var(--line);
 }
 
@@ -67,7 +71,7 @@
 
 .guide p {
   margin: 16px 0 0;
-  color: #364e4a;
+  color: var(--muted);
   text-wrap: pretty;
 }
 
@@ -83,9 +87,8 @@
 .guide h1,
 .guide h2 {
   margin: 0;
-  font-family: Newsreader, Georgia, serif;
-  font-weight: 510;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.055em;
   line-height: 1.04;
   text-wrap: balance;
 }
@@ -97,7 +100,7 @@
 .guide h1 em {
   display: block;
   color: var(--accent);
-  white-space: nowrap;
+  font-style: normal;
 }
 
 .guide h2 {
@@ -141,8 +144,9 @@
   display: flex;
   gap: 15px;
   align-items: center;
-  background: #e5f1ea;
-  color: #114940;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
   padding: 17px 22px;
   border-radius: 12px;
   font-size: 1rem;
@@ -171,9 +175,9 @@
 .guide figure a {
   display: block;
   overflow: hidden;
-  background: white;
+  background: var(--paper);
   border-radius: 14px;
-  box-shadow: 0 0 0 1px #102f261f, 0 10px 28px #153d3412;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 22px rgb(0 0 0 / 6%);
   cursor: zoom-in;
   text-decoration: none;
 }
@@ -193,20 +197,20 @@
   content: "";
   position: absolute;
   border-radius: 6px;
-  box-shadow: 0 0 0 2px #b16c08;
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 3px var(--ink);
   pointer-events: none;
 }
 
 .guide #model figure a:first-child::after {
-  inset: 44.8% 6.5% 48.2% 81%;
+  inset: 50% 4.8% 43.5% 84%;
 }
 
 .guide #pair figure a:first-child::after {
-  inset: 25% 55.5% 68% 30%;
+  inset: 32% 59.5% 61.5% 26.1%;
 }
 
 .guide #approval figure a:first-child::after {
-  inset: 53% 48% 40% 36.6%;
+  inset: 54% 49.5% 39% 32.6%;
 }
 
 .guide .paired {
@@ -218,14 +222,17 @@
   gap: clamp(12px, 2vw, 24px);
 }
 
-.guide .phone-shot img {
-  aspect-ratio: 2 / 3;
+/* Keep the code and setup controls in view. The link opens the full capture. */
+.guide #approval .phone-shot img,
+.guide #keyboard .phone-shot img {
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top;
 }
 
 .guide .keys img {
   aspect-ratio: 1 / 1;
+  object-fit: cover;
   object-position: bottom;
 }
 
@@ -235,9 +242,14 @@
   object-position: 50% 16%;
 }
 
+.guide .settings a:first-child img {
+  aspect-ratio: 5 / 1;
+  object-position: 50% 23.5%;
+}
+
 .guide figcaption,
 .guide .hint {
-  color: #4d6460;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -319,7 +331,7 @@
 
   .guide .brand img {
     width: 29px;
-    height: 29px;
+    height: auto;
   }
 
   .guide nav,
@@ -338,22 +350,38 @@
   }
 
   .guide .paired .phone-shot {
-    width: 80%;
+    width: 88%;
+  }
+
+  .guide .phone-shot {
+    max-width: 320px;
     margin-inline: auto;
-  }
-
-  .guide .paired img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .guide .paired .phone-shot img {
-    aspect-ratio: 3 / 4;
   }
 
   .guide .phones {
     grid-template-columns: 1fr;
     padding-inline: 5%;
   }
+}
+
+@media (prefers-color-scheme: dark) {
+  .guide {
+    --paper: #0a0a0b;
+    --ink: #fff;
+    --line: #434348;
+    --surface: #151517;
+    --muted: #bfbfc3;
+  }
+
+  .guide .brand img {
+    filter: invert(1);
+  }
+}
+
+.guide picture {
+  display: block;
+}
+
+.guide figure a:focus-visible {
+  outline-offset: 5px;
 }

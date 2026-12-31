@@ -63,6 +63,8 @@ await checkRobots();
 await checkSitemap();
 await checkRequiredAssets([
   "/assets/videos/foil-dictation-brain-receipt.json",
+  "/assets/screenshots/receipt.json",
+  "/assets/iphone/receipt.json",
   "/assets/appearance/receipt.json"
 ]);
 checkLaunchSurface(pageBodies.join("\n"));

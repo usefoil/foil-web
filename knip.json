@@ -3,6 +3,7 @@
   "entry": [
     "analytics.js",
     "landing.js",
+    "docs/iphone/guide.js",
     "observability.js",
     "scripts/*.mjs",
     "feedback.ts!",
