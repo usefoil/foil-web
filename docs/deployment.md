@@ -45,6 +45,12 @@ Run local launch checks before merging:
 npm run check:launch
 ```
 
+### Homepage scrolling
+
+- At 390 × 844 and 1440 × 900, check that the headline, iOS, Agent Access, Mac and FAQ each fill one screen below the sticky navigation. The first down arrow should land on the iOS diagram and keyboard.
+- Scroll with a wheel, then immediately follow a section link in Safari. The new section should settle under the header. Also check the Homebrew and Models links, an expanded answer and the footer.
+- In landscape or with enlarged text, let sections grow so every control remains reachable. Verify that Pause and Reduce Motion turn off smooth scrolling, snapping and entrance animations.
+
 ## Refresh the website imagery
 
 Use isolated, synthetic content for every app capture. Do not include personal transcripts, active invitations, real confirmation codes, host addresses, credentials or recordings. Check that the public Mac release and TestFlight build support the UI before publishing. Record the source revision and checksum when a screenshot changes.

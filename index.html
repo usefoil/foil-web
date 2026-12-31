@@ -31,8 +31,8 @@
     <link rel="icon" href="assets/foil-favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/foil-favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/foil-touch.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261231-ios">
-    <script defer src="/landing.js?v=20261231-ink"></script>
+    <link rel="stylesheet" href="styles.css?v=20261231-sections">
+    <script defer src="/landing.js?v=20261231-sections"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
@@ -70,16 +70,19 @@
           </div>
           <div class="compatibility">iOS 17+ via TestFlight <span>·</span> macOS 14+ <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
         </div>
+        <a class="next-section" href="#iphone" aria-label="See how Foil works on iOS">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </a>
       </section>
 
       <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
         <div class="wrap phone-story">
-          <div class="copy">
+          <div class="copy" data-reveal>
             <span class="eyebrow">Public beta · TestFlight</span>
             <h2 id="iphone-title">Foil for iOS</h2>
             <p>Tap the mic on Foil Keyboard and speak into your iPhone or iPad. Your Mac transcribes your words and sends the text back to the app you’re using.</p>
           </div>
-          <div class="round-trip">
+          <div class="round-trip" data-reveal>
             <picture class="signal">
               <source media="all" srcset="/assets/iphone/foil-signals-still.svg?v=20261231-ink">
               <img src="/assets/iphone/foil-signals.svg?v=20261231-ink" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
@@ -105,7 +108,7 @@
               Watch iPhone demo <span>12s</span>
             </a>
           </div>
-          <p class="requirements">Use iOS 17+ and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
+          <p class="requirements">iOS 17+ and Foil for Mac 1.17.0+ on the same Wi-Fi.</p>
         </div>
         <dialog aria-label="Foil for iOS demo">
           <button type="button" aria-label="Close demo">Close ×</button>
@@ -118,7 +121,7 @@
 
       <section id="features" class="examples" aria-labelledby="features-title">
         <div class="wrap spread">
-          <div class="copy">
+          <div class="copy" data-reveal>
             <h2 id="features-title">Your agent knows your codebase. <em>Now Foil can, too.</em></h2>
             <p>Your coding agent can suggest corrections for project names and technical terms. You choose which ones to approve in Foil on your Mac.</p>
             <a class="agent-guide" href="https://github.com/usefoil/foil/blob/main/docs/agent-access.md">Set up Agent Access <span aria-hidden="true">↗</span></a>
@@ -143,11 +146,11 @@
 
       <section id="mac" class="mac" aria-labelledby="mac-title">
         <div class="wrap spread">
-          <div class="copy">
+          <div class="copy" data-reveal>
             <h2 id="mac-title">Foil for Mac</h2>
             <p>Hold your shortcut while you speak, then release to paste into the active Mac app. Open Foil in the menu bar to copy your last transcript or paste it again.</p>
           </div>
-          <picture class="menu-preview">
+          <picture class="menu-preview" data-reveal>
             <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/menu-dark.png">
             <img src="assets/appearance/menu-light.png" width="704" height="558" loading="lazy" alt="Foil’s Mac menu shows the Right Command shortcut and the latest transcript with Copy and Paste Again.">
           </picture>
@@ -155,7 +158,7 @@
       </section>
 
       <section id="faq" class="wrap spread questions" aria-labelledby="faq-title">
-        <div class="copy"><h2 id="faq-title">Good to <em>know.</em></h2></div>
+        <div class="copy" data-reveal><h2 id="faq-title">Good to <em>know.</em></h2></div>
         <div class="faq-list" data-reveal>
           <details id="install">
             <summary>How do I install Foil on my Mac?</summary>

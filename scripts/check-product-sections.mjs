@@ -1,11 +1,25 @@
 import { JSDOM } from "jsdom";
 
 // Check the initial HTML so the product examples also work without JavaScript.
-export function checkProductSections(html, assert) {
-  const page = JSDOM.fragment(html);
-  const order = [...page.querySelectorAll("main > section")].map((section) => section.id);
-  assert(order.indexOf("iphone") >= 0 && order.indexOf("iphone") < order.indexOf("features")
-    && order.indexOf("features") < order.indexOf("mac"), "show iOS, Agent Access and Mac in order");
+export function checkProductSections(html, assert, stylesheet) {
+  const { window } = new JSDOM(html);
+  const page = window.document;
+  const sections = [...page.querySelectorAll("main > section")];
+  const order = sections.map((section) => section.matches(".hero") ? "hero" : section.id);
+  assert(order.join(",") === "hero,iphone,features,mac,faq", "show the intro, iOS, Agent Access, Mac and FAQ in order");
+  assert(page.querySelector('.hero a[href="#iphone"][aria-label]'), "link the opening screen to the iOS example");
+
+  // Catch missing or mismatched section styles in the built site. Verify scroll behavior in a browser.
+  if (stylesheet !== undefined) {
+    const style = page.createElement("style");
+    style.textContent = stylesheet;
+    page.head.append(style);
+    for (const section of sections) {
+      const { minHeight, scrollSnapAlign } = window.getComputedStyle(section);
+      assert(minHeight === "calc(100dvh - var(--header-height))" && scrollSnapAlign === "start",
+        `${section.id || "hero"} must fill the screen below the header and align to its top`);
+    }
+  }
   assert(!page.querySelector('#themes, a[href="#themes"], .finish'), "omit the theme gallery and its links");
   assert(page.querySelector("#features .agent-guide"), "include the Agent Access guide");
   assert(page.querySelector("#mac h2")?.textContent.includes("Mac"), "label Mac dictation separately");

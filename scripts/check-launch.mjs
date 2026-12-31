@@ -68,7 +68,9 @@ for (const relativePath of htmlFiles) {
     seenEvents.add(eventName);
   }
 
-  if (relativePath === "index.html") checkProductSections(html, assert);
+  if (relativePath === "index.html") {
+    checkProductSections(html, assert, await readFile(join(dist, "styles.css"), "utf8"));
+  }
   await checkLocalReferences(relativePath, html);
 }
 

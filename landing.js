@@ -3,6 +3,23 @@
     requestAnimationFrame(() => document.body.classList.add("ready"));
   });
 
+  // WebKit can finish a wheel snap after a link click and pull the page back.
+  // Let native fragment navigation settle before restoring proximity snapping.
+  let snapTimer;
+  function restoreSnapWhenIdle() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      window.removeEventListener("scroll", restoreSnapWhenIdle);
+      document.body.classList.remove("navigating");
+    }, 150);
+  }
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest('a[href^="#"]')) return;
+    document.body.classList.add("navigating");
+    window.addEventListener("scroll", restoreSnapWhenIdle);
+    restoreSnapWhenIdle();
+  });
+
   const one = (selector) => document.querySelector(selector);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const motion = one(".motion");
@@ -43,7 +60,7 @@
         if (paused()) return;
         target.classList.add("arrive");
       });
-    }, {threshold: 0.35});
+    });
     document.querySelectorAll("[data-reveal]").forEach((section) => reveal.observe(section));
   }
 
