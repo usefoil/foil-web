@@ -9,6 +9,18 @@ export function checkProductSections(html, assert, stylesheet) {
   const page = window.document;
   const copy = (selector) => page.querySelector(selector)?.textContent.trim().replace(/\s+/g, " ");
   assert(copy(".hero h1") === headline && copy(".hero-copy p") === description, "preserve the production headline and introduction");
+  const devices = page.querySelector('.hero .devices[role="img"]');
+  assert(devices?.getAttribute("aria-label")?.trim() && !devices.closest("[hidden], [aria-hidden=true]"),
+    "describe the Mac and iPhone illustration in the hero");
+  assert(copy(".hero .devices .laptop .dictated") === "Build a search bar with live results and keyboard shortcuts.",
+    "keep the coding prompt on the Mac");
+  assert(copy(".hero .devices .phone .dictated") === "Invite the first testers and share the new build.",
+    "keep the launch note on the iPhone");
+  const recorder = devices?.querySelector(".laptop img.recorder");
+  assert(recorder?.getAttribute("src") === "assets/appearance/ink-dark-recording-panel.png" && recorder.getAttribute("alt") === "",
+    "show the native recording panel inside the Mac illustration");
+  checkPair(devices?.querySelector(".phone picture.keyboard"), "ink", { decorative: true });
+  assert(page.querySelector(".hero button.motion[aria-label]"), "provide a pause button for the hero animation");
   assert(copy(".footer-brand + p") === headline, "repeat the headline in the footer");
   assert(copy("#features .copy p") === "Let your coding agent teach Foil your project’s vocabulary. Dictate naturally and get the technical names right.",
     "preserve the project vocabulary explanation");
@@ -70,11 +82,15 @@ export function checkProductSections(html, assert, stylesheet) {
       `link the ${seconds}-second ${name} demo and its MP4 fallback`);
   }
 
-  function checkPair(picture, id) {
+  function checkPair(picture, id, { decorative = false } = {}) {
     const light = picture?.querySelector("img");
     const dark = picture?.querySelector('source[media="(prefers-color-scheme: dark)"]');
     assert(light?.getAttribute("src") === `assets/appearance/${id}-light.png`, `missing ${id} light capture`);
     assert(dark?.getAttribute("srcset") === `assets/appearance/${id}-dark.png`, `missing ${id} dark capture`);
-    assert(light?.alt.trim() && !light.closest("[hidden], [aria-hidden=true]"), `${id} example needs a visible image and text alternative`);
+    if (decorative) {
+      assert(light?.getAttribute("alt") === "", "use the hero illustration’s shared text alternative for the keyboard");
+    } else {
+      assert(light?.alt.trim() && !light.closest("[hidden], [aria-hidden=true]"), `${id} example needs a visible image and text alternative`);
+    }
   }
 }

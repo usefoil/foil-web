@@ -31,8 +31,8 @@
     <link rel="icon" href="assets/foil-favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/foil-favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/foil-touch.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261231-copy">
-    <script defer src="/landing.js?v=20261231-copy"></script>
+    <link rel="stylesheet" href="styles.css?v=20261231-devices">
+    <script defer src="/landing.js?v=20261231-devices"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
@@ -55,7 +55,7 @@
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Talk to your agents at the speed of thought.</h1>
+          <h1 id="hero-title">Talk to your agents at the <em>speed of thought.</em></h1>
           <p>Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.</p>
           <div class="hero-actions">
             <a class="button primary" href="https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg" data-analytics-event="dmg_click" data-analytics-location="hero">
@@ -68,22 +68,39 @@
             </a>
           </div>
           <div class="compatibility">macOS 14+ <span>·</span> iOS 17+ via TestFlight <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
-          <dl class="samples">
-            <div>
-              <dt>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
-                Agent
-              </dt>
-              <dd>Build a search bar with live results and keyboard shortcuts.</dd>
+        </div>
+        <div class="illustration">
+          <div class="devices" role="img" aria-label="On Mac, Foil dictates “Build a search bar with live results and keyboard shortcuts.” On iPhone, it writes “Invite the first testers and share the new build.” in Notes.">
+            <div class="laptop" aria-hidden="true">
+              <div class="screen">
+                <div class="wallpaper"></div>
+                <div class="mac-bar"><b>Foil</b> &nbsp; File &nbsp; Edit &nbsp; View <span><img src="assets/foil-ink.svg" width="23" height="18" alt=""> 9:41 AM</span></div>
+                <div class="composer">
+                  <div class="chrome"><i></i>Agent</div>
+                  <div class="prompt"><span>›</span><div><span class="dictated">Build a search bar with live results and keyboard shortcuts.</span><i></i></div></div>
+                  <div class="toolbar">＋ &nbsp; <span>Auto</span> <b>↑</b></div>
+                </div>
+                <img class="recorder" src="assets/appearance/ink-dark-recording-panel.png" width="680" height="192" alt="">
+              </div>
             </div>
-            <div>
-              <dt>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3"/><path d="M3 8h18M7 12h10M7 16h6"/></svg>
-                Notes · Launch day
-              </dt>
-              <dd>Invite the first testers and share the new build.</dd>
+            <div class="phone" aria-hidden="true">
+              <div class="status">9:41 <span><svg viewBox="0 0 36 10"><path d="M1 8V7m3 1V5m3 3V3m3 5V1m4 2q4-3 8 0m-6 2q2-1.5 4 0m-2 2v.1M35 5v1"/><rect x="25" y="2" width="8" height="6" rx="1"/></svg></span></div>
+              <div class="notes">‹ Notes <span>•••</span></div>
+              <strong>Launch day</strong>
+              <p><span class="dictated">Invite the first testers and share the new build.</span><i></i></p>
+              <picture class="keyboard">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/ink-dark.png">
+                <img src="assets/appearance/ink-light.png" width="1170" height="720" alt="">
+              </picture>
+              <div class="keyboard-bottom">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>
+              </div>
             </div>
-          </dl>
+          </div>
+          <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
+          </button>
         </div>
         <a class="next-section" href="#iphone" aria-label="See how Foil works on iOS">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
@@ -127,6 +144,11 @@
               Setup guide
             </a>
           </div>
+          <ol class="setup-steps">
+            <li>Install Foil Dictation through TestFlight.</li>
+            <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>
+            <li>Choose Foil Keyboard. Tap the mic to speak and tap again to finish.</li>
+          </ol>
           <p class="requirements">iOS 17+ and Foil for Mac 1.17.0+ on the same Wi-Fi.</p>
         </div>
         <dialog aria-label="Foil for iOS demo">

@@ -22,25 +22,50 @@
 
   const one = (selector) => document.querySelector(selector);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const motion = one(".motion");
+  const motionControls = document.querySelectorAll(".motion");
   const vocabulary = one(".vocabulary");
   const replay = one(".replay");
   const diagramStill = one(".signal source");
   const paused = () => reduce.matches || document.body.classList.contains("paused");
 
+  const devices = one(".devices");
+  const phrases = Array.from(devices.querySelectorAll(".dictated"), (element) => ({
+    element, text: element.textContent, words: element.textContent.split(" ")
+  }));
+  let typing;
+  let devicesVisible = true;
+  function showPhrase(index = 0, count = 3) {
+    const { element, words } = phrases[index];
+    element.textContent = words.slice(0, count).join(" ");
+    typing = count < words.length
+      ? setTimeout(() => showPhrase(index, count + 1), 255)
+      : setTimeout(() => showPhrase((index + 1) % phrases.length), 3600);
+  }
+  function updateTyping() {
+    clearTimeout(typing);
+    for (const { element, text } of phrases) element.textContent = text;
+    if (!paused() && !document.hidden && devicesVisible) typing = setTimeout(showPhrase, 1900);
+  }
+  document.addEventListener("visibilitychange", updateTyping);
+
   function motionState() {
-    motion.hidden = reduce.matches;
+    updateTyping();
     replay.hidden = paused();
     // CSS animation-play-state cannot reach inside an SVG loaded as an image.
     diagramStill.media = paused() ? "all" : "(prefers-reduced-motion: reduce)";
     const label = paused() ? "Play animations" : "Pause animations";
-    motion.title = label;
-    motion.setAttribute("aria-label", label);
+    for (const control of motionControls) {
+      control.hidden = reduce.matches;
+      control.title = label;
+      control.setAttribute("aria-label", label);
+    }
   }
-  motion.addEventListener("click", () => {
-    document.body.classList.toggle("paused");
-    motionState();
-  });
+  for (const control of motionControls) {
+    control.addEventListener("click", () => {
+      document.body.classList.toggle("paused");
+      motionState();
+    });
+  }
   reduce.addEventListener("change", motionState);
   motionState();
 
@@ -53,6 +78,12 @@
   });
 
   if ("IntersectionObserver" in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      devicesVisible = entry.isIntersecting;
+      updateTyping();
+    });
+    visibility.observe(devices);
+
     const reveal = new IntersectionObserver((entries) => {
       entries.forEach(({target, isIntersecting}) => {
         if (!isIntersecting) return;

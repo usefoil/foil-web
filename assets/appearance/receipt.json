@@ -82,6 +82,13 @@
       "height": 558,
       "sha256": "1f89c9151ef9c0d7780c8943f9d86d83476e4be70781dc1a37955301fe43efd7",
       "source": "MenuBarView"
+    },
+    {
+      "file": "assets/appearance/ink-dark-recording-panel.png",
+      "width": 680,
+      "height": 192,
+      "sha256": "9867e0ae309423835e2ee4e5e4bf36a084864661d7b2ffe8d5defd2abc69ccfd",
+      "source": "FloatingStatusView"
     }
   ]
 }

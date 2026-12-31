@@ -138,10 +138,11 @@ assert(
 );
 
 const { artifacts } = JSON.parse(await readFile(join(root, "assets/appearance/receipt.json"), "utf8"));
-// Keep checking the archived finishes alongside the two examples on the homepage.
+// Keep checking the archived finishes alongside the captures on the homepage.
 const appearanceAssets = ["ink", "menu", "brushed", "folded", "chrome"].flatMap((name) =>
   ["light", "dark"].map((mode) => `assets/appearance/${name}-${mode}.png`)
 );
+appearanceAssets.push("assets/appearance/ink-dark-recording-panel.png");
 for (const file of appearanceAssets) {
   const entry = artifacts.find((item) => item.file === file);
   assert(entry, `no capture receipt for ${file}`);
