@@ -1,3 +1,4 @@
+import { description as heroDescription, headline } from "./check-product-sections.mjs";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -89,10 +90,12 @@ for (const page of pages) {
 }
 
 const homepage = await readFile(join(root, "index.html"), "utf8");
-const headline = "Upgrade your iPhone’s speech-to-text using the power of your Mac.";
+const shareTitle = "Foil - Talk to your agents at the speed of thought";
 assert(
-  homepage.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1].trim() === headline,
-  "homepage h1 must use the approved iPhone and Mac headline",
+  homepage.includes(`<meta property="og:description" content="${heroDescription}">`) &&
+    homepage.includes(`<meta name="twitter:description" content="${heroDescription}">`) &&
+    homepage.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1] === heroDescription,
+  "homepage and share descriptions must match the production introduction",
 );
 assert(
   homepage.includes('<meta name="robots" content="max-image-preview:large">'),
@@ -119,9 +122,9 @@ const receipt = JSON.parse(
   await readFile(join(root, "assets/foil-social-card-receipt.json"), "utf8"),
 );
 assert(
-  receipt.text.includes(headline) &&
-    homepage.includes(`<meta property="og:title" content="Foil – ${headline}">`) &&
-    homepage.includes(`<meta name="twitter:title" content="Foil – ${headline}">`),
+  receipt.text.includes(headline) && receipt.text.includes(heroDescription) &&
+    homepage.includes(`<meta property="og:title" content="${shareTitle}">`) &&
+    homepage.includes(`<meta name="twitter:title" content="${shareTitle}">`),
   "social card and share titles must preserve the approved headline",
 );
 assert(
@@ -158,16 +161,18 @@ for (const directory of ["screenshots", "iphone"]) {
 }
 assert(!imageRefs.size, `missing native image receipts for ${[...imageRefs].join(", ")}`);
 
-const film = JSON.parse(await readFile(join(root, "assets/videos/foil-dictation-brain-receipt.json"), "utf8"));
-for (const { file, sha256 } of [...film.sourceAssets, ...film.artifacts]) {
-  const content = await readFile(join(root, file));
-  assert(createHash("sha256").update(content).digest("hex") === sha256, `walkthrough mismatch for ${file}`);
-}
-for (const { file, durationSeconds } of film.artifacts) {
-  if (/\.(mp4|webm)$/.test(file)) {
-    assert(durationSeconds === 12, `iPhone demo must end before the desktop chapter: ${file}`);
+for (const [name, seconds] of [["foil-dictation-brain", 12], ["foil-mac-walkthrough", 27]]) {
+  const film = JSON.parse(await readFile(join(root, `assets/videos/${name}-receipt.json`), "utf8"));
+  for (const { file, sha256 } of [...film.sourceAssets, ...film.artifacts]) {
+    const content = await readFile(join(root, file));
+    assert(createHash("sha256").update(content).digest("hex") === sha256, `walkthrough mismatch for ${file}`);
   }
-  assert(homepage.includes(file), `walkthrough file missing from homepage: ${file}`);
+  for (const { file, durationSeconds } of film.artifacts) {
+    if (/\.(mp4|webm)$/.test(file)) {
+      assert(durationSeconds === seconds, `expected ${seconds}-second demo: ${file}`);
+    }
+    assert(homepage.includes(file), `walkthrough file missing from homepage: ${file}`);
+  }
 }
 assert(receipt.asset === "assets/foil-social-card.png", "receipt must describe the shared social image");
 await checkPng(receipt.asset, receipt.sha256, receipt.pixelWidth, receipt.pixelHeight);

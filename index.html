@@ -3,36 +3,36 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Foil – iPhone dictation powered by your Mac</title>
+    <title>Foil – Mac dictation and the iPhone beta</title>
     <meta
       name="description"
-      content="Connect your iPhone or iPad to powerful Whisper models running locally on your Mac. Foil is free and open source."
+      content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device."
     >
     <meta name="robots" content="max-image-preview:large">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">
     <link rel="canonical" href="https://foil.neonwatty.com/">
-    <meta property="og:title" content="Foil – Upgrade your iPhone’s speech-to-text using the power of your Mac.">
-    <meta property="og:description" content="Connect your iPhone or iPad to powerful Whisper models running locally on your Mac. Foil is free and open source.">
+    <meta property="og:title" content="Foil - Talk to your agents at the speed of thought">
+    <meta property="og:description" content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Foil">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://foil.neonwatty.com/">
-    <meta property="og:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20261231-ink">
+    <meta property="og:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20261231-agents">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Foil Keyboard on an iPhone below the dictated note “My thumbs just filed for early retirement.”">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Foil – Upgrade your iPhone’s speech-to-text using the power of your Mac.">
-    <meta name="twitter:description" content="Connect your iPhone or iPad to powerful Whisper models running locally on your Mac. Foil is free and open source.">
-    <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20261231-ink">
+    <meta name="twitter:title" content="Foil - Talk to your agents at the speed of thought">
+    <meta name="twitter:description" content="Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.">
+    <meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?v=20261231-agents">
     <meta name="twitter:image:alt" content="Foil Keyboard on an iPhone below the dictated note “My thumbs just filed for early retirement.”">
     <link rel="icon" href="assets/foil-favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/foil-favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/foil-touch.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261231-sections">
-    <script defer src="/landing.js?v=20261231-sections"></script>
+    <link rel="stylesheet" href="styles.css?v=20261231-copy">
+    <script defer src="/landing.js?v=20261231-copy"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
     <script defer src="/analytics.js"></script>
@@ -44,7 +44,7 @@
         Foil
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#iphone">iOS</a>
+        <a href="#iphone">iPhone</a>
         <a href="#features">For agents</a>
         <a href="#mac">Mac</a>
         <a href="#faq">FAQ</a>
@@ -55,20 +55,35 @@
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Upgrade your iPhone’s speech-to-text using the power of your Mac.</h1>
-          <p>Connect your iPhone or iPad to powerful Whisper models running locally on your Mac.</p>
-          <strong>Private. Self-hosted. Free forever.</strong>
+          <h1 id="hero-title">Talk to your agents at the speed of thought.</h1>
+          <p>Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.</p>
           <div class="hero-actions">
-            <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>
-              Join the iPhone beta
-            </a>
-            <a class="button secondary" href="https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg" data-analytics-event="dmg_click" data-analytics-location="hero">
+            <a class="button primary" href="https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg" data-analytics-event="dmg_click" data-analytics-location="hero">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M4 16h16l2 4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/></svg>
               Download for Mac
             </a>
+            <a class="button secondary" href="https://testflight.apple.com/join/uraQHmqj">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>
+              Join the iPhone beta
+            </a>
           </div>
-          <div class="compatibility">iOS 17+ via TestFlight <span>·</span> macOS 14+ <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
+          <div class="compatibility">macOS 14+ <span>·</span> iOS 17+ via TestFlight <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
+          <dl class="samples">
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+                Agent
+              </dt>
+              <dd>Build a search bar with live results and keyboard shortcuts.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3"/><path d="M3 8h18M7 12h10M7 16h6"/></svg>
+                Notes · Launch day
+              </dt>
+              <dd>Invite the first testers and share the new build.</dd>
+            </div>
+          </dl>
         </div>
         <a class="next-section" href="#iphone" aria-label="See how Foil works on iOS">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
@@ -78,9 +93,16 @@
       <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
         <div class="wrap phone-story">
           <div class="copy" data-reveal>
-            <span class="eyebrow">Public beta · TestFlight</span>
-            <h2 id="iphone-title">Foil for iOS</h2>
-            <p>Tap the mic on Foil Keyboard and speak into your iPhone or iPad. Your Mac transcribes your words and sends the text back to the app you’re using.</p>
+            <div class="phone-meta">
+              <span class="eyebrow">Public beta · TestFlight</span>
+              <a class="watch" aria-label="Watch iPhone demo 12s" href="assets/videos/foil-dictation-brain.mp4?v=20261231-ios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+                Demo <span>12s</span>
+              </a>
+            </div>
+            <h2 id="iphone-title">Upgrade your iPhone’s <span>speech-to-text</span> using the power of your Mac.</h2>
+            <p>Connect your iPhone or iPad to powerful Whisper models running locally on your Mac.</p>
+            <strong>Private. Self-hosted. Free forever.</strong>
           </div>
           <div class="round-trip" data-reveal>
             <picture class="signal">
@@ -99,13 +121,10 @@
             </picture>
           </figure>
           <div class="phone-actions">
+            <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">Join the iPhone beta</a>
             <a class="button phone-guide" href="/docs/iphone/" aria-label="Setup guide for iPhone">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
               Setup guide
-            </a>
-            <a class="watch" href="assets/videos/foil-dictation-brain.mp4?v=20261231-ios">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
-              Watch iPhone demo <span>12s</span>
             </a>
           </div>
           <p class="requirements">iOS 17+ and Foil for Mac 1.17.0+ on the same Wi-Fi.</p>
@@ -123,8 +142,14 @@
         <div class="wrap spread">
           <div class="copy" data-reveal>
             <h2 id="features-title">Your agent knows your codebase. <em>Now Foil can, too.</em></h2>
-            <p>Your coding agent can suggest corrections for project names and technical terms. You choose which ones to approve in Foil on your Mac.</p>
-            <a class="agent-guide" href="https://github.com/usefoil/foil/blob/main/docs/agent-access.md">Set up Agent Access <span aria-hidden="true">↗</span></a>
+            <p>Let your coding agent teach Foil your project’s vocabulary. Dictate naturally and get the technical names right.</p>
+            <div class="agent-actions">
+              <a class="watch" href="assets/videos/foil-mac-walkthrough.mp4?v=20261231-copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+                Watch the demo <span>27s</span>
+              </a>
+              <a class="agent-guide" href="https://github.com/usefoil/foil/blob/main/docs/agent-access.md">Set up Agent Access <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <div class="vocabulary" data-reveal>
             <table aria-label="Examples of configured vocabulary corrections">
@@ -142,6 +167,13 @@
             </button>
           </div>
         </div>
+        <dialog aria-label="Foil walkthrough">
+          <button type="button" aria-label="Close demo">Close ×</button>
+          <video controls muted playsinline preload="none" poster="assets/videos/foil-mac-walkthrough-poster.png?v=20261231-copy" width="1600" height="900" aria-label="Silent Mac walkthrough of dictation, model providers, cleanup by app, history and insights.">
+            <source src="assets/videos/foil-mac-walkthrough.webm?v=20261231-copy" type="video/webm">
+            <source src="assets/videos/foil-mac-walkthrough.mp4?v=20261231-copy" type="video/mp4">
+          </video>
+        </dialog>
       </section>
 
       <section id="mac" class="mac" aria-labelledby="mac-title">
@@ -192,8 +224,7 @@ brew install --cask foil</code></pre>
           </details>
           <details>
             <summary>What if my text doesn’t appear?</summary>
-            <p>On iPhone, tap the intended text field, then tap <strong>Insert latest</strong> if it appears on Foil Keyboard.</p>
-            <p>On Mac, check Accessibility permissions. If an app blocks automatic paste, use History or paste from your clipboard. <a href="https://github.com/usefoil/foil/issues?q=is%3Aissue+bridge" data-analytics-event="bridge_interest_click" data-analytics-location="reliability_note">Follow paste reliability work</a>.</p>
+            <p>Check Accessibility permissions on Mac. If an app blocks automatic paste, use History or paste from your clipboard. <a href="https://github.com/usefoil/foil/issues?q=is%3Aissue+bridge" data-analytics-event="bridge_interest_click" data-analytics-location="reliability_note">Follow paste reliability work</a>.</p>
           </details>
         </div>
       </section>
@@ -205,10 +236,10 @@ brew install --cask foil</code></pre>
           <img src="assets/foil-ink.svg" alt="" width="32" height="25">
           <span>Foil</span>
         </a>
-        <p>Private. Self-hosted. Free forever.</p>
+        <p>Talk to your agents at the speed of thought.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#iphone">iOS</a>
+        <a href="#iphone">iPhone</a>
         <a href="#features">For agents</a>
         <a href="#mac">Mac</a>
         <a href="/docs/iphone/">iPhone setup</a>

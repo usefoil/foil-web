@@ -54,8 +54,7 @@ assert(homepage.includes(`href="${release.releaseRepo}/releases"`), "homepage mu
 assert(homepage.includes(`href="${checksumUrl}"`), "homepage must link checksum asset");
 const hero = homepage.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
 assert(hero.includes(`href="${dmgUrl}"`) && /Download for Mac\s*<\/a>/.test(hero), "hero must download the verified release DMG");
-assert(hero.includes("Connect your iPhone or iPad to powerful Whisper models running locally on your Mac."), "hero must explain local transcription on Mac for iPhone and iPad");
-assert(hero.includes("Private. Self-hosted. Free forever."), "hero must include the approved privacy and pricing message");
+assert(hero.indexOf(dmgUrl) < hero.indexOf("https://testflight.apple.com/"), "show the Mac download first");
 assert(homepage.includes('data-analytics-event="install_click"'), "homepage must track Homebrew install intent");
 assert(homepage.includes('data-analytics-event="dmg_click"'), "homepage must track DMG intent");
 assert(privacy.includes("Foil downloads are hosted on GitHub Releases"), "privacy page must disclose GitHub Releases downloads");

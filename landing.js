@@ -64,19 +64,21 @@
     document.querySelectorAll("[data-reveal]").forEach((section) => reveal.observe(section));
   }
 
-  const dialog = one("dialog");
-  const video = one("video");
-  one("dialog button").addEventListener("click", () => dialog.close());
-  one(".watch").addEventListener("click", (event) => {
-    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    dialog.showModal();
-    video.play().catch(() => { /* Playback is also available via native controls. */ });
-  });
-  dialog.addEventListener("close", () => video.pause());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  for (const link of document.querySelectorAll(".watch")) {
+    const dialog = link.closest("section").querySelector("dialog");
+    const video = dialog.querySelector("video");
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    link.addEventListener("click", (event) => {
+      if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => { /* Playback is also available via native controls. */ });
+    });
+    dialog.addEventListener("close", () => video.pause());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
 
   function openAnswer() {
     const answer = document.getElementById(location.hash.slice(1));

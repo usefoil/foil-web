@@ -19,7 +19,7 @@ const requiredEvents = [
 ];
 const macDownload = "https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg";
 const requiredPages = [
-  { path: "/", content: "Upgrade your iPhone’s speech-to-text using the power of your Mac." },
+  { path: "/", content: "Talk to your agents at the speed of thought." },
   { path: "/docs/iphone/", content: "Connect your iPhone" },
   { path: "/privacy/", content: "Foil privacy notes" },
   { path: "/blog/", content: "Mac dictation notes" },
@@ -59,6 +59,7 @@ await checkRobots();
 await checkSitemap();
 await checkRequiredAssets([
   "/assets/videos/foil-dictation-brain-receipt.json",
+  "/assets/videos/foil-mac-walkthrough-receipt.json",
   "/assets/screenshots/receipt.json",
   "/assets/iphone/receipt.json",
   "/assets/appearance/receipt.json"

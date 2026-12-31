@@ -1,9 +1,18 @@
 import { JSDOM } from "jsdom";
 
+export const headline = "Talk to your agents at the speed of thought.";
+export const description = "Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.";
+
 // Check the initial HTML so the product examples also work without JavaScript.
 export function checkProductSections(html, assert, stylesheet) {
   const { window } = new JSDOM(html);
   const page = window.document;
+  const copy = (selector) => page.querySelector(selector)?.textContent.trim().replace(/\s+/g, " ");
+  assert(copy(".hero h1") === headline && copy(".hero-copy p") === description, "preserve the production headline and introduction");
+  assert(copy(".footer-brand + p") === headline, "repeat the headline in the footer");
+  assert(copy("#features .copy p") === "Let your coding agent teach Foil your project’s vocabulary. Dictate naturally and get the technical names right.",
+    "preserve the project vocabulary explanation");
+
   const sections = [...page.querySelectorAll("main > section")];
   const order = sections.map((section) => section.matches(".hero") ? "hero" : section.id);
   assert(order.join(",") === "hero,iphone,features,mac,faq", "show the intro, iOS, Agent Access, Mac and FAQ in order");
@@ -26,7 +35,11 @@ export function checkProductSections(html, assert, stylesheet) {
   checkPair(page.querySelector("#mac picture.menu-preview"), "menu");
 
   const phone = page.querySelector("#iphone");
-  assert(phone?.querySelector("h2")?.textContent.includes("iOS"), "identify the iOS app");
+  assert(copy("#iphone h2") === "Upgrade your iPhone’s speech-to-text using the power of your Mac.",
+    "keep the iPhone headline in the iOS section");
+  assert(copy("#iphone .copy p") === "Connect your iPhone or iPad to powerful Whisper models running locally on your Mac."
+    && copy("#iphone .copy strong") === "Private. Self-hosted. Free forever.", "include the iOS subtitle and privacy message");
+  assert(phone?.querySelector('a[href="https://testflight.apple.com/join/uraQHmqj"]'), "include the beta invitation in the iOS section");
   assert(!phone?.querySelector(".menu-preview"), "keep the Mac menu in the Mac section");
   checkPair(phone?.querySelector(".dictation-example picture"), "ink");
   const diagram = phone?.querySelector("picture.signal");
@@ -40,17 +53,22 @@ export function checkProductSections(html, assert, stylesheet) {
     "provide the still diagram for reduced motion and script-free browsing");
   assert(phone?.querySelector("button.motion[aria-label]"), "provide a pause button for the diagram");
   assert(phone?.querySelector('a[href="/docs/iphone/"]'), "include the iPhone setup guide");
-  const demo = phone?.querySelector("a.watch");
-  const video = phone?.querySelector("dialog video");
-  const path = "assets/videos/foil-dictation-brain";
-  assert(video?.getAttribute("poster")?.split("?")[0] === `${path}-poster.png`, "missing iPhone demo poster");
-  for (const format of ["mp4", "webm"]) {
-    const source = video?.querySelector(`source[type="video/${format}"]`);
-    assert(source?.getAttribute("src")?.split("?")[0] === `${path}.${format}`, `missing iPhone demo ${format}`);
+  checkDemo(phone, "foil-dictation-brain", 12);
+  checkDemo(page.querySelector("#features"), "foil-mac-walkthrough", 27);
+
+  function checkDemo(section, name, seconds) {
+    const demo = section?.querySelector("a.watch");
+    const video = section?.querySelector("dialog video");
+    const path = `assets/videos/${name}`;
+    assert(video?.getAttribute("poster")?.split("?")[0] === `${path}-poster.png`, `missing ${name} poster`);
+    for (const format of ["mp4", "webm"]) {
+      const source = video?.querySelector(`source[type="video/${format}"]`);
+      assert(source?.getAttribute("src")?.split("?")[0] === `${path}.${format}`, `missing ${name} ${format}`);
+    }
+    const fallback = video?.querySelector('source[type="video/mp4"]');
+    assert(demo?.textContent.includes(`${seconds}s`) && demo.getAttribute("href") === fallback?.getAttribute("src"),
+      `link the ${seconds}-second ${name} demo and its MP4 fallback`);
   }
-  const fallback = video?.querySelector('source[type="video/mp4"]');
-  assert(demo?.textContent.includes("iPhone") && demo.textContent.includes("12s")
-    && demo.getAttribute("href") === fallback?.getAttribute("src"), "link the 12-second iPhone demo and MP4 fallback");
 
   function checkPair(picture, id) {
     const light = picture?.querySelector("img");

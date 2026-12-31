@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "captureType": "mac-walkthrough-rendered-from-verified-appshots",
+  "sourceReceipts": [
+    "assets/screenshots/receipt.json",
+    "assets/appearance/receipt.json",
+    "marketing/hero-animation/assets/receipt.json"
+  ],
+  "generator": {
+    "tools": [
+      "Playwright Core 1.66.1",
+      "Chrome 159.0.8154.113",
+      "ffmpeg"
+    ],
+    "renderSettings": {
+      "fps": 30,
+      "width": 1600,
+      "height": 900,
+      "posterSeconds": 3.4,
+      "mp4CRF": 18,
+      "webmCRF": 24
+    }
+  },
+  "asset": "foil-mac-walkthrough",
+  "sourceComposition": "marketing/mac-walkthrough/index.html",
+  "sourceAssets": [
+    {
+      "file": "marketing/mac-walkthrough/index.html",
+      "sha256": "589359145f7d2dfa9867370bbbf24a576fed543a6cc0bf66d37e2b77760c42a2"
+    },
+    {
+      "file": "marketing/mac-walkthrough/render.mjs",
+      "sha256": "a2e38bd36d64eddeb60cd1cd86c498f5bed3603e0c5c334ffac6059eea645961"
+    },
+    {
+      "file": "assets/screenshots/receipt.json",
+      "sha256": "9b3d8ee76e7ef6ea868dddd83f854832762c5cb691a5f1db450a486c9abe4e0d"
+    },
+    {
+      "file": "assets/appearance/receipt.json",
+      "sha256": "2302e210165f8d483048cb4ca33d81db011bcb6cace72004ac080a53459ec5af"
+    },
+    {
+      "file": "marketing/hero-animation/assets/receipt.json",
+      "sha256": "8a00e983eb5fa06bacd68109a49f04c26ddfb71d7ddfb444f255582c605d4613"
+    },
+    {
+      "file": "assets/foil-ink.svg",
+      "sha256": "ef0d280373267d26fa4be784e3de5d3d013dbd3b81e9fb38796e418c35382629"
+    },
+    {
+      "file": "marketing/hero-animation/assets/mac/ink-dark-recording-panel.png",
+      "sha256": "9867e0ae309423835e2ee4e5e4bf36a084864661d7b2ffe8d5defd2abc69ccfd"
+    },
+    {
+      "file": "marketing/hero-animation/assets/mac/ink-dark-processing-panel.png",
+      "sha256": "29a7c989775097a77ff5ec770cd50bab52650f2695ae429644c0ac600cda79c6"
+    },
+    {
+      "file": "assets/appearance/menu-light.png",
+      "sha256": "4ce0d53068735128b945f621866ad171a86b1337b9c3c84a1a2f2325970f6582"
+    },
+    {
+      "file": "assets/screenshots/foil-app-transcription-provider.png",
+      "sha256": "9614e3de35aa6171d439261de551bcec0888d1087125afb8430ce655d06e993a"
+    },
+    {
+      "file": "assets/screenshots/foil-app-home.png",
+      "sha256": "533490fd6d256952ca9ec9279d5f5765472f41e721c74e4b82050fe340144c4e"
+    }
+  ],
+  "concept": {
+    "title": "Foil for Mac",
+    "notes": "The five production chapters and text use current Ink captures of the Mac status panels, menu, Transcription and Home. The example outputs, action labels and waveform illustrate features and contain no real usage data."
+  },
+  "artifacts": [
+    {
+      "file": "assets/videos/foil-mac-walkthrough-poster.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 900,
+      "byteCount": 98094,
+      "sha256": "bbe596b2b361a4ee1f664bdac3e4ac4d9c83095f62ed06a0b6467c1a481db422"
+    },
+    {
+      "file": "assets/videos/foil-mac-walkthrough.mp4",
+      "pixelWidth": 1600,
+      "pixelHeight": 900,
+      "byteCount": 997178,
+      "sha256": "b35bc501503ab8008076709cf5e1418b9bf25757c0c15b078f35c480de4e721e",
+      "durationSeconds": 27,
+      "codec": "h264",
+      "frameRate": "30/1"
+    },
+    {
+      "file": "assets/videos/foil-mac-walkthrough.webm",
+      "pixelWidth": 1600,
+      "pixelHeight": 900,
+      "byteCount": 1714659,
+      "sha256": "7f17431535a4c2daea870e740e4c673b29fb722ca2f94667d2e683500c8467c8",
+      "durationSeconds": 27,
+      "codec": "vp9",
+      "frameRate": "30/1"
+    }
+  ]
+}
