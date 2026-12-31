@@ -463,10 +463,6 @@ html:has(> .landing:not(.ready)) {
   }
 }
 
-.landing .symbols {
-  position: absolute;
-}
-
 .landing .site-header,
 .landing .site-footer,
 .landing .wrap {
@@ -655,13 +651,27 @@ html:has(> .landing:not(.ready)) {
   text-underline-offset: 0.2em;
 }
 
-.landing .illustration {
+.landing .round-trip {
+  position: relative;
+}
+
+/* Position the native keyboard within the phone in the 486 × 262 diagram. */
+.landing .round-trip picture {
+  position: absolute;
+  left: calc(100% * 12 / 486);
+  top: calc(100% * 157 / 262);
+  width: calc(100% * 96 / 486);
+  overflow: hidden;
+  border-radius: 7% / 11%;
+}
+
+.landing :is(.round-trip, .finish, .menu-preview) img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* Static keyboard studies. Only the apps offer theme selection. */
+/* The four examples follow system appearance without a website theme picker. */
 .landing .themes {
   padding-block: clamp(28px, 4vw, 52px);
   border-top: 1px solid;
@@ -674,10 +684,6 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing .finishes {
-  --dial:
-    repeating-radial-gradient(circle, #fff2 0 0.4px, #0001 0.7px 1px, transparent 1.1px 2px),
-    conic-gradient(from 16deg, #8d8e93, #f3f4f5 9%, #b5b6be 18%, #fff 22%, #85878f 30%, #d3d5da 36%, #fff 45%, #b0b1b6 53%, #eee 61%, #fff 68%, #888a93 77%, #ddd 87%, #fff 93%, #8d8e93);
-
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.6vw, 24px);
@@ -696,80 +702,16 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing .finish {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8%;
-  height: clamp(94px, 12vw, 140px);
-  border: 1px solid var(--edge);
-  border-radius: 13px;
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(8px, 1.2vw, 14px);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
 }
 
-.landing .finish svg {
-  width: min(16%, 38px);
-  border: 1px solid;
-  border-radius: 50%;
-}
-
-.landing .finish .mic {
-  width: min(30%, 72px);
-  border: 0;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-@media (prefers-contrast: no-preference) and (forced-colors: none) {
-  .landing [data-finish="brushed"] {
-    --metal: linear-gradient(108deg, #acadb2, #e1e2e4 26%, #f1f1f3 39%, #c4c5c9 71%, #e8e9eb);
-
-    color: #0c0d10;
-    background: repeating-linear-gradient(0deg, #fff2 0 0.4px, #0001 0.55px 0.8px, transparent 1.1px 2px), var(--metal);
-    border-color: #7d7d82;
-  }
-
-  .landing [data-finish="brushed"] .mic {
-    background: linear-gradient(#292930, #070708);
-    color: white;
-    box-shadow: inset 0 1px #343438, 0 0 0 3px #e3e4e6, 0 0 0 4px #66676e, 0 3px 6px 2px #0002;
-  }
-
-  .landing [data-finish="folded"] {
-    --facets: conic-gradient(from 229deg at 70% 49%, #edeef0, #bcbec4 36deg, #e0e0e1 36.5deg, #f5f5f7 110deg, #bcbec4 111deg, #f7f7fa 183deg, #d2d2d9 184deg, #f5f6fa 242deg, #fafafa 243deg, #e1e1e6 300deg, #b8bac0 301deg, #edeef0);
-
-    background:
-      linear-gradient(126deg, #ffffff32, transparent 22%, #0001 22.25%, transparent 53%, #fff2 53.2%, transparent 76%, #08091021 76.4%, transparent),
-      linear-gradient(33deg, #fff1, transparent 21%, #0001 21.3%, transparent 72%, #fff1 72.3%, transparent),
-      var(--facets);
-  }
-
-  .landing [data-finish="folded"] .mic {
-    background: linear-gradient(#08080a, #08080a) padding-box, var(--dial) border-box;
-    color: white;
-    border: 4px solid transparent;
-    box-shadow: inset 0 0 0 1px #000, 0 0 0 1px #555, 0 5px 12px #0003;
-  }
-
-  .landing [data-finish="chrome"] {
-    background: linear-gradient(128deg, #2b2b30, #101013 53%, #060607);
-    color: #fafafa;
-    border-color: #68686c;
-  }
-
-  .landing [data-finish="chrome"] .mic {
-    background: var(--dial);
-    color: #060607;
-    box-shadow: inset 0 0 0 1px #fff9, 0 0 0 3px #09090a, 0 0 0 4px #8c8c90, 0 4px 12px #0004;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .landing [data-finish="brushed"] {
-      --metal: linear-gradient(108deg, #8c8f95, #c7c9cc 26%, #e9e9eb 39%, #a4a6ac 71%, #ccced3);
-    }
-
-    .landing [data-finish="folded"] {
-      --facets: conic-gradient(from 229deg at 70% 49%, #111217, #43444a 36deg, #121215 36.5deg, #08090a 110deg, #42434b 111deg, #16171c 183deg, #35363a 184deg, #0e0f13 242deg, #030406 243deg, #24252b 300deg, #4b4c52 301deg, #111217);
-    }
-  }
+.landing .menu-preview {
+  width: min(100%, 352px);
+  justify-self: center;
 }
 
 .landing .motion {
@@ -804,7 +746,7 @@ html:has(> .landing:not(.ready)) {
   grid-template-columns: 44% minmax(0, 1fr);
 }
 
-.landing .examples {
+.landing .mac {
   background: var(--surface);
   border-block: 1px solid var(--line);
 }
@@ -984,6 +926,10 @@ html:has(> .landing:not(.ready)) {
   font-size: 0.95rem;
 }
 
+.landing .phone-band {
+  border-top: 1px solid var(--line);
+}
+
 .landing .questions {
   align-items: start;
   border-top: 1px solid var(--line);
@@ -1030,6 +976,10 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing .faq-list img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 18px;
   width: 100%;
   height: auto;
 }
@@ -1170,7 +1120,8 @@ html:has(> .landing:not(.ready)) {
     font-size: clamp(1.8125rem, 7.15vw, 2.75rem);
   }
 
-  .landing .illustration {
+  .landing .round-trip {
+    width: 100%;
     max-width: 440px;
     margin-inline: auto;
   }
@@ -1178,10 +1129,6 @@ html:has(> .landing:not(.ready)) {
   .landing .finishes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 12px;
-  }
-
-  .landing .finish {
-    height: clamp(80px, 23vw, 130px);
   }
 
   .landing .phone-actions .button {

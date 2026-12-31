@@ -1,6 +1,8 @@
-import { readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { appearanceAssets } from "./check-theme-gallery.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const pages = [
@@ -88,8 +90,9 @@ for (const page of pages) {
 }
 
 const homepage = await readFile(join(root, "index.html"), "utf8");
+const headline = "Upgrade your iPhone’s speech-to-text using the power of your Mac.";
 assert(
-  /<h1\b[^>]*>\s*Upgrade your iPhone’s speech-to-text using the power of your Mac\.\s*<\/h1>/.test(homepage),
+  homepage.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1].trim() === headline,
   "homepage h1 must use the approved iPhone and Mac headline",
 );
 assert(
@@ -97,8 +100,9 @@ assert(
   "homepage must allow large image previews",
 );
 assert(
-  homepage.includes("https://foil.neonwatty.com/assets/foil-social-card.png"),
-  "homepage must use the dedicated social card",
+  homepage.includes('<meta property="og:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?') &&
+    homepage.includes('<meta name="twitter:image" content="https://foil.neonwatty.com/assets/foil-social-card.png?'),
+  "share previews must use the versioned social card",
 );
 for (const name of [
   "twitter:title",
@@ -116,10 +120,10 @@ const receipt = JSON.parse(
   await readFile(join(root, "assets/foil-social-card-receipt.json"), "utf8"),
 );
 assert(
-  receipt.text.includes(
-    "Talk to your agents at the speed of thought.",
-  ),
-  "social card receipt must preserve the approved headline",
+  receipt.text.includes(headline) &&
+    homepage.includes(`<meta property="og:title" content="Foil – ${headline}">`) &&
+    homepage.includes(`<meta name="twitter:title" content="Foil – ${headline}">`),
+  "social card and share titles must preserve the approved headline",
 );
 assert(
   homepage.includes(
@@ -131,10 +135,19 @@ assert(
   "homepage social dimensions must match the asset receipt",
 );
 
-try {
-  await stat(join(root, receipt.asset));
-} catch {
-  failures.push(`missing social card asset: ${receipt.asset}`);
+const { artifacts } = JSON.parse(await readFile(join(root, "assets/appearance/receipt.json"), "utf8"));
+for (const file of appearanceAssets) {
+  const entry = artifacts.find((item) => item.file === file);
+  assert(entry, `no capture receipt for ${file}`);
+  if (entry) await checkPng(file, entry.sha256, entry.width, entry.height);
+}
+assert(receipt.asset === "assets/foil-social-card.png", "receipt must describe the shared social image");
+await checkPng(receipt.asset, receipt.sha256, receipt.pixelWidth, receipt.pixelHeight);
+
+async function checkPng(file, sha256, width, height) {
+  const bytes = await readFile(join(root, file));
+  assert(createHash("sha256").update(bytes).digest("hex") === sha256, `unexpected image contents for ${file}`);
+  assert(bytes.readUInt32BE(16) === width && bytes.readUInt32BE(20) === height, `unexpected dimensions for ${file}`);
 }
 
 if (failures.length) {

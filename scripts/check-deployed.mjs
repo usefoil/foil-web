@@ -53,9 +53,9 @@ for (const page of requiredPages) {
   } else if (page.path === "/docs/iphone/") {
     assert(body.includes(`href="${macDownload}"`), "iPhone setup guide must link to the current Mac download");
   }
-  checkPageMetadata(page.path, body, url.href);
+  const image = checkPageMetadata(page.path, body, url.href);
   collectAnalyticsEvents(body);
-  await checkLocalReferences(page.path, body);
+  await checkLocalReferences(page.path, body, image);
   pageBodies.push(body);
 }
 
@@ -63,7 +63,7 @@ await checkRobots();
 await checkSitemap();
 await checkRequiredAssets([
   "/assets/videos/foil-dictation-brain-receipt.json",
-  "/assets/iphone/foil-signals-still.svg"
+  "/assets/appearance/receipt.json"
 ]);
 checkLaunchSurface(pageBodies.join("\n"));
 
@@ -114,6 +114,7 @@ async function checkRequiredAssets(paths) {
   for (const path of paths) {
     const target = new URL(path, `${smokeUrl}/`);
     const response = await fetch(target, { redirect: "follow" });
+    await response.body?.cancel();
     assert(response.ok, `${target.href} returned HTTP ${response.status}`);
   }
 }
@@ -136,6 +137,7 @@ function checkPageMetadata(path, body, href) {
   if (ogImage) {
     assert(ogImage.startsWith(`${expectedCanonical}/assets/`), `${href} og:image must use an absolute asset URL`);
   }
+  return ogImage?.startsWith(`${expectedCanonical}/assets/`) ? ogImage.slice(expectedCanonical.length) : null;
 }
 
 function collectAnalyticsEvents(body) {
@@ -144,11 +146,14 @@ function collectAnalyticsEvents(body) {
   }
 }
 
-async function checkLocalReferences(pagePath, body) {
+async function checkLocalReferences(pagePath, body, image) {
   const pageUrl = new URL(pagePath, `${smokeUrl}/`);
 
-  for (const [, rawValue] of body.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-    const value = rawValue.split("#")[0].split("?")[0];
+  // Keep the cache key and verify the page's social image on this deployment too.
+  const references = [...body.matchAll(/\b(?:href|src|srcset|poster)="([^"]+)"/g)].map((match) => match[1]);
+  if (image) references.push(image);
+  for (const rawValue of references) {
+    const value = rawValue.split("#")[0];
 
     if (!value || value === "/" || /^(https?:|mailto:|tel:)/.test(value)) {
       continue;
@@ -160,13 +165,14 @@ async function checkLocalReferences(pagePath, body) {
       continue;
     }
 
-    const assetPath = `${target.pathname}${target.pathname.endsWith("/") ? "" : ""}`;
+    const assetPath = target.pathname + target.search;
     if (fetchedAssets.has(assetPath)) {
       continue;
     }
 
     fetchedAssets.add(assetPath);
     const response = await fetch(target, { redirect: "follow" });
+    await response.body?.cancel();
     assert(response.ok, `${pageUrl.href} references ${rawValue}, but ${target.href} returned HTTP ${response.status}`);
   }
 }

@@ -119,7 +119,7 @@ console.log(`Launch check passed for ${htmlFiles.length} pages and ${requiredEve
 
 async function checkLocalReferences(relativePath, html) {
   const baseDir = dirname(join(dist, relativePath));
-  const attributes = html.matchAll(/\b(?:href|src)="([^"]+)"/g);
+  const attributes = html.matchAll(/\b(?:href|src|srcset|poster)="([^"]+)"/g);
 
   for (const [, rawValue] of attributes) {
     const value = rawValue.split("#")[0].split("?")[0];
