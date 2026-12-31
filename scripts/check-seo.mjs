@@ -172,7 +172,8 @@ for (const [name, seconds] of [["foil-dictation-brain", 12], ["foil-mac-walkthro
     if (/\.(mp4|webm)$/.test(file)) {
       assert(durationSeconds === seconds, `expected ${seconds}-second demo: ${file}`);
     }
-    assert(homepage.includes(file), `walkthrough file missing from homepage: ${file}`);
+    // The iPhone film stays in the source archive. Only the Mac walkthrough ships.
+    assert(homepage.includes(file) === (name === "foil-mac-walkthrough"), `unexpected homepage video reference state for ${file}`);
   }
 }
 assert(receipt.asset === "assets/foil-social-card.png", "receipt must describe the shared social image");

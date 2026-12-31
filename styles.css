@@ -710,7 +710,7 @@ html:has(> .landing.paused) {
   text-underline-offset: 0.2em;
 }
 
-.landing :is(.dictation-example, .menu-preview) img {
+.landing .menu-preview img {
   display: block;
   width: 100%;
   height: auto;
@@ -987,10 +987,7 @@ html:has(> .landing.paused) {
 
 .landing .round-trip {
   position: relative;
-  grid-area: diagram;
   width: 100%;
-  max-width: 560px;
-  place-self: center;
 }
 
 /* Align the motion control with the space between the two device labels. */
@@ -1046,24 +1043,26 @@ html:has(> .landing.paused) {
 
 .landing .phone-story {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 44% minmax(0, 1fr);
   grid-template-areas:
-    "intro diagram"
-    "keyboard steps"
-    "actions requirements";
-  gap: 20px 6%;
-  align-items: center;
+    "intro connection"
+    "actions connection";
+  gap: 28px 8%;
 }
 
 .landing .phone-story .copy {
   grid-area: intro;
+  align-self: end;
 }
 
-.landing .phone-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.landing .phone-story h2 {
+  margin-top: 16px;
+  font-size: clamp(1.875rem, 3.7vw, 3.125rem);
+}
+
+.landing .connection {
+  grid-area: connection;
+  align-self: center;
 }
 
 .landing .phone-story h2 span {
@@ -1076,7 +1075,7 @@ html:has(> .landing.paused) {
 
 .landing .phone-actions {
   grid-area: actions;
-  align-items: center;
+  align-self: start;
   gap: 8px 20px;
   margin: 0;
 }
@@ -1242,10 +1241,9 @@ html:has(> .landing.paused) {
 }
 
 .landing .setup-steps {
-  grid-area: steps;
   counter-reset: step;
   list-style: none;
-  margin: 0;
+  margin: 20px 0 0;
   padding: 0;
   font-size: clamp(1rem, 1.45vw, 1.25rem);
   letter-spacing: -0.02em;
@@ -1266,42 +1264,9 @@ html:has(> .landing.paused) {
 }
 
 .landing .requirements {
-  grid-area: requirements;
-  margin: 0;
+  margin: 8px 0 0;
   font-size: 0.8125rem;
   color: var(--muted);
-}
-
-.landing .dictation-example {
-  grid-area: keyboard;
-  width: min(100%, clamp(320px, 43svh, 420px));
-  margin: 0;
-  place-self: center start;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-}
-
-.landing .dictation-example figcaption {
-  margin: 0;
-  padding: 14px 6%;
-  font-weight: 600;
-  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-  text-wrap: balance;
-  border-bottom: 1px solid var(--line);
-}
-
-.landing .dictation-example figcaption::after {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -0.12em;
-  background: var(--ink);
 }
 
 .landing .questions {
@@ -1447,22 +1412,6 @@ html:has(> .landing.paused) {
   }
 }
 
-/* Leave both product examples in view on shorter laptop screens. */
-@media (min-width: 736px) and (max-height: 800px) {
-  .landing .phone-story {
-    padding-block: 16px;
-    row-gap: 12px;
-  }
-
-  .landing .phone-story h2 {
-    font-size: clamp(1.625rem, 3.4vw, 2.25rem);
-  }
-
-  .landing .setup-steps li {
-    padding-block: 0.8em;
-  }
-}
-
 @media (max-width: 960px) {
   .landing .button {
     padding-inline: 0.8em;
@@ -1542,6 +1491,25 @@ html:has(> .landing.paused) {
   }
 }
 
+/* On compact screens the setup instructions live in the linked guide. */
+@media (max-width: 735px), (max-height: 520px) {
+  .landing .setup-steps {
+    display: none;
+  }
+}
+
+@media (max-height: 580px) {
+  .landing .phone-band .phone-story {
+    padding-block: 10px;
+    row-gap: 14px;
+  }
+
+  .landing .phone-story h2 {
+    margin-top: 8px;
+    font-size: 1.625rem;
+  }
+}
+
 @media (max-width: 735px) {
   .landing .site-header {
     position: sticky;
@@ -1575,34 +1543,30 @@ html:has(> .landing.paused) {
     width: calc(100% - 2 * var(--gutter));
   }
 
-  /* The linked setup guide covers these steps on compact screens. */
-  .landing .setup-steps {
-    display: none;
-  }
-
   .landing .phone-story {
-    grid-template-areas: "intro" "diagram" "keyboard" "actions" "requirements";
-    gap: clamp(10px, 1.45svh, 16px);
-    padding-block: 10px;
+    grid-template-areas: "intro" "diagram" "actions" "requirements";
+    row-gap: clamp(18px, 3.5svh, 36px);
+    text-align: center;
   }
 
   .landing .phone-story h2 {
-    font-size: clamp(1.375rem, 6.2vw, 1.875rem);
+    font-size: clamp(1.625rem, 8vw, 2.5rem);
+    margin-top: 12px;
   }
 
   .landing .phone-story .copy p {
-    margin-top: 8px;
-  }
-
-  .landing .round-trip,
-  .landing .dictation-example {
-    width: 100%;
-    max-width: clamp(300px, 41svh, 420px);
     margin-inline: auto;
+    text-wrap: balance;
   }
 
-  .landing .dictation-example figcaption {
-    padding-block: clamp(12px, 2svh, 22px);
+  .landing .connection {
+    display: contents;
+  }
+
+  .landing .round-trip {
+    grid-area: diagram;
+    max-width: 460px;
+    margin-inline: auto;
   }
 
   .landing .phone-actions {
@@ -1611,7 +1575,8 @@ html:has(> .landing.paused) {
   }
 
   .landing .requirements {
-    text-align: center;
+    grid-area: requirements;
+    margin-top: -8px;
     text-wrap: balance;
   }
 
@@ -1649,37 +1614,6 @@ html:has(> .landing.paused) {
 
   .landing .compatibility {
     font-size: 0.75rem;
-  }
-}
-
-/* Keep the diagram and keyboard together when mobile browser controls take up space. */
-@media (max-width: 735px) and (max-height: 800px) {
-  .landing .phone-story {
-    padding-block: 6px;
-    gap: 8px;
-  }
-
-  .landing .phone-meta .eyebrow {
-    font-size: 0.6875rem;
-  }
-
-  .landing .phone-story h2 {
-    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
-  }
-
-  .landing .phone-story .copy p {
-    margin-top: 6px;
-    font-size: 0.9375rem;
-  }
-
-  .landing .round-trip,
-  .landing .dictation-example {
-    max-width: clamp(260px, 39svh, 320px);
-  }
-
-  .landing .dictation-example figcaption {
-    padding-block: 8px;
-    font-size: 1rem;
   }
 }
 

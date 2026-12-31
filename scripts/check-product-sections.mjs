@@ -53,7 +53,10 @@ export function checkProductSections(html, assert, stylesheet) {
     && copy("#iphone .copy strong") === "Private. Self-hosted. Free forever.", "include the iOS subtitle and privacy message");
   assert(phone?.querySelector('a[href="https://testflight.apple.com/join/uraQHmqj"]'), "include the beta invitation in the iOS section");
   assert(!phone?.querySelector(".menu-preview"), "keep the Mac menu in the Mac section");
-  checkPair(phone?.querySelector(".dictation-example picture"), "ink");
+  assert(!phone?.querySelector('.dictation-example, .watch, dialog, video, a[href*=".mp4"], a[href*=".webm"]'),
+    "keep the iOS section free of a separate keyboard preview or demo");
+  assert(phone?.querySelectorAll("img").length === 1 && phone.querySelectorAll(".setup-steps li").length === 3,
+    "show just the diagram and three setup steps alongside the iOS introduction");
   const diagram = phone?.querySelector("picture.signal");
   assert(page.querySelectorAll(".signal").length === 1 && !page.querySelector('img[src*="/dictation.svg"]'),
     "show a single phone-to-Mac diagram");
@@ -65,7 +68,6 @@ export function checkProductSections(html, assert, stylesheet) {
     "provide the still diagram for reduced motion and script-free browsing");
   assert(phone?.querySelector("button.motion[aria-label]"), "provide a pause button for the diagram");
   assert(phone?.querySelector('a[href="/docs/iphone/"]'), "include the iPhone setup guide");
-  checkDemo(phone, "foil-dictation-brain", 12);
   checkDemo(page.querySelector("#features"), "foil-mac-walkthrough", 27);
 
   function checkDemo(section, name, seconds) {

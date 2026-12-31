@@ -18,7 +18,8 @@ await mkdir(dist, { recursive: true });
 for (const entry of ["assets", "blog", "docs/iphone", "privacy", "index.html", "styles.css", "robots.txt", "sitemap.xml", "analytics.js", "observability.js", "landing.js"]) {
   await cp(join(root, entry), join(dist, entry), {
     recursive: true,
-    filter: (source) => !excluded.has(source.split("/").at(-1))
+    filter: (source) => !excluded.has(source.split("/").at(-1)) &&
+      !source.startsWith(join(root, "assets/videos/foil-dictation-brain"))
   });
 }
 

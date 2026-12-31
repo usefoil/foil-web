@@ -31,7 +31,7 @@
     <link rel="icon" href="assets/foil-favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/foil-favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/foil-touch.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261231-devices">
+    <link rel="stylesheet" href="styles.css?v=20261231-simple">
     <script defer src="/landing.js?v=20261231-devices"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
@@ -110,33 +110,11 @@
       <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
         <div class="wrap phone-story">
           <div class="copy" data-reveal>
-            <div class="phone-meta">
-              <span class="eyebrow">Public beta · TestFlight</span>
-              <a class="watch" aria-label="Watch iPhone demo 12s" href="assets/videos/foil-dictation-brain.mp4?v=20261231-ios">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
-                Demo <span>12s</span>
-              </a>
-            </div>
+            <span class="eyebrow">Public beta · TestFlight</span>
             <h2 id="iphone-title">Upgrade your iPhone’s <span>speech-to-text</span> using the power of your Mac.</h2>
             <p>Connect your iPhone or iPad to powerful Whisper models running locally on your Mac.</p>
             <strong>Private. Self-hosted. Free forever.</strong>
           </div>
-          <div class="round-trip" data-reveal>
-            <picture class="signal">
-              <source media="all" srcset="/assets/iphone/foil-signals-still.svg?v=20261231-ink">
-              <img src="/assets/iphone/foil-signals.svg?v=20261231-ink" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
-            </picture>
-            <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
-            </button>
-          </div>
-          <figure class="dictation-example" data-reveal>
-            <figcaption>My thumbs just filed for early retirement.</figcaption>
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/ink-dark.png">
-              <img src="assets/appearance/ink-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone with the Tap to dictate microphone." loading="lazy">
-            </picture>
-          </figure>
           <div class="phone-actions">
             <a class="button phone-join" href="https://testflight.apple.com/join/uraQHmqj">Join the iPhone beta</a>
             <a class="button phone-guide" href="/docs/iphone/" aria-label="Setup guide for iPhone">
@@ -144,20 +122,24 @@
               Setup guide
             </a>
           </div>
-          <ol class="setup-steps">
-            <li>Install Foil Dictation through TestFlight.</li>
-            <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>
-            <li>Choose Foil Keyboard. Tap the mic to speak and tap again to finish.</li>
-          </ol>
-          <p class="requirements">iOS 17+ and Foil for Mac 1.17.0+ on the same Wi-Fi.</p>
+          <div class="connection">
+            <div class="round-trip" data-reveal>
+              <picture class="signal">
+                <source media="all" srcset="/assets/iphone/foil-signals-still.svg?v=20261231-ink">
+                <img src="/assets/iphone/foil-signals.svg?v=20261231-ink" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
+              </picture>
+              <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
+              </button>
+            </div>
+            <ol class="setup-steps">
+              <li>Install Foil Dictation through TestFlight.</li>
+              <li>Open iPhone Dictation on your Mac. Scan the QR code in Foil and approve the matching numbers.</li>
+              <li>Choose Foil Keyboard. Tap the mic to speak and tap again to finish.</li>
+            </ol>
+            <p class="requirements">iOS 17+ and Foil for Mac 1.17.0+ on the same Wi-Fi.</p>
+          </div>
         </div>
-        <dialog aria-label="Foil for iOS demo">
-          <button type="button" aria-label="Close demo">Close ×</button>
-          <video controls muted playsinline preload="none" poster="assets/videos/foil-dictation-brain-poster.png?v=20261231-ios" width="1600" height="900" aria-label="Silent demo of dictating with Foil Keyboard on an iPhone, transcribing locally on a Mac and inserting the text into the original note on the iPhone.">
-            <source src="assets/videos/foil-dictation-brain.webm?v=20261231-ios" type="video/webm">
-            <source src="assets/videos/foil-dictation-brain.mp4?v=20261231-ios" type="video/mp4">
-          </video>
-        </dialog>
       </section>
 
       <section id="features" class="examples" aria-labelledby="features-title">

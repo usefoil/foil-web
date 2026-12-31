@@ -84,7 +84,6 @@ assert(allText.includes(`Foil ${currentRelease.version}`), `install trust copy m
 assert(allText.includes(`/releases/download/${currentRelease.tag}/Foil-${currentRelease.version}-macos.dmg.sha256`), "install trust copy must link the current DMG checksum");
 assert(allText.includes(`${currentRelease.dmgSha256.slice(0, 8)}...${currentRelease.dmgSha256.slice(-7)}`), "install trust copy must show the current DMG checksum fingerprint");
 assert(allText.includes("assets/screenshots/foil-app-transcription-provider.png"), "home page must include current Transcription provider app shell screenshot");
-await assertFileExists(join(dist, "assets/videos/foil-dictation-brain-receipt.json"), "iPhone demo receipt");
 await assertFileExists(join(dist, "assets/videos/foil-mac-walkthrough-receipt.json"), "Mac walkthrough receipt");
 assert(htmlFiles.includes("privacy/index.html"), "privacy page must be part of launch checks");
 assert(allText.includes('href="privacy/"'), "home page must link the privacy page");
