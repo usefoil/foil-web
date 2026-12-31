@@ -19,6 +19,12 @@
       "mp4CRF": 18,
       "webmCRF": 24,
       "posterSeconds": 9.7
+    },
+    "webCut": {
+      "compositionSeconds": 27,
+      "startSeconds": 0,
+      "durationSeconds": 12,
+      "frames": 360
     }
   },
   "asset": "foil-dictation-brain",
@@ -82,8 +88,8 @@
     }
   ],
   "concept": {
-    "title": "Foil on iPhone and Mac",
-    "notes": "The iPhone keyboard sends audio to local Whisper on Mac and receives text. A separate Mac session shows the recording shortcut and menu. General settings and four keyboard finishes follow."
+    "title": "Foil on iPhone",
+    "notes": "Foil Keyboard sends speech to Whisper on a paired Mac. The transcript returns to the note on iPhone. The website uses the opening chapter of the full composition."
   },
   "artifacts": [
     {
@@ -97,9 +103,9 @@
       "file": "assets/videos/foil-dictation-brain.mp4",
       "pixelWidth": 1600,
       "pixelHeight": 900,
-      "byteCount": 1210944,
-      "sha256": "82561c658bc4a3930ea2002f2c027f62daeca4e295dfac64431174894352ca52",
-      "durationSeconds": 27,
+      "byteCount": 406105,
+      "sha256": "2ef26efe2681086212e8ba6e961bf6be081aef6fa98a83df1e8f6a79413b86f0",
+      "durationSeconds": 12,
       "codec": "h264",
       "frameRate": "30/1"
     },
@@ -107,9 +113,9 @@
       "file": "assets/videos/foil-dictation-brain.webm",
       "pixelWidth": 1600,
       "pixelHeight": 900,
-      "byteCount": 1719645,
-      "sha256": "c4e9135c024c52b6be45744b4fa9edd557c90ad68b269f0fe9111896ea6251dd",
-      "durationSeconds": 27,
+      "byteCount": 570139,
+      "sha256": "4042cff30ebeb1260eeca9deabf634352135ef817bf17cc9a91395cd11f9502d",
+      "durationSeconds": 12,
       "codec": "vp9",
       "frameRate": "30/1"
     }

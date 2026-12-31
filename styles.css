@@ -546,12 +546,17 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing .hero,
+.landing .phone-story,
 .landing .spread {
-  display: grid;
-  align-items: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.5vw;
   padding-block: clamp(36px, 5.5vw, 68px);
+}
+
+.landing .hero {
+  text-align: center;
+}
+
+.landing .hero-actions {
+  justify-content: center;
 }
 
 .landing h1,
@@ -565,14 +570,17 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing h1 {
-  font-size: clamp(1.875rem, 4.35vw, 3.375rem);
+  max-width: 17em;
+  margin-inline: auto;
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  text-wrap: pretty;
 }
 
 .landing em {
   font-style: normal;
 }
 
-.landing :is(.hero-copy, .copy, .themes) p {
+.landing :is(.hero-copy, .copy) p {
   max-width: 44ch;
   color: var(--muted);
   margin: 17px 0 10px;
@@ -580,6 +588,12 @@ html:has(> .landing:not(.ready)) {
   line-height: 1.38;
   letter-spacing: -0.022em;
   text-wrap: pretty;
+}
+
+.landing .hero-copy p {
+  max-width: 42em;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 .landing .hero-copy strong {
@@ -651,47 +665,10 @@ html:has(> .landing:not(.ready)) {
   text-underline-offset: 0.2em;
 }
 
-.landing :is(.dictation-example, .finish, .menu-preview) img {
+.landing :is(.dictation-example, .menu-preview) img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* The four examples follow system appearance without a website theme picker. */
-.landing .themes {
-  padding-block: clamp(28px, 4vw, 52px);
-}
-
-.landing .themes p {
-  font-size: clamp(0.875rem, 1.55vw, 1.125rem);
-  max-width: none;
-  margin-top: 10px;
-}
-
-.landing .finishes {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 24px);
-  margin-top: 26px;
-}
-
-.landing figure {
-  margin: 0;
-}
-
-.landing figcaption {
-  margin-top: 9px;
-  font-size: clamp(0.8125rem, 1.55vw, 1rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.landing .finish {
-  display: block;
-  overflow: hidden;
-  border-radius: clamp(8px, 1.2vw, 14px);
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
 }
 
 .landing .menu-preview {
@@ -699,21 +676,36 @@ html:has(> .landing:not(.ready)) {
   justify-self: center;
 }
 
+.landing .round-trip {
+  position: relative;
+  grid-area: diagram;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Align the motion control with the space between the two device labels. */
 .landing .motion {
+  position: absolute;
+  left: 43.7%;
+  top: 86%;
+  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: 0 auto;
-  border: 1px solid var(--edge);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   color: inherit;
   background: transparent;
 }
 
 .landing .motion svg {
-  width: 17px;
-  height: 17px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
 }
 
 .landing button[hidden],
@@ -727,6 +719,8 @@ html:has(> .landing:not(.ready)) {
 }
 
 .landing .spread {
+  display: grid;
+  align-items: center;
   gap: 8%;
   grid-template-columns: 44% minmax(0, 1fr);
 }
@@ -737,9 +731,30 @@ html:has(> .landing:not(.ready)) {
   border-block: 1px solid var(--line);
 }
 
+.landing .phone-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "intro keyboard"
+    "diagram keyboard"
+    "actions keyboard"
+    "requirements keyboard";
+  gap: 14px 6%;
+}
+
+.landing .phone-story .copy {
+  grid-area: intro;
+}
+
+.landing .phone-story .copy p {
+  margin-bottom: 0;
+}
+
 .landing .phone-actions {
+  grid-area: actions;
   align-items: center;
-  gap: 10px 22px;
+  gap: 8px 20px;
+  margin: 0;
 }
 
 .landing .watch {
@@ -900,16 +915,18 @@ html:has(> .landing:not(.ready)) {
   height: auto;
 }
 
-.landing .copy .requirements {
-  margin: 14px 0 0;
-  max-width: none;
+.landing .requirements {
+  grid-area: requirements;
+  margin: 0;
   font-size: 0.8125rem;
   color: var(--muted);
 }
 
 .landing .dictation-example {
-  width: min(100%, 390px);
-  justify-self: center;
+  grid-area: keyboard;
+  width: min(100%, 420px);
+  margin: 0;
+  place-self: center;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -919,6 +936,7 @@ html:has(> .landing:not(.ready)) {
 .landing .dictation-example figcaption {
   margin: 0;
   padding: 22px 6%;
+  font-weight: 600;
   font-size: clamp(1.125rem, 2.1vw, 1.5rem);
   letter-spacing: -0.035em;
   line-height: 1.2;
@@ -938,7 +956,6 @@ html:has(> .landing:not(.ready)) {
 
 .landing .questions {
   align-items: start;
-  border-top: 1px solid var(--line);
 }
 
 .landing .faq-list details {
@@ -1101,8 +1118,8 @@ html:has(> .landing:not(.ready)) {
   }
 
   .landing .hero,
-  .landing .spread,
-  .landing .themes {
+  .landing .phone-story,
+  .landing .spread {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
     max-width: 540px;
@@ -1112,21 +1129,30 @@ html:has(> .landing:not(.ready)) {
 
   .landing h1 {
     font-size: clamp(1.8125rem, 7.15vw, 2.75rem);
+    text-wrap: balance;
+  }
+
+  .landing .phone-story {
+    grid-template-areas: "intro" "diagram" "keyboard" "actions" "requirements";
+    gap: 18px;
+  }
+
+  .landing .phone-story .copy p {
+    margin-top: 10px;
   }
 
   .landing .round-trip {
-    width: 100%;
-    max-width: 440px;
     margin-inline: auto;
   }
 
-  .landing .finishes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 12px;
+  .landing .phone-actions {
+    justify-content: center;
+    gap: 8px 16px;
   }
 
-  .landing .phone-actions {
-    gap: 8px 16px;
+  .landing .requirements {
+    text-align: center;
+    text-wrap: balance;
   }
 
   .landing .watch {

@@ -15,7 +15,11 @@ const inputs = project + "/assets/receipt.json";
 const destination = "assets/videos/";
 const name = "foil-dictation-brain";
 const poster = name + "-poster.png";
-const seconds = 27;
+// The iPhone demo ends before the desktop transition starts in the full composition.
+const compositionSeconds = 27;
+const seconds = 12;
+assert.match(readFileSync(source, "utf8"), new RegExp(`id="desktop" data-start="${seconds}"`),
+  "Check the iPhone cut against the start of the desktop chapter.");
 const fps = 30;
 const count = seconds * fps;
 const scratch = join(frames, "video");
@@ -31,7 +35,7 @@ const sourceAssets = sources.map(file => ({ file, sha256: hash(file) }));
 
 // Alpha in a light scene can leave black text on a black background in H.264.
 const sequence = readdirSync(frames).filter(file => file.endsWith(".png")).sort();
-assert.equal(sequence.length, count);
+assert.equal(sequence.length, compositionSeconds * fps);
 for (const [index, frame] of sequence.entries()) {
   assert.equal(frame, "frame_" + String(index + 1).padStart(6, "0") + ".png");
   const bytes = readFileSync(join(frames, frame));
@@ -60,7 +64,7 @@ for (const [ext, codec, settings] of codecs) {
   const path = join(scratch, file);
   execFileSync("ffmpeg", [
     "-loglevel", "error", "-y", "-threads", "1", "-filter_threads", "1", "-framerate", String(fps), "-start_number", "1",
-    "-i", join(frames, "frame_%06d.png"), "-an", "-pix_fmt", "yuv420p", "-threads", "2",
+    "-i", join(frames, "frame_%06d.png"), "-frames:v", String(count), "-an", "-pix_fmt", "yuv420p", "-threads", "2",
     ...settings, path
   ], { stdio: "inherit" });
   const { streams, format } = JSON.parse(execFileSync("ffprobe", [
@@ -85,14 +89,15 @@ const receipt = {
   sourceReceipts: [inputs],
   generator: {
     tools: ["Hyperframes 0.7.40", "GSAP 3.14.2", "ffmpeg"],
-    renderSettings: { fps, width: 1600, height: 900, quality: "standard", workers: 1, mp4CRF: 18, webmCRF: 24, posterSeconds }
+    renderSettings: { fps, width: 1600, height: 900, quality: "standard", workers: 1, mp4CRF: 18, webmCRF: 24, posterSeconds },
+    webCut: { compositionSeconds, startSeconds: 0, durationSeconds: seconds, frames: count }
   },
   asset: name,
   sourceComposition: source,
   sourceAssets,
   concept: {
-    title: "Foil on iPhone and Mac",
-    notes: "The iPhone keyboard sends audio to local Whisper on Mac and receives text. A separate Mac session shows the recording shortcut and menu. General settings and four keyboard finishes follow."
+    title: "Foil on iPhone",
+    notes: "Foil Keyboard sends speech to Whisper on a paired Mac. The transcript returns to the note on iPhone. The website uses the opening chapter of the full composition."
   },
   artifacts
 };

@@ -31,7 +31,7 @@
     <link rel="icon" href="assets/foil-favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/foil-favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/foil-touch.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261231-priority">
+    <link rel="stylesheet" href="styles.css?v=20261231-ios">
     <script defer src="/landing.js?v=20261231-ink"></script>
     <script defer src="/analytics-config.js"></script>
     <script defer src="/observability.js"></script>
@@ -44,9 +44,9 @@
         Foil
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#iphone">iPhone</a>
+        <a href="#iphone">iOS</a>
         <a href="#features">For agents</a>
-        <a href="#themes">Themes</a>
+        <a href="#mac">Mac</a>
         <a href="#faq">FAQ</a>
         <a class="repo" href="https://github.com/usefoil/foil">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -70,34 +70,23 @@
           </div>
           <div class="compatibility">iOS 17+ via TestFlight <span>·</span> macOS 14+ <span>·</span> <a href="#install" data-analytics-event="install_click" data-analytics-location="hero">Homebrew</a></div>
         </div>
-        <div class="round-trip">
-          <picture class="signal">
-            <source media="all" srcset="/assets/iphone/foil-signals-still.svg?v=20261231-ink">
-            <img src="/assets/iphone/foil-signals.svg?v=20261231-ink" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
-          </picture>
-          <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
-          </button>
-        </div>
       </section>
 
       <section id="iphone" class="phone-band" aria-labelledby="iphone-title">
-        <div class="wrap spread">
+        <div class="wrap phone-story">
           <div class="copy">
             <span class="eyebrow">Public beta · TestFlight</span>
-            <h2 id="iphone-title">Tap. Talk. Done.</h2>
-            <p>Pair your iPhone with your Mac. Tap the mic on Foil Keyboard, speak, then tap again to insert your words right where you’re typing.</p>
-            <div class="phone-actions">
-              <a class="button phone-guide" href="/docs/iphone/" aria-label="Setup guide for iPhone">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
-                Setup guide
-              </a>
-              <a class="watch" href="assets/videos/foil-dictation-brain.mp4?v=20261231-ink">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
-                Watch the demo <span>27s</span>
-              </a>
-            </div>
-            <p class="requirements">Use iOS 17+ and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
+            <h2 id="iphone-title">Foil for iOS</h2>
+            <p>Tap the mic on Foil Keyboard and speak into your iPhone or iPad. Your Mac transcribes your words and sends the text back to the app you’re using.</p>
+          </div>
+          <div class="round-trip">
+            <picture class="signal">
+              <source media="all" srcset="/assets/iphone/foil-signals-still.svg?v=20261231-ink">
+              <img src="/assets/iphone/foil-signals.svg?v=20261231-ink" alt="Your iPhone sends audio over Wi-Fi to a large Whisper model on your Mac. The text returns to your iPhone." width="840" height="330">
+            </picture>
+            <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7z"/></svg>
+            </button>
           </div>
           <figure class="dictation-example" data-reveal>
             <figcaption>My thumbs just filed for early retirement.</figcaption>
@@ -106,12 +95,23 @@
               <img src="assets/appearance/ink-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone with the Tap to dictate microphone." loading="lazy">
             </picture>
           </figure>
+          <div class="phone-actions">
+            <a class="button phone-guide" href="/docs/iphone/" aria-label="Setup guide for iPhone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+              Setup guide
+            </a>
+            <a class="watch" href="assets/videos/foil-dictation-brain.mp4?v=20261231-ios">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+              Watch iPhone demo <span>12s</span>
+            </a>
+          </div>
+          <p class="requirements">Use iOS 17+ and Foil for Mac 1.17.0 or later on the same Wi-Fi.</p>
         </div>
-        <dialog aria-label="Foil walkthrough">
+        <dialog aria-label="Foil for iOS demo">
           <button type="button" aria-label="Close demo">Close ×</button>
-          <video controls muted playsinline preload="none" poster="assets/videos/foil-dictation-brain-poster.png?v=20261231-ink" width="1600" height="900" aria-label="Silent demo of dictating with Foil Keyboard, transcribing locally on Mac and inserting the text on iPhone, followed by Mac menu dictation and choosing a theme">
-            <source src="assets/videos/foil-dictation-brain.webm?v=20261231-ink" type="video/webm">
-            <source src="assets/videos/foil-dictation-brain.mp4?v=20261231-ink" type="video/mp4">
+          <video controls muted playsinline preload="none" poster="assets/videos/foil-dictation-brain-poster.png?v=20261231-ios" width="1600" height="900" aria-label="Silent demo of dictating with Foil Keyboard on an iPhone, transcribing locally on a Mac and inserting the text into the original note on the iPhone.">
+            <source src="assets/videos/foil-dictation-brain.webm?v=20261231-ios" type="video/webm">
+            <source src="assets/videos/foil-dictation-brain.mp4?v=20261231-ios" type="video/mp4">
           </video>
         </dialog>
       </section>
@@ -141,51 +141,16 @@
         </div>
       </section>
 
-      <section class="mac" aria-labelledby="mac-title">
+      <section id="mac" class="mac" aria-labelledby="mac-title">
         <div class="wrap spread">
           <div class="copy">
-            <h2 id="mac-title">Dictate on your Mac, too.</h2>
-            <p>Hold your shortcut, speak, then release to paste. Open Foil in the menu bar to copy your last transcript or paste it again.</p>
+            <h2 id="mac-title">Foil for Mac</h2>
+            <p>Hold your shortcut while you speak, then release to paste into the active Mac app. Open Foil in the menu bar to copy your last transcript or paste it again.</p>
           </div>
           <picture class="menu-preview">
             <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/menu-dark.png">
             <img src="assets/appearance/menu-light.png" width="704" height="558" loading="lazy" alt="Foil’s Mac menu shows the Right Command shortcut and the latest transcript with Copy and Paste Again.">
           </picture>
-        </div>
-      </section>
-
-      <section id="themes" class="wrap themes" aria-labelledby="themes-title">
-        <h2 id="themes-title">Make Foil yours.</h2>
-        <p>Choose a finish in Settings, or use <strong>System</strong> to match your Mac or iPhone. All five adapt to light and dark mode.</p>
-        <div class="finishes">
-          <figure>
-            <picture class="finish">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/ink-dark.png">
-              <img src="assets/appearance/ink-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone. A solid microphone on a plain background with thin outlines." loading="lazy">
-            </picture>
-            <figcaption>Ink</figcaption>
-          </figure>
-          <figure>
-            <picture class="finish">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/brushed-dark.png">
-              <img src="assets/appearance/brushed-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone. A dark microphone surrounded by brushed silver." loading="lazy">
-            </picture>
-            <figcaption>Brushed Aluminum</figcaption>
-          </figure>
-          <figure>
-            <picture class="finish">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/folded-dark.png">
-              <img src="assets/appearance/folded-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone. A silver-edged microphone over angular folds of foil." loading="lazy">
-            </picture>
-            <figcaption>Folded Foil</figcaption>
-          </figure>
-          <figure>
-            <picture class="finish">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/appearance/chrome-dark.png">
-              <img src="assets/appearance/chrome-light.png" width="1170" height="720" alt="Foil Keyboard on iPhone. A polished silver microphone on a glossy black surface." loading="lazy">
-            </picture>
-            <figcaption>Black Chrome</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -240,9 +205,9 @@ brew install --cask foil</code></pre>
         <p>Private. Self-hosted. Free forever.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#iphone">iPhone</a>
+        <a href="#iphone">iOS</a>
         <a href="#features">For agents</a>
-        <a href="#themes">Themes</a>
+        <a href="#mac">Mac</a>
         <a href="/docs/iphone/">iPhone setup</a>
         <a href="#providers">Models</a>
         <a href="#faq">FAQ</a>

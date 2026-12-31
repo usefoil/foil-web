@@ -1,4 +1,4 @@
-import { checkThemeGallery } from "./check-theme-gallery.mjs";
+import { checkProductSections } from "./check-product-sections.mjs";
 
 const smokeUrl = normalizeBaseUrl(process.env.SMOKE_URL || process.env.VERCEL_URL || "");
 const expectedCanonical = normalizeBaseUrl(process.env.SITE_URL || "https://foil.neonwatty.com");
@@ -40,8 +40,7 @@ for (const page of requiredPages) {
   const { url, body } = await fetchText(page.path);
   assert(body.includes(page.content), `${url.href} missing expected launch content`);
   if (page.path === "/") {
-    checkThemeGallery(body, assert);
-    assert(body.includes('class="button phone-guide" href="/docs/iphone/"'), "missing iPhone setup guide link");
+    checkProductSections(body, assert);
     const hero = body.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
     assert(hero.includes(`href="${macDownload}"`) && hero.includes("Download for Mac"), "missing hero Mac download");
     assert(hero.includes('href="https://testflight.apple.com/join/uraQHmqj"') && hero.includes("Join the iPhone beta"), "missing hero TestFlight link");
@@ -181,9 +180,6 @@ function checkLaunchSurface(allHtml) {
   assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allHtml), "deployed HTML contains possible unsupported bridge availability claim");
   assert(allHtml.includes("Foil 1.19.0"), "deployed install trust copy must mention current release Foil 1.19.0");
   assert(allHtml.includes("assets/screenshots/foil-app-transcription-provider.png"), "deployed home page must include current Transcription provider app shell screenshot");
-  assert(allHtml.includes("assets/videos/foil-dictation-brain.mp4"), "deployed home page must include the Foil hero walkthrough MP4");
-  assert(allHtml.includes("assets/videos/foil-dictation-brain.webm"), "deployed home page must include the Foil hero walkthrough WebM");
-  assert(allHtml.includes("assets/videos/foil-dictation-brain-poster.png"), "deployed home page must include the Foil hero walkthrough poster");
   assert(allHtml.includes("Foil downloads are hosted on GitHub Releases"), "deployed privacy page must disclose GitHub Releases downloads");
   assert(allHtml.includes("PostHog analytics are intentionally narrow"), "deployed privacy page must disclose narrow PostHog analytics");
   assert(allHtml.includes("Supabase capture is not used by this static site"), "deployed privacy page must disclose current Supabase capture status");

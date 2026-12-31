@@ -1,8 +1,8 @@
-# Foil on iPhone and Mac
+# Foil on iPhone
 
-This silent, 27-second product walkthrough uses the native views listed in [the capture receipt](assets/receipt.json). The interface samples use synthetic content. The phone frame, sample note, waveform and transfer diagram are illustrations. The Mac recording panel shows a separate desktop session.
+The website plays the first 12 seconds of the silent 27-second composition. The clip ends with the finished note on iPhone. The source retains the desktop and theme chapters for other uses. The [capture receipt](assets/receipt.json) lists the native views and synthetic data. The phone frame, sample note, waveform and transfer diagram are illustrations.
 
-| Time | What to check |
+| Time in source | Content |
 | --- | --- |
 | 0–12 s | The iPhone keyboard switches from ready to listening to transcribing. Audio moves toward the paired Mac. Text returns to the sample note. |
 | 12–18.2 s | The Mac shortcut and local Whisper panels precede the menu. The menu shows Right Command and the latest transcript. |
@@ -24,4 +24,4 @@ npx --yes hyperframes@0.7.40 render marketing/hero-animation \
 node marketing/hero-animation/encode.mjs "$scratch/frames"
 ```
 
-3. Review both outputs at the chapter boundaries, check the poster against the result at 9.7 seconds, and verify the player in the hosted preview. Both encodings use the same 810 opaque RGB frames, with no audio. Keep the rendered intermediates outside the repository.
+3. The encoder validates all 810 opaque RGB frames and writes frames 1 through 360 to both silent videos. Check each format at 0, 2.8, 5.5 and 8.8 seconds. Compare the poster to frame 292 at 9.7 seconds. The last frame should still show the completed note before the desktop transition. Verify playback in the hosted preview and keep render intermediates outside the repository.

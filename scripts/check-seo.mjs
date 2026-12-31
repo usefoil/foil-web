@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { appearanceAssets } from "./check-theme-gallery.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const pages = [
@@ -136,6 +135,10 @@ assert(
 );
 
 const { artifacts } = JSON.parse(await readFile(join(root, "assets/appearance/receipt.json"), "utf8"));
+// Keep checking the archived finishes alongside the two examples on the homepage.
+const appearanceAssets = ["ink", "menu", "brushed", "folded", "chrome"].flatMap((name) =>
+  ["light", "dark"].map((mode) => `assets/appearance/${name}-${mode}.png`)
+);
 for (const file of appearanceAssets) {
   const entry = artifacts.find((item) => item.file === file);
   assert(entry, `no capture receipt for ${file}`);
@@ -160,7 +163,10 @@ for (const { file, sha256 } of [...film.sourceAssets, ...film.artifacts]) {
   const content = await readFile(join(root, file));
   assert(createHash("sha256").update(content).digest("hex") === sha256, `walkthrough mismatch for ${file}`);
 }
-for (const { file } of film.artifacts) {
+for (const { file, durationSeconds } of film.artifacts) {
+  if (/\.(mp4|webm)$/.test(file)) {
+    assert(durationSeconds === 12, `iPhone demo must end before the desktop chapter: ${file}`);
+  }
   assert(homepage.includes(file), `walkthrough file missing from homepage: ${file}`);
 }
 assert(receipt.asset === "assets/foil-social-card.png", "receipt must describe the shared social image");
