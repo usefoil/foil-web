@@ -36,18 +36,30 @@ export function checkThemeGallery(html, assert) {
     assert(caption?.textContent.trim() === name && !caption.closest(hidden), `missing or misplaced ${name} caption`);
     checkPair(figure?.querySelector("picture"), id);
   });
-  const diagram = page.querySelector('.hero [role="img"]');
-  assert(diagram?.getAttribute("aria-label")?.trim(), "describe the audio and text exchange in the hero");
-  checkPair(diagram?.querySelector("picture"), "ink", true);
+  const diagram = page.querySelector(".hero picture.signal");
+  assert(page.querySelectorAll(".signal").length === 1 && !page.querySelector('img[src*="/dictation.svg"]'),
+    "show only the animated iPhone and Mac diagram");
+  const image = diagram?.querySelector("img");
+  const still = diagram?.querySelector('source[media="all"]');
+  assert(image?.alt.trim() && image.getAttribute("src")?.split("?")[0] === "/assets/iphone/foil-signals.svg",
+    "describe the animated iPhone and Mac exchange in the hero");
+  assert(still?.getAttribute("srcset")?.split("?")[0] === "/assets/iphone/foil-signals-still.svg",
+    "provide the still diagram for reduced motion and script-free browsing");
+  assert(page.querySelector('.hero button.motion[aria-label]'), "provide a pause button for the diagram");
+
+  const sections = [...page.querySelectorAll("main > section")];
+  const phone = sections.findIndex((section) => section.id === "iphone");
+  const agents = sections.findIndex((section) => section.id === "features");
+  assert(phone >= 0 && phone < agents && agents < sections.indexOf(gallery),
+    "show iPhone dictation and Agent Access before theme customization");
+  checkPair(page.querySelector("#iphone .dictation-example picture"), "ink");
   checkPair(page.querySelector(".mac picture"), "menu");
 
-  function checkPair(picture, id, decorative = false) {
+  function checkPair(picture, id) {
     const light = picture?.querySelector("img");
     const dark = picture?.querySelector('source[media="(prefers-color-scheme: dark)"]');
     assert(light?.getAttribute("src") === `assets/appearance/${id}-light.png`, `missing ${id} light capture`);
     assert(dark?.getAttribute("srcset") === `assets/appearance/${id}-dark.png`, `missing ${id} dark capture`);
-    if (!decorative) {
-      assert(light?.alt.trim() && !light.closest(hidden), `${id} example needs a visible image and text alternative`);
-    }
+    assert(light?.alt.trim() && !light.closest(hidden), `${id} example needs a visible image and text alternative`);
   }
 }

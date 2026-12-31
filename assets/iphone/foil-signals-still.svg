@@ -4,6 +4,11 @@
   <style>
     text {font: 26px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-anchor:middle;fill:#fcfbf6}
     .device {font-weight:600}
+    .model {font-size:24px}
+    @media (max-width: 460px) {
+      text {font-size:32px}
+      .model {font-size:27px}
+    }
     .label {fill:#deeeea}
     .lines,.audio-line,.text-line {display:none}
   </style>
@@ -40,7 +45,7 @@
   </g>
   <text class="device" x="112" y="289">iPhone</text>
   <text class="device" x="680" y="289">Mac</text>
-  <text x="680" y="131" style="fill:#a5e3cf;font-weight:500;font-size:24px"><tspan x="680">Large Whisper</tspan><tspan x="680" dy="32">models</tspan></text>
+  <text class="model" x="680" y="131" style="fill:#a5e3cf;font-weight:500"><tspan x="680">Large Whisper</tspan><tspan x="680" dy="32">models</tspan></text>
   <text class="label" x="367" y="77">Audio over Wi-Fi</text>
   <text class="label" x="367" y="224">Transcribed text</text>
 </svg>

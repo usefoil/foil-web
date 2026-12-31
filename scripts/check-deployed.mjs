@@ -42,9 +42,6 @@ for (const page of requiredPages) {
   if (page.path === "/") {
     checkThemeGallery(body, assert);
     assert(body.includes('class="button phone-guide" href="/docs/iphone/"'), "missing iPhone setup guide link");
-    const iphone = body.match(/<section id="iphone"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
-    assert(iphone.includes('src="/assets/iphone/foil-signals.svg"'), "missing iPhone dictation diagram");
-    assert(iphone.includes('srcset="/assets/iphone/foil-signals-still.svg"'), "missing reduced-motion diagram");
     const hero = body.match(/<section class="hero [^>]+>([\s\S]*?)<\/section>/)?.[1] || "";
     assert(hero.includes(`href="${macDownload}"`) && hero.includes("Download for Mac"), "missing hero Mac download");
     assert(hero.includes('href="https://testflight.apple.com/join/uraQHmqj"') && hero.includes("Join the iPhone beta"), "missing hero TestFlight link");

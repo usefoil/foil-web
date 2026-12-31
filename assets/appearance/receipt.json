@@ -11,7 +11,7 @@
     "reference": "55079527a4c841cdedc4e8b5ee4109ccd1894165",
     "render": "iPhone 18 Pro Max simulator fixtures, 3x. Development UI. Keyboard component only, outside iOS-owned keyboard borders."
   },
-  "notes": "Unmodified PNG captures with synthetic content. The hero combines the Ink keyboard with an illustrated phone, laptop and example note.",
+  "notes": "Unmodified PNG captures with synthetic content. The dictation example pairs the Ink keyboard with sample text.",
   "artifacts": [
     {
       "file": "assets/appearance/ink-light.png",

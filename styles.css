@@ -651,21 +651,7 @@ html:has(> .landing:not(.ready)) {
   text-underline-offset: 0.2em;
 }
 
-.landing .round-trip {
-  position: relative;
-}
-
-/* Position the native keyboard within the phone in the 486 × 262 diagram. */
-.landing .round-trip picture {
-  position: absolute;
-  left: calc(100% * 12 / 486);
-  top: calc(100% * 157 / 262);
-  width: calc(100% * 96 / 486);
-  overflow: hidden;
-  border-radius: 7% / 11%;
-}
-
-.landing :is(.round-trip, .finish, .menu-preview) img {
+.landing :is(.dictation-example, .finish, .menu-preview) img {
   display: block;
   width: 100%;
   height: auto;
@@ -674,7 +660,6 @@ html:has(> .landing:not(.ready)) {
 /* The four examples follow system appearance without a website theme picker. */
 .landing .themes {
   padding-block: clamp(28px, 4vw, 52px);
-  border-top: 1px solid;
 }
 
 .landing .themes p {
@@ -719,7 +704,7 @@ html:has(> .landing:not(.ready)) {
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: 12px auto;
+  margin: 0 auto;
   border: 1px solid var(--edge);
   border-radius: 50%;
   color: inherit;
@@ -746,13 +731,28 @@ html:has(> .landing:not(.ready)) {
   grid-template-columns: 44% minmax(0, 1fr);
 }
 
-.landing .mac {
+.landing .mac,
+.landing .phone-band {
   background: var(--surface);
   border-block: 1px solid var(--line);
 }
 
+.landing .phone-actions {
+  align-items: center;
+  gap: 10px 22px;
+}
+
 .landing .watch {
-  margin-top: 18px;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.landing .agent-guide {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .landing .watch span {
@@ -900,34 +900,40 @@ html:has(> .landing:not(.ready)) {
   height: auto;
 }
 
-.landing .connection ol {
-  list-style: none;
-  counter-reset: action;
-  margin: 16px 0 20px;
-  padding: 0;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-}
-
-.landing .connection li {
-  display: flex;
-  gap: 20px;
-  padding-block: 16px;
-  border-top: 1px solid var(--line);
-  counter-increment: action;
-}
-
-.landing .connection li::before {
-  content: counter(action, decimal-leading-zero);
-  font-variant-numeric: tabular-nums;
+.landing .copy .requirements {
+  margin: 14px 0 0;
+  max-width: none;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
-.landing .connection p {
-  font-size: 0.95rem;
+.landing .dictation-example {
+  width: min(100%, 390px);
+  justify-self: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
 }
 
-.landing .phone-band {
-  border-top: 1px solid var(--line);
+.landing .dictation-example figcaption {
+  margin: 0;
+  padding: 22px 6%;
+  font-size: clamp(1.125rem, 2.1vw, 1.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing .dictation-example figcaption::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--ink);
 }
 
 .landing .questions {
@@ -1048,18 +1054,6 @@ html:has(> .landing:not(.ready)) {
   .landing:not(.paused) .vocabulary.arrive strong {
     animation: spell 600ms steps(8) calc(var(--start) + 240ms) both;
   }
-
-  .landing:not(.paused) .arrive li {
-    animation: arrive 450ms 140ms both;
-  }
-
-  .landing:not(.paused) .arrive li:nth-child(2) {
-    animation-delay: 270ms;
-  }
-
-  .landing:not(.paused) .arrive li:nth-child(3) {
-    animation-delay: 400ms;
-  }
 }
 
 .landing.paused main * {
@@ -1131,17 +1125,12 @@ html:has(> .landing:not(.ready)) {
     gap: 18px 12px;
   }
 
-  .landing .phone-actions .button {
-    flex-grow: 1;
+  .landing .phone-actions {
+    gap: 8px 16px;
   }
 
-  .landing .connection ol {
-    font-size: 1rem;
-  }
-
-  .landing .connection li {
-    gap: 12px;
-    padding-block: 10px;
+  .landing .watch {
+    font-size: 0.875rem;
   }
 
   .landing .faq-list summary {
@@ -1173,6 +1162,7 @@ html:has(> .landing:not(.ready)) {
 }
 
 @media (max-width: 360px) {
+  .landing .phone-actions > a,
   .landing .hero-actions .button {
     width: 100%;
   }
