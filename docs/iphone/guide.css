@@ -225,9 +225,16 @@
 /* Keep the code and setup controls in view. The link opens the full capture. */
 .guide #approval .phone-shot img,
 .guide #keyboard .phone-shot img {
-  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top;
+}
+
+.guide #approval .phone-shot img {
+  aspect-ratio: 3 / 4;
+}
+
+.guide #keyboard .phone-shot img {
+  aspect-ratio: 2 / 3;
 }
 
 .guide .keys img {
