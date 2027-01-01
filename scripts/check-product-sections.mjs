@@ -32,8 +32,13 @@ export function checkProductSections(html, assert, stylesheet) {
 
   const sections = [...page.querySelectorAll("main > section")];
   const order = sections.map((section) => section.matches(".hero") ? "hero" : section.id);
-  assert(order.join(",") === "hero,iphone,features,faq", "show the intro, iOS, Agent Access and FAQ in order");
-  assert(page.querySelector('.hero a[href="#iphone"][aria-label]'), "link the opening screen to the iOS example");
+  assert(order.join(",") === "hero,features,iphone,faq", "show the intro, Agent Access, iOS and FAQ in order");
+  assert(page.querySelector('.hero .next-section[href="#features"][aria-label]'), "link the opening screen to For agents");
+  for (const nav of ["header nav", "footer nav"]) {
+    const links = [...page.querySelectorAll(`${nav} a`)].map((link) => link.hash.slice(1));
+    const sectionLinks = links.filter((id) => order.includes(id));
+    assert(sectionLinks.join(",") === order.slice(1).join(","), `match ${nav} to the section order`);
+  }
 
   // Catch missing or mismatched section styles in the built site. Verify scroll behavior in a browser.
   if (stylesheet !== undefined) {
