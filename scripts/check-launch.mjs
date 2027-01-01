@@ -1,6 +1,7 @@
 import { access, readFile, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkProductSections } from "./check-product-sections.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
@@ -67,6 +68,9 @@ for (const relativePath of htmlFiles) {
     seenEvents.add(eventName);
   }
 
+  if (relativePath === "index.html") {
+    checkProductSections(html, assert, await readFile(join(dist, "styles.css"), "utf8"));
+  }
   await checkLocalReferences(relativePath, html);
 }
 
@@ -80,10 +84,7 @@ assert(allText.includes(`Foil ${currentRelease.version}`), `install trust copy m
 assert(allText.includes(`/releases/download/${currentRelease.tag}/Foil-${currentRelease.version}-macos.dmg.sha256`), "install trust copy must link the current DMG checksum");
 assert(allText.includes(`${currentRelease.dmgSha256.slice(0, 8)}...${currentRelease.dmgSha256.slice(-7)}`), "install trust copy must show the current DMG checksum fingerprint");
 assert(allText.includes("assets/screenshots/foil-app-transcription-provider.png"), "home page must include current Transcription provider app shell screenshot");
-assert(allText.includes("assets/videos/foil-dictation-brain.mp4"), "home page must include the Foil hero walkthrough MP4");
-assert(allText.includes("assets/videos/foil-dictation-brain.webm"), "home page must include the Foil hero walkthrough WebM");
-assert(allText.includes("assets/videos/foil-dictation-brain-poster.png"), "home page must include the Foil hero walkthrough poster");
-await assertFileExists(join(dist, "assets/videos/foil-dictation-brain-receipt.json"), "Foil hero walkthrough receipt");
+await assertFileExists(join(dist, "assets/videos/foil-mac-walkthrough-receipt.json"), "Mac walkthrough receipt");
 assert(htmlFiles.includes("privacy/index.html"), "privacy page must be part of launch checks");
 assert(allText.includes('href="privacy/"'), "home page must link the privacy page");
 for (const serviceName of ["Vercel", "PostHog", "GitHub", "Sentry", "Supabase"]) {
@@ -117,7 +118,7 @@ console.log(`Launch check passed for ${htmlFiles.length} pages and ${requiredEve
 
 async function checkLocalReferences(relativePath, html) {
   const baseDir = dirname(join(dist, relativePath));
-  const attributes = html.matchAll(/\b(?:href|src)="([^"]+)"/g);
+  const attributes = html.matchAll(/\b(?:href|src|srcset|poster)="([^"]+)"/g);
 
   for (const [, rawValue] of attributes) {
     const value = rawValue.split("#")[0].split("?")[0];

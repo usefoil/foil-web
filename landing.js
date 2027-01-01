@@ -3,64 +3,71 @@
     requestAnimationFrame(() => document.body.classList.add("ready"));
   });
 
+  // WebKit can finish a wheel snap after a link click and pull the page back.
+  // Let native fragment navigation settle before restoring proximity snapping.
+  let snapTimer;
+  function restoreSnapWhenIdle() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      window.removeEventListener("scroll", restoreSnapWhenIdle);
+      document.body.classList.remove("navigating");
+    }, 150);
+  }
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest('a[href^="#"]')) return;
+    document.body.classList.add("navigating");
+    window.addEventListener("scroll", restoreSnapWhenIdle);
+    restoreSnapWhenIdle();
+  });
+
   const one = (selector) => document.querySelector(selector);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const motion = one(".motion");
+  const motionControls = document.querySelectorAll(".motion");
   const vocabulary = one(".vocabulary");
   const replay = one(".replay");
   const diagramStill = one(".signal source");
   const paused = () => reduce.matches || document.body.classList.contains("paused");
 
-  // Keep the illustration legible with scripting disabled or motion paused.
-  const phrases = Array.from(document.querySelectorAll(".dictated"), (element) => ({
-    element, text: element.textContent
-  }));
   const devices = one(".devices");
+  const phrases = Array.from(devices.querySelectorAll(".dictated"), (element) => ({
+    element, text: element.textContent, words: element.textContent.split(" ")
+  }));
   let typing;
-  function showPhrase(index = 0, word = 3) {
-    const {element, text} = phrases[index];
-    const words = text.split(" ");
-    element.textContent = words.slice(0, word).join(" ");
-    typing = word < words.length
-      ? setTimeout(() => showPhrase(index, word + 1), 255)
-      : setTimeout(() => showPhrase(1 - index), 3600);
+  let devicesVisible = true;
+  function showPhrase(index = 0, count = 3) {
+    const { element, words } = phrases[index];
+    element.textContent = words.slice(0, count).join(" ");
+    typing = count < words.length
+      ? setTimeout(() => showPhrase(index, count + 1), 255)
+      : setTimeout(() => showPhrase((index + 1) % phrases.length), 3600);
   }
   function updateTyping() {
     clearTimeout(typing);
-    phrases.forEach(({element, text}) => { element.textContent = text; });
-    if (!paused() && !document.hidden && !devices.classList.contains("offscreen")) {
-      typing = setTimeout(showPhrase, 1900);
-    }
+    for (const { element, text } of phrases) element.textContent = text;
+    if (!paused() && !document.hidden && devicesVisible) typing = setTimeout(showPhrase, 1900);
   }
   document.addEventListener("visibilitychange", updateTyping);
 
   function motionState() {
     updateTyping();
-    motion.hidden = reduce.matches;
     replay.hidden = paused();
     // CSS animation-play-state cannot reach inside an SVG loaded as an image.
     diagramStill.media = paused() ? "all" : "(prefers-reduced-motion: reduce)";
     const label = paused() ? "Play animations" : "Pause animations";
-    motion.title = label;
-    motion.setAttribute("aria-label", label);
+    for (const control of motionControls) {
+      control.hidden = reduce.matches;
+      control.title = label;
+      control.setAttribute("aria-label", label);
+    }
   }
-  motion.addEventListener("click", () => {
-    document.body.classList.toggle("paused");
-    motionState();
-  });
+  for (const control of motionControls) {
+    control.addEventListener("click", () => {
+      document.body.classList.toggle("paused");
+      motionState();
+    });
+  }
   reduce.addEventListener("change", motionState);
   motionState();
-
-  document.querySelectorAll(".bars").forEach((wave) => {
-    for (let i = 0; i < 37; i++) {
-      const bar = document.createElement("i");
-      const amp = Math.abs(Math.sin(i * 0.43) * Math.cos(i * 0.16));
-      bar.style.setProperty("--amp", (22 + 78 * amp) + "%");
-      bar.style.setProperty("--period", (320 + (i * 97) % 365) + "ms");
-      bar.style.setProperty("--delay", (-i * 120) + "ms");
-      wave.append(bar);
-    }
-  });
 
   replay.addEventListener("click", () => {
     vocabulary.classList.add("arrive");
@@ -71,11 +78,9 @@
   });
 
   if ("IntersectionObserver" in window) {
-    const visibility = new IntersectionObserver((entries) => {
-      entries.forEach(({target, isIntersecting}) => {
-        target.classList.toggle("offscreen", !isIntersecting);
-        if (target === devices) updateTyping();
-      });
+    const visibility = new IntersectionObserver(([entry]) => {
+      devicesVisible = entry.isIntersecting;
+      updateTyping();
     });
     visibility.observe(devices);
 
@@ -86,23 +91,25 @@
         if (paused()) return;
         target.classList.add("arrive");
       });
-    }, {threshold: 0.35});
+    });
     document.querySelectorAll("[data-reveal]").forEach((section) => reveal.observe(section));
   }
 
-  const dialog = one("dialog");
-  const video = one("video");
-  one("dialog button").addEventListener("click", () => dialog.close());
-  one(".watch").addEventListener("click", (event) => {
-    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    dialog.showModal();
-    video.play().catch(() => { /* Playback is also available via native controls. */ });
-  });
-  dialog.addEventListener("close", () => video.pause());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  for (const link of document.querySelectorAll(".watch")) {
+    const dialog = link.closest("section").querySelector("dialog");
+    const video = dialog.querySelector("video");
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    link.addEventListener("click", (event) => {
+      if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => { /* Playback is also available via native controls. */ });
+    });
+    dialog.addEventListener("close", () => video.pause());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
 
   function openAnswer() {
     const answer = document.getElementById(location.hash.slice(1));

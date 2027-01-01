@@ -2,13 +2,12 @@
   "schemaVersion": 1,
   "captureType": "hyperframes-generated-hero-animation-from-verified-appshots",
   "sourceReceipts": [
-    "assets/screenshots/receipt.json",
-    "assets/audio-ux/receipt.json"
+    "marketing/hero-animation/assets/receipt.json"
   ],
   "generator": {
     "tools": [
       "Hyperframes 0.7.40",
-      "GSAP",
+      "GSAP 3.14.2",
       "ffmpeg"
     ],
     "renderSettings": {
@@ -16,7 +15,16 @@
       "width": 1600,
       "height": 900,
       "quality": "standard",
-      "workers": 1
+      "workers": 1,
+      "mp4CRF": 18,
+      "webmCRF": 24,
+      "posterSeconds": 9.7
+    },
+    "webCut": {
+      "compositionSeconds": 27,
+      "startSeconds": 0,
+      "durationSeconds": 12,
+      "frames": 360
     }
   },
   "asset": "foil-dictation-brain",
@@ -24,72 +32,92 @@
   "sourceAssets": [
     {
       "file": "marketing/hero-animation/index.html",
-      "sha256": "e0c00e3365a116c928b28d2773906e02258fa1bf95d18d8aea4312641918fff9"
+      "sha256": "dab935197a02e608a115750c65dd5ebe0e2c2845773d088c5f05557fe5b66ede"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-home.png",
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8"
+      "file": "marketing/hero-animation/assets/receipt.json",
+      "sha256": "8a00e983eb5fa06bacd68109a49f04c26ddfb71d7ddfb444f255582c605d4613"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-home-recovery.png",
-      "sha256": "5235d27b9e5cfd51cfd38383fe55497b067cb7219c7e95c5d5edb712c15032b8"
+      "file": "marketing/hero-animation/assets/brand/foil-ink.svg",
+      "sha256": "ef0d280373267d26fa4be784e3de5d3d013dbd3b81e9fb38796e418c35382629"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-cleanup-groups.png",
-      "sha256": "02c17d04531ea142bee278cbebeb4c7fc2002485eae1a8f31419ee016be4e1bc"
+      "file": "marketing/hero-animation/assets/mac/ink-dark-menu.png",
+      "sha256": "1f89c9151ef9c0d7780c8943f9d86d83476e4be70781dc1a37955301fe43efd7"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-cleanup-profile.png",
-      "sha256": "b05ac7d042530b8f56a52fd43bde769a94bfe4541f6e1d030f34682a777d2122"
+      "file": "marketing/hero-animation/assets/mac/ink-dark-settings.png",
+      "sha256": "00a2b3b35dfaff251636913592511ac8cde379687e7b2c1b28bf3b547df48c2e"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-insights.png",
-      "sha256": "9a6807df5b68479cafc259c2ce138a1803586775240ed5767fc946703be64980"
+      "file": "marketing/hero-animation/assets/mac/ink-dark-recording-panel.png",
+      "sha256": "9867e0ae309423835e2ee4e5e4bf36a084864661d7b2ffe8d5defd2abc69ccfd"
     },
     {
-      "file": "marketing/hero-animation/assets/screenshots/foil-app-transcription-provider.png",
-      "sha256": "e4f3ae87628b12ac6ce303cdd54805d19259aa9ff95fa407348daaee4c3380e2"
+      "file": "marketing/hero-animation/assets/mac/ink-dark-processing-panel.png",
+      "sha256": "29a7c989775097a77ff5ec770cd50bab52650f2695ae429644c0ac600cda79c6"
     },
     {
-      "file": "marketing/hero-animation/assets/audio-ux/recording-floating-status.png",
-      "sha256": "8d08635d889ae6ec9c7110653a84c6fc36791f322b4f0117b0333c4e0fd4a217"
+      "file": "marketing/hero-animation/assets/iphone/ink-light-ready.png",
+      "sha256": "530e33935f96fad391f28550290e20f64d371010c6c6ef1fc1517c03b69b62b1"
     },
     {
-      "file": "marketing/hero-animation/assets/brand/foil-mark.svg",
-      "sha256": "57caaf50ff6f151bab142fa78a2727dc125159d62d0ad59d2ee1c6f5ed19ee5d"
+      "file": "marketing/hero-animation/assets/iphone/ink-light-listening.png",
+      "sha256": "283c9ac753ee5aa0531569e81053724ca12a6fd2e849dc21d7777113c26ad395"
+    },
+    {
+      "file": "marketing/hero-animation/assets/iphone/ink-light-transcribing.png",
+      "sha256": "409bab940df02c1e337e66d851df86958024acc5b1a1df23f011cc5bbf83d4d2"
+    },
+    {
+      "file": "marketing/hero-animation/assets/iphone/ink-dark-ready.png",
+      "sha256": "bfc3ede310420c226d95d10b0394725140acf6fbd45049df677139538de53261"
+    },
+    {
+      "file": "marketing/hero-animation/assets/iphone/brushed-dark-ready.png",
+      "sha256": "4e231c11dfedb363967617d6090737e09286e22ad65636d22b1aa5e51bdec9d1"
+    },
+    {
+      "file": "marketing/hero-animation/assets/iphone/folded-dark-ready.png",
+      "sha256": "ed023de338b5ffb3f6be1f960817dff21780dac29dbe187e5d8285757d6f3864"
+    },
+    {
+      "file": "marketing/hero-animation/assets/iphone/chrome-dark-ready.png",
+      "sha256": "1a019e342a5585744348b7aedcf3e78844ffe5b48dfc38d9eab47e5d041b374b"
     }
   ],
   "concept": {
-    "title": "Foil hero product walkthrough",
-    "notes": "A 27-second hero animation showing immediate recording, provider routing, app-specific style, recoverable history, and usage visibility."
+    "title": "Foil on iPhone",
+    "notes": "Foil Keyboard sends speech to Whisper on a paired Mac. The transcript returns to the note on iPhone. The website uses the opening chapter of the full composition."
   },
   "artifacts": [
     {
       "file": "assets/videos/foil-dictation-brain-poster.png",
       "pixelWidth": 1600,
       "pixelHeight": 900,
-      "byteCount": 221657,
-      "sha256": "73be1e02f1a273932028d41048e376f2b056f7ef678870f4afb57c8ffddd2282"
+      "byteCount": 107168,
+      "sha256": "f21ce4da99fa658f0df6bc72f6799ceb3bcece6dfb20581e012cb7bd88fc1273"
     },
     {
       "file": "assets/videos/foil-dictation-brain.mp4",
-      "durationSeconds": 27,
       "pixelWidth": 1600,
       "pixelHeight": 900,
+      "byteCount": 406105,
+      "sha256": "2ef26efe2681086212e8ba6e961bf6be081aef6fa98a83df1e8f6a79413b86f0",
+      "durationSeconds": 12,
       "codec": "h264",
-      "frameRate": "30/1",
-      "byteCount": 1155413,
-      "sha256": "da15c769241043d58f78727ef31aa4247a25d5da85bb844c5aa64385066de14e"
+      "frameRate": "30/1"
     },
     {
       "file": "assets/videos/foil-dictation-brain.webm",
-      "durationSeconds": 27,
       "pixelWidth": 1600,
       "pixelHeight": 900,
+      "byteCount": 570139,
+      "sha256": "4042cff30ebeb1260eeca9deabf634352135ef817bf17cc9a91395cd11f9502d",
+      "durationSeconds": 12,
       "codec": "vp9",
-      "frameRate": "30/1",
-      "byteCount": 1505203,
-      "sha256": "b2087e406b5754f96f96470c31f3b6eb618dcf58ccc84e5f1de0b21969cef9f9"
+      "frameRate": "30/1"
     }
   ]
 }

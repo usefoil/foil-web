@@ -45,64 +45,25 @@ Run local launch checks before merging:
 npm run check:launch
 ```
 
-## Marketing Screenshot Refresh
+### Homepage scrolling
 
-The homepage Mac app screenshots should show the current Foil app shell. For
-public landing-page assets, use seeded UI-test state from the installed app or a
-deterministic renderer, then verify the image does not include private desktop
-background, transcript text, API keys, or live credentials.
+- At 390 × 844 and 1440 × 900, check that the headline, For agents, iPhone and FAQ each fill one screen below the sticky navigation. The hero arrow should land on For agents. Verify that both navigation menus follow the same order.
+- Scroll with a wheel, then immediately follow a section link in Safari. The new section should settle under the header. Also check the Homebrew and Models links, an expanded answer and the footer.
+- In landscape or with enlarged text, let sections grow so every control remains reachable. Verify that Pause and Reduce Motion turn off smooth scrolling, snapping and entrance animations.
 
-Current public assets live in `assets/screenshots/`:
+## Refresh the website imagery
 
-- `foil-app-home.png`
-- `foil-app-insights.png`
-- `foil-app-cleanup-groups.png`
-- `foil-app-cleanup-profile.png`
-- `foil-app-transcription-provider.png`
-- `receipt.json`
+Use isolated, synthetic content for every app capture. Do not include personal transcripts, active invitations, real confirmation codes, host addresses, credentials or recordings. Check that the public Mac release and TestFlight build support the UI before publishing. Record the source revision and checksum when a screenshot changes.
 
-When using installed-app captures, launch Foil with seeded UI-test arguments and
-record the installed version/build in `assets/screenshots/receipt.json`.
+- The [appearance receipt](../assets/appearance/receipt.json) covers the hero’s Ink keyboard and Mac recording panel, plus archived menu and theme samples. The animated diagram is the only illustration in the iOS section. Check the still diagram with reduced motion and JavaScript disabled. Keep the same scale, crop and sample text between appearances.
+- The [Mac receipt](../assets/screenshots/receipt.json) covers Home, the Transcription FAQ and the Mac pairing views. Use the release source tree with a temporary store and the snapshot initializer. Render at 2× with a synthetic offline model and no connected phones. Start with the app repository’s `scripts/render-theme-samples.sh` for the standard views. Use isolated settings fixtures for the additional panes. The invitation and confirmation screens must never use a live connection.
+- The [iPhone receipt](../assets/iphone/receipt.json) identifies the simulator and the illustrated setup steps. Keep the same fictional name, model and comparison number on both devices. Inspect the highlights, accessible names, enlarged links, and steps to open Keyboard setup from History. Verify the system keyboard chooser and access instructions separately from the app screens.
+- Keep the production agent headline in the hero, footer and link previews. The iPhone upgrade headline, subtitle and privacy line belong in the iOS section. The [social card](../marketing/social-card/index.html) uses an illustrated editor around a captured keyboard. Check the [shared image](../assets/foil-social-card-receipt.json) at 1200 × 630. Keep the homepage, guide, blog and privacy metadata current.
+- The [Mac walkthrough](../marketing/mac-walkthrough/README.md) under For agents runs for 27 seconds. Check playback, pause, labels, the text summary, focus return, reduced motion and the direct MP4 link without JavaScript. Keep the [simulated iPhone demo](../marketing/hero-animation/README.md) out of the website build.
 
-The older Debug renderer is still useful for menu/onboarding states from the
-Foil app repo. From `usefoil/foil`, run:
+Update cache versions when replacing existing files. Run `npm run quality` and `npm run check:release` locally, then check both desktop and small phone previews in light and dark mode with JavaScript on and off.
 
-```sh
-SIGN_IDENTITY=- MARKETING_SCREENSHOT_OUTPUT_DIR=/tmp/foil-web-marketing-light make render-marketing-screenshots
-```
-
-Only use those generated assets when they match the current landing-page UX
-story. Copy the generated PNGs and `receipt.json` from the output directory into
-`assets/screenshots/`, then update any changed `width` or `height` attributes in
-`index.html`. The receipt should report the capture source, color scheme where
-applicable, and source views.
-
-The hero illustrates Mac and iPhone dictation with local HTML, CSS, SVG and
-sample text in `landing.js`. It never requests microphone access. Check pause,
-reduced motion and the Agent, Email and Notes examples before publishing.
-The Newsreader and DM Sans Latin fonts are self-hosted from Fontsource. Their
-OFL licenses are in `assets/fonts/`.
-
-The on-demand walkthrough video is generated from verified app assets with
-Hyperframes. Source lives in `marketing/hero-animation/index.html`, and rendered
-video outputs live in `assets/videos/`:
-
-- `foil-dictation-brain.mp4`
-- `foil-dictation-brain.webm`
-- `foil-dictation-brain-poster.png`
-- `foil-dictation-brain-receipt.json`
-
-After changing the walkthrough storyboard or source appshots, run:
-
-```sh
-npx --yes hyperframes@0.7.40 validate marketing/hero-animation
-npx --yes hyperframes@0.7.40 snapshot marketing/hero-animation --at 0.5,3.6,6.6,9.8 --no-end --output /tmp/foil-hyperframes-snapshots
-npx --yes hyperframes@0.7.40 render marketing/hero-animation --output assets/videos/foil-dictation-brain.mp4 --fps 30 --quality standard --crf 24 --workers 1
-npx --yes hyperframes@0.7.40 render marketing/hero-animation --output assets/videos/foil-dictation-brain.webm --format webm --fps 30 --quality standard --crf 35 --workers 1
-```
-
-Update `assets/videos/foil-dictation-brain-receipt.json` with the new duration,
-dimensions, codec, and SHA-256 values.
+## Production checks
 
 Run strict production smoke after a production deploy:
 

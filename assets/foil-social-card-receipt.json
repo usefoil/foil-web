@@ -1,21 +1,21 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "asset": "assets/foil-social-card.png",
-  "generator": "HTML/CSS composition rendered with headless Chrome",
-  "created": "2026-12-24",
-  "pixelWidth": 1280,
-  "pixelHeight": 640,
+  "sha256": "8c7b07fcc1b9f81d1d87535a0525f5c58981afeb435c29d674545cf209132f3b",
+  "generator": "HTML/CSS composition rendered with headless Chrome in light mode at 1200 × 630, device scale 1.",
+  "created": "2026-12-31",
+  "pixelWidth": 1200,
+  "pixelHeight": 630,
   "sourceComposition": "marketing/social-card/index.html",
   "references": [
-    "assets/screenshots/foil-app-home.png",
-    "assets/audio-ux/recording-floating-status.png",
-    "assets/foil-mark.svg"
+    "assets/appearance/ink-light.png",
+    "assets/foil-ink.svg"
   ],
   "text": [
     "Foil",
     "Talk to your agents at the speed of thought.",
-    "macOS dictation for AI-first work"
+    "Private, open-source AI dictation for your Mac and iPhone. Run powerful Whisper models locally on your Mac and dictate from either device.",
+    "My thumbs just filed for early retirement."
   ],
-  "notes": "The social card uses verified product screenshots rather than generated interface imagery.",
-  "promptSummary": "Landscape social card with the AI-first headline at left, the real Foil Home workspace and recording status at right, a warm off-white background, and deep teal branding."
+  "notes": "Illustrated phone and sample note using the native Ink keyboard in assets/appearance/ink-light.png."
 }

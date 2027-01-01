@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
-const siteUrl = normalizeSiteUrl(process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "https://foil.neonwatty.com");
+// Vercel can select a redirect-only domain for previews. Use the same canonical as the launch checks.
+const siteUrl = normalizeSiteUrl(process.env.SITE_URL || "https://foil.neonwatty.com");
 const posthogHost = normalizeSiteUrl(process.env.POSTHOG_HOST || "https://us.i.posthog.com");
 
 const excluded = new Set([".git", "dist", "node_modules"]);
@@ -17,7 +18,8 @@ await mkdir(dist, { recursive: true });
 for (const entry of ["assets", "blog", "docs/iphone", "privacy", "index.html", "styles.css", "robots.txt", "sitemap.xml", "analytics.js", "observability.js", "landing.js"]) {
   await cp(join(root, entry), join(dist, entry), {
     recursive: true,
-    filter: (source) => !excluded.has(source.split("/").at(-1))
+    filter: (source) => !excluded.has(source.split("/").at(-1)) &&
+      !source.startsWith(join(root, "assets/videos/foil-dictation-brain"))
   });
 }
 

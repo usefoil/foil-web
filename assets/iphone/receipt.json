@@ -1,0 +1,121 @@
+{
+  "repository": "usefoil/foil-ios",
+  "commit": "20fd1558bc1c9de930ed5acbcae38061fdc8e8ba",
+  "version": "0.2.0",
+  "build": "55",
+  "source": "iPhone 17 Pro simulator, iOS 27.0, Ink. Native views with isolated synthetic pairing, readiness and session state. No live invitation, pairing, microphone audio, or device data.",
+  "artifacts": [
+    {
+      "file": "assets/iphone/ios-access-dark.png",
+      "sha256": "00968c2e226ae66204874570bd46244072447e14875fd7d69c102fddb149fc84",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-access.png",
+      "sha256": "e91330cfbc0edec96c5c5ab8f10b8bed564d42cb1d8c2f85d9c3adfe9a5f39b3",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-add-dark.png",
+      "sha256": "2caa10db75a21bcf6a97b88f46b1fce36d8a5f4cf6ecbc8318fdb0166553828b",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-add.png",
+      "sha256": "5e34bfe1f906ccb76dbd51912ab16246dbb3a6db3e9194c629b5231719222ca3",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-compare-dark.png",
+      "sha256": "4693084514b92ac804c71da92b0cffc8274ee24a9b286f9a792f03fc342e786d",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-compare.png",
+      "sha256": "ef183d6091c97d3ea21726254e40fce7dfe5d86d8a79a9805e49ec947771a3e9",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-enable-dark.png",
+      "sha256": "a81ca40e17fa9ce7b106da390c46cd9bbd4fc5475621b9e0859f5689ffb244a4",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-enable.png",
+      "sha256": "0ed897636854d02a0c173830d408a7cb7eca58e107733b974b0dbb53b6ac2ade",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-globe-dark.png",
+      "sha256": "d2b039071c87075a1bf95ff3dd7554e0962e7dcfb26aba8370bdb120eede7652",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-globe.png",
+      "sha256": "43b711ecf6143ce5ded246898a4ced92c7b0229624d8590489af91672a2d9819",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-keyboard-dark.png",
+      "sha256": "5a0e570331c587fda160341fd6af425c71e5505d873fbffad59e68b451f9ca05",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-keyboard.png",
+      "sha256": "e0317888b8f284849bff17cfdc6b0f53753b8f0ca24442db226b7039f3e11715",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-mic-dark.png",
+      "sha256": "d9891a896fb316aae0a60a5a44f76e8427c4d15b8409f7de63de4cdc29a19846",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-mic.png",
+      "sha256": "2db993ae5942aaea5a467a973a8a40cb905378a407c8983d9088b737b161bdcb",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    },
+    {
+      "file": "assets/iphone/ios-scan-dark.png",
+      "sha256": "329167b1baee9bf204feaba418ba7dd9cd600214148eb3641a2dadd1dcd774ee",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "dark"
+    },
+    {
+      "file": "assets/iphone/ios-scan.png",
+      "sha256": "901d59265107ca874f5c44dc9461efe2b113881311ad9dba0025256a5b3fb63d",
+      "width": 1206,
+      "height": 2622,
+      "appearance": "light"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Foil Hero Animation Visual Treatment
 
-Working visual plan for the five-slide hero animation. This is intentionally a design artifact, not the rendered animation source.
+Historical design reference for the previous walkthrough. For the current Ink video, use the [source and rendering instructions](hero-animation/README.md). The old asset names below describe the previous release.
 
 ## Overall Direction
 

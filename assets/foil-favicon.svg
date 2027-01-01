@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>Foil</title>
+  <style>
+    #tile { fill: #0a0a0b }
+    #icon { fill: white }
+    @media (prefers-color-scheme: dark) {
+      #tile { fill: white }
+      #icon { fill: #0a0a0b }
+    }
+  </style>
+  <rect id="tile" width="16" height="16" rx="3.5"/>
+  <g id="icon">
+    <path fill-rule="evenodd" d="
+      M3 3H13C15.7 3 15.7 13 13 13H3C.33 13 .33 3 3 3Z
+      M3 4a.85 4 0 1 0 0 8a.85 4 0 1 0 0-8Z
+      M5 7a.5.5 0 0 1 1 0v2a.5.5 0 0 1-1 0Z
+      M7 6a.5.5 0 0 1 1 0v4a.5.5 0 0 1-1 0Z
+      M9 7a.5.5 0 0 1 1 0v2a.5.5 0 0 1-1 0Z
+      M11 5a.5.5 0 0 1 1 0v6a.5.5 0 0 1-1 0Z
+      M13 7a.5.5 0 0 1 1 0v2a.5.5 0 0 1-1 0Z"/>
+  </g>
+</svg>
