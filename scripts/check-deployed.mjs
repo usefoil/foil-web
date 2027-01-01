@@ -17,7 +17,7 @@ const requiredEvents = [
   "bridge_interest_click",
   "blog_cta_click"
 ];
-const macDownload = "https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg";
+const macDownload = "https://github.com/usefoil/foil/releases/download/v1.19.1/Foil-1.19.1-macos.dmg";
 const requiredPages = [
   { path: "/", content: "Talk to your agents at the speed of thought." },
   { path: "/docs/iphone/", content: "Connect your iPhone" },
@@ -178,7 +178,7 @@ async function checkLocalReferences(pagePath, body, image) {
 function checkLaunchSurface(allHtml) {
   assert(!/mean-weasel\.github\.io\/foil|usefoil\.github\.io\/foil/i.test(allHtml), "deployed HTML contains a stale GitHub Pages canonical URL");
   assert(!/bridge[^.]{0,90}\b(shipped|released|available|download|install)\b/i.test(allHtml), "deployed HTML contains possible unsupported bridge availability claim");
-  assert(allHtml.includes("Foil 1.19.0"), "deployed install trust copy must mention current release Foil 1.19.0");
+  assert(allHtml.includes("Foil 1.19.1"), "deployed install trust copy must mention current release Foil 1.19.1");
   assert(allHtml.includes("assets/screenshots/foil-app-transcription-provider.png"), "deployed home page must include current Transcription provider app shell screenshot");
   assert(allHtml.includes("Foil downloads are hosted on GitHub Releases"), "deployed privacy page must disclose GitHub Releases downloads");
   assert(allHtml.includes("PostHog analytics are intentionally narrow"), "deployed privacy page must disclose narrow PostHog analytics");
