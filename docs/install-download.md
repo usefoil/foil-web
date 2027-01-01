@@ -6,24 +6,24 @@ path on the canonical subdomain.
 
 ## Current Public Release
 
-Verified on December 31, 2026.
+Verified on January 1, 2027.
 
 - Release repo: `usefoil/foil`
-- Latest release: `v1.19.0`
-- Release name: `Foil 1.19.0`
-- Published: December 31, 2026 UTC
-- DMG asset: `Foil-1.19.0-macos.dmg`
-- DMG size from GitHub API: `26731163` bytes
-- DMG SHA-256: `5ad521b258083e25af5d9d9f4b57f2e7e8576628cced1ee313e3ff8ed9144ad8`
+- Latest release: `v1.19.1`
+- Release name: `Foil 1.19.1`
+- Published: January 1, 2027 UTC
+- DMG asset: `Foil-1.19.1-macos.dmg`
+- DMG size from GitHub API: `32857922` bytes
+- DMG SHA-256: `7bb2c3f5f523bf51faff29c10ce136c52e2733f7247f26f68bc422b26c0dffab`
 - Checksum asset:
-  `https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg.sha256`
+  `https://github.com/usefoil/foil/releases/download/v1.19.1/Foil-1.19.1-macos.dmg.sha256`
 
 The hero downloads the verified DMG directly. The install FAQ links to GitHub
-Releases and shows the shortened SHA-256 fingerprint `5ad521b2...9144ad8`.
+Releases and shows the shortened SHA-256 fingerprint `7bb2c3f5...c0dffab`.
 
 ## Homebrew Cask
 
-Verified on December 31, 2026.
+Verified on January 1, 2027.
 
 - Tap repo: `mean-weasel/homebrew-foil`
 - Cask path: `Casks/foil.rb`
@@ -34,15 +34,15 @@ brew tap mean-weasel/foil https://github.com/mean-weasel/homebrew-foil
 brew install --cask foil
 ```
 
-- Cask version: `1.19.0`
+- Cask version: `1.19.1`
 - Cask SHA-256:
-  `5ad521b258083e25af5d9d9f4b57f2e7e8576628cced1ee313e3ff8ed9144ad8`
+  `7bb2c3f5f523bf51faff29c10ce136c52e2733f7247f26f68bc422b26c0dffab`
 - Cask URL:
-  `https://github.com/usefoil/foil/releases/download/v1.19.0/Foil-1.19.0-macos.dmg`.
+  `https://github.com/usefoil/foil/releases/download/v1.19.1/Foil-1.19.1-macos.dmg`.
 
 The download was verified with `curl -ILs` and the final response returned
-HTTP 200 with `content-disposition: attachment; filename=Foil-1.19.0-macos.dmg`
-and `content-length: 26731163`.
+HTTP 200 with `content-disposition: attachment; filename=Foil-1.19.1-macos.dmg`
+and `content-length: 32857922`.
 
 ## Copy Guardrails
 
